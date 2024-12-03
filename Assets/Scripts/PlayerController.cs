@@ -19,16 +19,12 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        float moveX = Input.GetAxisRaw("Horizontal");
-        float moveY = Input.GetAxisRaw("Vertical");
-
-        // movement = new Vector2(moveX, moveY).normalized;
         movement = movementInput.action.ReadValue<Vector2>();
         
-        if(movement.sqrMagnitude > 0.01f)
-            animator.Play("playerRunning");
+        if(movement.sqrMagnitude <= 0.01f)
+            animator.Play("Idle");
         else
-            animator.Play("playerIdle");
+            animator.Play("Run");
     }
 
     void FixedUpdate()
