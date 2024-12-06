@@ -17,6 +17,12 @@ public class PlayerController : MonoBehaviour
     public Animator animator;
     private SpriteRenderer spriteRenderer;
 
+    public Transform feetPos;
+    public LayerMask whatIsLight;
+    private bool inLight;
+    public float checkRadius;
+    private float lightTimer = 0;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -27,8 +33,19 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
+
+        if(inLight) {
+            lightTimer += Time.deltaTime;
+            Debug.Log(lightTimer);
+            if(lightTimer > 1.5f) {
+                Debug.Log("ENEMIES ARE NOW CHASING YOU!!!");
+            }
+        } else {
+            lightTimer = 0;
+        }
+
         rollCooldown += Time.deltaTime;
-        Debug.Log(rollCooldown);
 
         if (!isRolling)
         {
@@ -57,7 +74,6 @@ public class PlayerController : MonoBehaviour
 
     private void StartRoll()
     {
-        Debug.Log("Rolling");
         if (!isRolling && rollCooldown >= 1.5f && (Math.Abs(movement.x) > .1f || Math.Abs(movement.y) > .1))
         {
             

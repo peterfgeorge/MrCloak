@@ -129,7 +129,8 @@ GameObject:
   m_Component:
   - component: {fileID: 233536227}
   - component: {fileID: 233536228}
-  m_Layer: 0
+  - component: {fileID: 233536229}
+  m_Layer: 6
   m_Name: LightFilter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -206,6 +207,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!70 &233536229
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233536226}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.0014967594, y: 0.000738159}
+  m_Size: {x: 0.31002477, y: 0.25367972}
+  m_Direction: 1
 --- !u!1 &406769585
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,7 +392,7 @@ GameObject:
   - component: {fileID: 1022575712}
   - component: {fileID: 1022575711}
   - component: {fileID: 1022575710}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Campfire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -447,13 +485,18 @@ Transform:
   m_GameObject: {fileID: 1022575709}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.512, y: -0.337, z: 0}
+  m_LocalPosition: {x: -3.816, y: 1.042, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 233536227}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1182607016 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4682970777557563106, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
+  m_PrefabInstance: {fileID: 1922196693999046666}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1644661662
 GameObject:
   m_ObjectHideFlags: 0
@@ -550,6 +593,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3727473848587112555, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
+      propertyPath: feetPos
+      value: 
+      objectReference: {fileID: 1182607016}
+    - target: {fileID: 3727473848587112555, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
       propertyPath: rollInput
       value: 
       objectReference: {fileID: -2458685558411246254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
@@ -557,13 +604,33 @@ PrefabInstance:
       propertyPath: rollSpeed
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 3727473848587112555, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
+      propertyPath: checkRadius
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3727473848587112555, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
+      propertyPath: whatIsLight.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471502048822040936, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471502048822040936, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5471502048822040936, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5471502048822040936, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.38
+      value: -3.7369998
       objectReference: {fileID: 0}
     - target: {fileID: 5471502048822040936, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.92
+      value: -0.98899996
       objectReference: {fileID: 0}
     - target: {fileID: 5471502048822040936, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
       propertyPath: m_LocalPosition.z
