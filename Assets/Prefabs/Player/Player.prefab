@@ -188,8 +188,8 @@ MonoBehaviour:
   movementInput: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   rollInput: {fileID: -2458685558411246254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   animator: {fileID: 1002240600744452872}
-  feetPos: {fileID: 0}
+  feetPos: {fileID: 4682970777557563106}
   whatIsLight:
     serializedVersion: 2
-    m_Bits: 0
-  checkRadius: 0
+    m_Bits: 64
+  checkRadius: 0.2
