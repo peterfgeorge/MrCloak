@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -40,6 +41,8 @@ public class PlayerController : MonoBehaviour
             Debug.Log(lightTimer);
             if(lightTimer > 1.5f) {
                 Debug.Log("ENEMIES ARE NOW CHASING YOU!!!");
+                henchmenChase();
+
             }
         } else {
             lightTimer = 0;
@@ -87,5 +90,22 @@ public class PlayerController : MonoBehaviour
         isRolling = false;
         animator.SetBool("IsRolling", false);
         rollCooldown = 0;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision) {
+        if(collision.gameObject.tag.Equals("Enemy")) {
+             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+    }
+    private void henchmenChase() {
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        foreach (GameObject enemy in enemies)
+        {
+            LargeHenchman chaseScript = enemy.GetComponent<LargeHenchman>();
+            if (chaseScript != null)
+            {
+                chaseScript.chasing = true;
+            }
+        }
     }
 }
