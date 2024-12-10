@@ -1,0 +1,42 @@
+using UnityEngine;
+
+public class LargeHenchman : MonoBehaviour
+{
+    public float moveSpeed = 5f;
+    Rigidbody2D rb;
+    private Transform target;
+    Vector2 moveDirection;
+    public bool chasing = false;
+    public Animator animator;
+
+    private void Awake() {
+        rb = GetComponent<Rigidbody2D>();
+        target = GameObject.FindWithTag("Player").transform;
+        Debug.Log(target);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (target && chasing) {
+            animator.SetBool("IsChasing", true);
+            Vector3 direction = (target.position - transform.position).normalized;
+            moveDirection = direction;
+        }
+    }
+
+    private void FixedUpdate() {
+        if (target && chasing) {
+            rb.linearVelocity = new Vector2(moveDirection.x, moveDirection.y) * moveSpeed;
+        }
+    }
+
+    void OnTriggerEnter2D(Collider2D collision) {
+        Debug.Log("triggered!");
+        chasing = true;
+        animator.SetBool("IsChasing", true);
+    }
+    void OnCollisionEnter2D(Collision2D collision) {
+        Debug.Log("collided!");
+    }
+}
