@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4392531519576086335}
   - component: {fileID: 5095024904147367689}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: enemyVision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48,7 +48,7 @@ CircleCollider2D:
     m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 119
+    m_Bits: 887
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -82,7 +82,7 @@ GameObject:
   - component: {fileID: 3404887624593766411}
   - component: {fileID: 3166644168584229576}
   - component: {fileID: 6149393465494764231}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: LargeHenchman
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -222,7 +222,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 2.5
-  target: {fileID: 0}
   chasing: 0
   animator: {fileID: 48938660706392431}
 --- !u!70 &6149393465494764231
@@ -241,7 +240,7 @@ CapsuleCollider2D:
     m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 832
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

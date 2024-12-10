@@ -14,8 +14,8 @@ TagManager:
   - UI
   - Light
   - Player
-  - 
-  - 
+  - DeathLight
+  - Enemy
   - 
   - 
   - 
@@ -47,6 +47,9 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Enemy
+    uniqueID: 3535118131
     locked: 0
   m_RenderingLayers:
   - Default

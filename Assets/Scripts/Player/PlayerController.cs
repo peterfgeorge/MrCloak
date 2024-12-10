@@ -20,9 +20,12 @@ public class PlayerController : MonoBehaviour
 
     public Transform feetPos;
     public LayerMask whatIsLight;
+    public LayerMask whatIsDeathLight;
     private bool inLight;
+    private bool inDeathLight;
     public float checkRadius;
     private float lightTimer = 0;
+    private float deathLightTimer = 0;
 
     void Start()
     {
@@ -35,6 +38,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
+        inDeathLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsDeathLight);
 
         if(inLight) {
             lightTimer += Time.deltaTime;
@@ -42,7 +46,12 @@ public class PlayerController : MonoBehaviour
             if(lightTimer > 1.5f) {
                 Debug.Log("ENEMIES ARE NOW CHASING YOU!!!");
                 henchmenChase();
-
+            }
+        } else if(inDeathLight) {
+            deathLightTimer += Time.deltaTime;
+            Debug.Log(lightTimer);
+            if(deathLightTimer > 0.1f) {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             }
         } else {
             lightTimer = 0;
@@ -97,6 +106,7 @@ public class PlayerController : MonoBehaviour
              SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
+
     private void henchmenChase() {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject enemy in enemies)

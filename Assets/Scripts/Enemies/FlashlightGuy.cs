@@ -58,7 +58,7 @@ public class FlashlightGuy : MonoBehaviour
     {
         
         animator.SetFloat("XSpeed", Mathf.Abs(movement.x));
-        animator.SetFloat("YSpeed", Mathf.Abs(movement.y));
+        animator.SetFloat("YSpeed", movement.y);
 
         // Flip the sprite based on movement direction
         if (movement.x < 0)
