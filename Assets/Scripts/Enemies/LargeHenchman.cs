@@ -4,13 +4,15 @@ public class LargeHenchman : MonoBehaviour
 {
     public float moveSpeed = 5f;
     Rigidbody2D rb;
-    public Transform target;
+    private Transform target;
     Vector2 moveDirection;
     public bool chasing = false;
     public Animator animator;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
+        target = GameObject.FindWithTag("Player").transform;
+        Debug.Log(target);
     }
 
     // Update is called once per frame
