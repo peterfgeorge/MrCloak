@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
 
     public Transform feetPos;
+    public CapsuleCollider2D playerCollider;
     public LayerMask whatIsLight;
     public LayerMask whatIsDeathLight;
     private bool inLight;
@@ -38,7 +39,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
-        inDeathLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsDeathLight);
+        inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
 
         if(inLight) {
             lightTimer += Time.deltaTime;
