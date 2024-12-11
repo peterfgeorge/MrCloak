@@ -37,4 +37,7 @@ public class Fireball : MonoBehaviour
         Destroy(gameObject);
         //Debug.Log(hitInfo.name);
     }
+    void OnCollisionEnter2D(Collision2D collision) {
+        Destroy(gameObject);
+    }
 }

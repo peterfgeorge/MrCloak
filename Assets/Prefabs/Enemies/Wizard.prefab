@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3865389363881614274}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Wizard
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ MonoBehaviour:
   shootPoint: {fileID: 7804110310356458377}
   shootingConstant: 0
   shootingRight: 0
-  shootingLeft: 0
+  shootingLeft: 1
   shootingUp: 0
   shootingDown: 0
 --- !u!95 &1971387770557432014 stripped
