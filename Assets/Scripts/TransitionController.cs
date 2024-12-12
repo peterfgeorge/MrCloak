@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
+using MoreMountains.Feedbacks;
 using R3;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,11 +15,15 @@ namespace DefaultNamespace
     public class TransitionController : MonoBehaviour
     {
         public static TransitionController Instance;
+        public MMF_Player feedback;
         public new Camera camera;
         public Material targetMaterial;
         public Image progressBar;
+        public CanvasGroup group;
         public float duration = 1;
+        public float speed = 4;
         public float progress;
+        public float fadeProgress;
         private float _animatedProgress;
         private static SemaphoreSlim _semaphore;
         
@@ -35,32 +42,35 @@ namespace DefaultNamespace
 
         private void Update()
         {
-            _animatedProgress = Mathf.Lerp(_animatedProgress, progress, Time.deltaTime);
+            _animatedProgress = Mathf.Lerp(_animatedProgress, progress, Time.deltaTime * speed);
             progressBar.fillAmount = _animatedProgress;
         }
 
         private async UniTask ShowTransition()
         {
-            // targetAnimator.Play("ShowTransition");
-            // await UniTask.Delay((int)(targetAnimator.GetCurrentAnimatorStateInfo(0).length * 1000), DelayType.UnscaledDeltaTime);
-            while (progress <= 1)
+            _animatedProgress = 0;
+            if(feedback != null)
+                feedback.PlayFeedbacks();
+            group.DOFade(1f, 0.2f);
+            while (fadeProgress <= 1)
             {
-                progress += Time.unscaledDeltaTime / duration;
-                targetMaterial.SetFloat("_Progress", 1f - progress);
+                fadeProgress += Time.unscaledDeltaTime / duration;
+                targetMaterial.SetFloat("_Progress", 1f - fadeProgress);
                 await UniTask.Yield(PlayerLoopTiming.Update);
             }
         }
         
         private async UniTask HideTransition()
         {
-            // targetAnimator.Play("HideTransition");
-            // await UniTask.Delay((int)(targetAnimator.GetCurrentAnimatorStateInfo(0).length * 1000), DelayType.UnscaledDeltaTime);
-            while (progress >= 0)
+            ReportProgress(1);
+            await UniTask.Delay(250);
+            while (fadeProgress >= 0)
             {
-                progress -= Time.unscaledDeltaTime / duration;
-                targetMaterial.SetFloat("_Progress", 1f - progress);
+                fadeProgress -= Time.unscaledDeltaTime / duration;
+                targetMaterial.SetFloat("_Progress", 1f - fadeProgress);
                 await UniTask.Yield(PlayerLoopTiming.Update);
             }
+            await group.DOFade(0f, 0.2f);
         }
 
         public void ReportProgress(float progress) => this.progress = progress;
@@ -85,8 +95,15 @@ namespace DefaultNamespace
             var loadOperation = SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Additive);
             var progressWatcher = Observable.EveryUpdate(UnityFrameProvider.Update).Subscribe(x => Instance.ReportProgress(loadOperation.progress));
             await loadOperation;
-            
             progressWatcher.Dispose();
+
+            var scene = SceneManager.GetSceneByName(nextScene);
+
+            await UniTask.WhenAll(scene.GetRootGameObjects()
+                .SelectMany(go => go.GetComponents<IExtendTransition>())
+                .Where(t => t != null)
+                .Select(t => t.OnInitialize())
+            );
             
             Instance.camera.gameObject.SetActive(false);
             await Instance.HideTransition();
