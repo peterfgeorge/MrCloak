@@ -75,9 +75,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1543143113
-  m_SortingLayer: -1
+  m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1511420957975698963, guid: f64920f1db258334bb434926a28f3a5e, type: 3}
+  m_Sprite: {fileID: -1937911949085106719, guid: 3460bbe6a857bba4394179b74113eeec, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -122,8 +122,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0022388974, y: -0.0025841482}
-  m_Size: {x: 0.9707168, y: 0.8184527}
+  m_Offset: {x: 0.0025346633, y: 0.0035548622}
+  m_Size: {x: 0.6397654, y: 0.58943355}
   m_Direction: 1
 --- !u!1 &3397076062289957429
 GameObject:
@@ -155,7 +155,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 5.51, y: 5.51, z: 5.51}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7684720957004189386}
@@ -202,8 +202,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -759849165
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -3320951539432375260, guid: 21b4b80f623a9014ebf7c9a8b25a8872, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

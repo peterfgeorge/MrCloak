@@ -27,6 +27,8 @@ public class PlayerController : MonoBehaviour
     public float checkRadius;
     private float lightTimer = 0;
     private float deathLightTimer = 0;
+    private Collider2D currentLightCollider;
+    private GameObject currentLight;
 
     public bool foundKey = false;
 
@@ -40,15 +42,17 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        currentLightCollider = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
         inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
         inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
 
         if(inLight) {
+            currentLight = currentLightCollider.gameObject;
             lightTimer += Time.deltaTime;
             Debug.Log(lightTimer);
             if(lightTimer > 1.5f) {
                 Debug.Log("ENEMIES ARE NOW CHASING YOU!!!");
-                henchmenChase();
+                henchmenChase(currentLight);
             }
         } else if(inDeathLight) {
             deathLightTimer += Time.deltaTime;
@@ -117,14 +121,18 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void henchmenChase() {
+    private void henchmenChase(GameObject currentLight) {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject enemy in enemies)
         {
-            LargeHenchman chaseScript = enemy.GetComponent<LargeHenchman>();
-            if (chaseScript != null)
+            LargeHenchman largeHenchman = enemy.GetComponent<LargeHenchman>();
+            if (largeHenchman != null && largeHenchman.lights != null)
             {
-                chaseScript.chasing = true;
+                // Check if the list of lights contains the currentLight
+                if (largeHenchman.lights.Contains(currentLight))
+                {
+                    largeHenchman.chasing = true;
+                }
             }
         }
     }

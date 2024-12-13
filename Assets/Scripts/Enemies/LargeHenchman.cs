@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class LargeHenchman : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class LargeHenchman : MonoBehaviour
     Vector2 moveDirection;
     public bool chasing = false;
     public Animator animator;
+    public List<GameObject> lights;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
