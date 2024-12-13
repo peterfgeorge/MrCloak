@@ -28,6 +28,8 @@ public class PlayerController : MonoBehaviour
     private float lightTimer = 0;
     private float deathLightTimer = 0;
 
+    public bool foundKey = false;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -105,6 +107,13 @@ public class PlayerController : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision) {
         if(collision.gameObject.tag.Equals("Enemy")) {
              SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        } else if(collision.gameObject.tag.Equals("Key")) {
+             Destroy(collision.gameObject);
+             foundKey = true;
+             Debug.Log("Found Key!");
+        } else if(collision.gameObject.tag.Equals("Door") && foundKey) {
+             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+             Debug.Log("Level Complete!");
         }
     }
 
