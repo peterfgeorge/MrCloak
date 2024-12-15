@@ -1,0 +1,1361 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1854f941f932404c8e80946768cd4c68, type: 3}
+  m_Name: Map Graph
+  m_EditorClassIdentifier: 
+  serializedObjectVersion:
+    version: 1.27.1
+  id: d462bd7b-25dd-45de-b99a-6ed794615b98
+  nodes:
+  - rid: 5035538188074221592
+  - rid: 5035538188074221601
+  - rid: 5035538188074221783
+  - rid: 5035538188074221789
+  - rid: 5035538188074221828
+  - rid: 5035538188074221836
+  - rid: 5035538188074221846
+  - rid: 5035538188074221848
+  - rid: 5035538188074221856
+  - rid: 5035538188074221863
+  - rid: 5035538188074221867
+  - rid: 5035538188074221873
+  - rid: 5035538188074221875
+  - rid: 5035538188074221877
+  - rid: 5035538188074221883
+  - rid: 5035538188074221897
+  - rid: 5035538188074221899
+  - rid: 5035538188074221901
+  - rid: 5035538188074221960
+  - rid: 5035538188074221975
+  - rid: 5035538188074221983
+  - rid: 5035538188074221989
+  - rid: 5035538188074221991
+  consumerNodes:
+  - rid: 5035538188074221592
+  - rid: 5035538188074221783
+  - rid: 5035538188074221828
+  - rid: 5035538188074221836
+  - rid: 5035538188074221848
+  - rid: 5035538188074221856
+  - rid: 5035538188074221877
+  - rid: 5035538188074221883
+  - rid: 5035538188074221960
+  - rid: 5035538188074221983
+  processorNodes:
+  - rid: 5035538188074221592
+  - rid: 5035538188074221783
+  - rid: 5035538188074221828
+  - rid: 5035538188074221836
+  - rid: 5035538188074221848
+  - rid: 5035538188074221856
+  - rid: 5035538188074221877
+  - rid: 5035538188074221883
+  - rid: 5035538188074221983
+  inputNodes:
+  - rid: 5035538188074221601
+  - rid: 5035538188074221975
+  - rid: 5035538188074221991
+  outputNodes:
+  - rid: 5035538188074221960
+  sortedProcessorNodes: []
+  inputParameters:
+    elements:
+    - id: edc408df-ed41-4124-8e7b-76811cafef6d
+      name: World
+      typeName: UnityEngine.Tilemaps.Tilemap, UnityEngine.TilemapModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    - id: bfe38872-1c32-4b77-ac72-bb693836c3ce
+      name: Min Divisions
+      typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+    - id: ddc69435-5cf8-45bd-ac9b-d4596e8e7cc2
+      name: Size
+      typeName: UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+    orderedIds:
+    - edc408df-ed41-4124-8e7b-76811cafef6d
+    - bfe38872-1c32-4b77-ac72-bb693836c3ce
+    - ddc69435-5cf8-45bd-ac9b-d4596e8e7cc2
+    names: []
+    typeNames: []
+  outputParameters:
+    elements:
+    - id: dcb386a9-a4dc-48c2-a837-53544e190abc
+      name: Rooms
+      typeName: UnityEngine.RectInt[], UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+    orderedIds:
+    - dcb386a9-a4dc-48c2-a837-53544e190abc
+    names: []
+    typeNames: []
+  notes: []
+  referenceNodeConnections: []
+  referenceNodes: []
+  groupNodes: []
+  canBeAddedAsNode: 0
+  nodePath: Graphs
+  serializedCustomPreviewBehaviourType: 
+  namedColorSet: {fileID: 11400000, guid: 98dd493cd27f17a469e733f8eff12571, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5035538188074221592
+      type: {class: CopyTilemapDataNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 1558.5392
+          y: 322.2261
+          width: 181.98267
+          height: 147.75653
+        note: 
+        id: 0e77e62b-f1f2-46df-aaae-6cda75f17d5a
+        providerNode:
+          rid: 5035538188074221593
+        consumerNode:
+          rid: 5035538188074221594
+        dataSourceIn:
+          rid: 5035538188074221595
+        copyToTargetIn:
+          rid: 5035538188074221596
+        offsetIn:
+          rid: 5035538188074221597
+        preventClearIn:
+          rid: 5035538188074221598
+    - rid: 5035538188074221593
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 14560df5-90b3-4a37-9154-aca3e624c900
+        outPorts: []
+    - rid: 5035538188074221594
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 17b8209e-4626-45cf-8345-ad62de989ef7
+        inPorts:
+        - rid: 5035538188074221595
+        - rid: 5035538188074221596
+        - rid: 5035538188074221597
+        - rid: 5035538188074221598
+    - rid: 5035538188074221595
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Data Source
+        owner:
+          rid: 5035538188074221592
+        typeName: InsaneScatterbrain.MapGraph.TilemapData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221788
+        isConnectionRequired: 1
+    - rid: 5035538188074221596
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Copy To Target
+        owner:
+          rid: 5035538188074221592
+        typeName: UnityEngine.Tilemaps.Tilemap, UnityEngine.TilemapModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221602
+        isConnectionRequired: 1
+    - rid: 5035538188074221597
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Offset
+        owner:
+          rid: 5035538188074221592
+        typeName: UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: -2
+        isConnectionRequired: 0
+    - rid: 5035538188074221598
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Prevent Clear?
+        owner:
+          rid: 5035538188074221592
+        typeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: -2
+        isConnectionRequired: 0
+    - rid: 5035538188074221601
+      type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 1364.8696
+          y: 449.94785
+          width: 83.47827
+          height: 40.06958
+        note: 
+        id: 3d06bb95-ee0b-4c20-afcb-216cdc548e01
+        outPorts:
+        - rid: 5035538188074221602
+        inputParameterId: edc408df-ed41-4124-8e7b-76811cafef6d
+        inputTypeName: UnityEngine.Tilemaps.Tilemap, UnityEngine.TilemapModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+    - rid: 5035538188074221602
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221601
+        typeName: UnityEngine.Tilemaps.Tilemap, UnityEngine.TilemapModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221596
+    - rid: 5035538188074221783
+      type: {class: TextureToTilemapNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 1278.887
+          y: 277.9826
+          width: 212.86963
+          height: 100.17392
+        note: 
+        id: ea90dffb-e061-45a7-9b34-065099562ade
+        providerNode:
+          rid: 5035538188074221784
+        consumerNode:
+          rid: 5035538188074221785
+        textureIn:
+          rid: 5035538188074221786
+        tilesetIn:
+          rid: 5035538188074221787
+        tilemapOut:
+          rid: 5035538188074221788
+    - rid: 5035538188074221784
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: d12a8f0f-ce4f-41ce-b786-ef7d501bb829
+        outPorts:
+        - rid: 5035538188074221788
+    - rid: 5035538188074221785
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: fb3cd6e0-79e3-4ae2-bb89-2e291df6c2e1
+        inPorts:
+        - rid: 5035538188074221786
+        - rid: 5035538188074221787
+    - rid: 5035538188074221786
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Texture
+        owner:
+          rid: 5035538188074221783
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221890
+        isConnectionRequired: 1
+    - rid: 5035538188074221787
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Tileset
+        owner:
+          rid: 5035538188074221783
+        typeName: InsaneScatterbrain.MapGraph.Tileset, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221790
+        isConnectionRequired: 1
+    - rid: 5035538188074221788
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Tilemap
+        owner:
+          rid: 5035538188074221783
+        typeName: InsaneScatterbrain.MapGraph.TilemapData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221595
+    - rid: 5035538188074221789
+      type: {class: ConstantNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 1085.2174
+          y: 378.15652
+          width: 165.28699
+          height: 40.06958
+        note: 
+        id: 2aa3896a-f7b4-4720-b8a5-f705cff970d6
+        outPorts:
+        - rid: 5035538188074221790
+        constTypeName: InsaneScatterbrain.MapGraph.Tileset, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        serializedVal: 
+        serializedObj: {fileID: 11400000, guid: a65a926e7ed655c45bcc78bdb3552099, type: 2}
+    - rid: 5035538188074221790
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221789
+        typeName: InsaneScatterbrain.MapGraph.Tileset, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221787
+    - rid: 5035538188074221828
+      type: {class: RandomBspRoomsNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 75.96522
+          y: 418.2261
+          width: 266.2957
+          height: 348.10437
+        note: 
+        id: b2f3f808-d072-49c6-a588-d58d2940f203
+        providerNode:
+          rid: 5035538188074221829
+        consumerNode:
+          rid: 5035538188074221830
+        bspTreeIn:
+          rid: 5035538188074221831
+        marginIn:
+          rid: 5035538188074221832
+        minRoomNodeRatioIn:
+          rid: 5035538188074221833
+        maxRoomNodeRatioIn:
+          rid: 5035538188074221834
+        boundsOut:
+          rid: 5035538188074221835
+    - rid: 5035538188074221829
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: d3adfa9c-e066-45dd-993b-000e9f1f0600
+        outPorts:
+        - rid: 5035538188074221835
+    - rid: 5035538188074221830
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: d22f5ce3-14bb-412d-ab54-0e6d18b533e1
+        inPorts:
+        - rid: 5035538188074221831
+        - rid: 5035538188074221832
+        - rid: 5035538188074221833
+        - rid: 5035538188074221834
+    - rid: 5035538188074221831
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: BSP Tree
+        owner:
+          rid: 5035538188074221828
+        typeName: InsaneScatterbrain.MapGraph.BspTree, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221843
+        isConnectionRequired: 1
+    - rid: 5035538188074221832
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Margin
+        owner:
+          rid: 5035538188074221828
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221847
+        isConnectionRequired: 0
+    - rid: 5035538188074221833
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Min. Room To Node Ratio
+        owner:
+          rid: 5035538188074221828
+        typeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221874
+        isConnectionRequired: 0
+    - rid: 5035538188074221834
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Max. Room To Node Ratio
+        owner:
+          rid: 5035538188074221828
+        typeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221876
+        isConnectionRequired: 1
+    - rid: 5035538188074221835
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Rectangles
+        owner:
+          rid: 5035538188074221828
+        typeName: UnityEngine.RectInt[], UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221852
+        - rid: 5035538188074221880
+        - rid: 5035538188074221880
+        - rid: 5035538188074221961
+    - rid: 5035538188074221836
+      type: {class: RandomBspTreeNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -389.0087
+          y: 432.4174
+          width: 277.14783
+          height: 348.10437
+        note: 
+        id: 4ed414b3-3c5a-47fd-b2c7-a2bab18890e4
+        providerNode:
+          rid: 5035538188074221837
+        consumerNode:
+          rid: 5035538188074221838
+        sizeIn:
+          rid: 5035538188074221839
+        minNumDivisionsIn:
+          rid: 5035538188074221840
+        maxNumDivisionsIn:
+          rid: 5035538188074221841
+        minDivideOffsetPercentageIn:
+          rid: 5035538188074221842
+        treeOut:
+          rid: 5035538188074221843
+    - rid: 5035538188074221837
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 19c90ed9-c087-4191-8d50-e9bc84c2bec3
+        outPorts:
+        - rid: 5035538188074221843
+    - rid: 5035538188074221838
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: bf724b25-e56d-4294-99db-ddf2f7a889c1
+        inPorts:
+        - rid: 5035538188074221839
+        - rid: 5035538188074221840
+        - rid: 5035538188074221841
+        - rid: 5035538188074221842
+    - rid: 5035538188074221839
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Size
+        owner:
+          rid: 5035538188074221836
+        typeName: UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221992
+        isConnectionRequired: 1
+    - rid: 5035538188074221840
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Min. Number of Divisions
+        owner:
+          rid: 5035538188074221836
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221976
+        isConnectionRequired: 0
+    - rid: 5035538188074221841
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Max. Number of Divisions
+        owner:
+          rid: 5035538188074221836
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221987
+        isConnectionRequired: 1
+    - rid: 5035538188074221842
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Min. Divide Offset Percentage
+        owner:
+          rid: 5035538188074221836
+        typeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221902
+        isConnectionRequired: 0
+    - rid: 5035538188074221843
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: BSP Tree
+        owner:
+          rid: 5035538188074221836
+        typeName: InsaneScatterbrain.MapGraph.BspTree, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221831
+    - rid: 5035538188074221846
+      type: {class: ConstantNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -41.739132
+          y: 518.4
+          width: 66.78261
+          height: 40.06958
+        note: 
+        id: 90583950-7eb8-49ab-932e-ee12d5db2594
+        outPorts:
+        - rid: 5035538188074221847
+        constTypeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        serializedVal: 1
+        serializedObj: {fileID: 0}
+    - rid: 5035538188074221847
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221846
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221832
+    - rid: 5035538188074221848
+      type: {class: DrawRectsNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 444.93915
+          y: 317.2174
+          width: 207.02606
+          height: 347.26956
+        note: 
+        id: 8f35af58-d8ef-45e6-9abd-bd1985d777b0
+        providerNode:
+          rid: 5035538188074221849
+        consumerNode:
+          rid: 5035538188074221850
+        textureIn:
+          rid: 5035538188074221851
+        rectanglesIn:
+          rid: 5035538188074221852
+        drawColorIn:
+          rid: 5035538188074221853
+        outlineOnlyIn:
+          rid: 5035538188074221854
+        textureOut:
+          rid: 5035538188074221855
+    - rid: 5035538188074221849
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: e8c57888-a0f1-48eb-b3e9-8be15b2fbe7f
+        outPorts:
+        - rid: 5035538188074221855
+    - rid: 5035538188074221850
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 09713e90-432a-4707-b2bb-c41580221c70
+        inPorts:
+        - rid: 5035538188074221851
+        - rid: 5035538188074221852
+        - rid: 5035538188074221853
+        - rid: 5035538188074221854
+    - rid: 5035538188074221851
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Texture
+        owner:
+          rid: 5035538188074221848
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221862
+        isConnectionRequired: 1
+    - rid: 5035538188074221852
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Rectangles
+        owner:
+          rid: 5035538188074221848
+        typeName: UnityEngine.RectInt[], UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221835
+        isConnectionRequired: 1
+    - rid: 5035538188074221853
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Draw Color
+        owner:
+          rid: 5035538188074221848
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221868
+        isConnectionRequired: 0
+    - rid: 5035538188074221854
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Outline Only?
+        owner:
+          rid: 5035538188074221848
+        typeName: System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: -2
+        isConnectionRequired: 0
+    - rid: 5035538188074221855
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Texture
+        owner:
+          rid: 5035538188074221848
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221886
+    - rid: 5035538188074221856
+      type: {class: EmptyTextureNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 100.17392
+          y: 14.191303
+          width: 218.71304
+          height: 323.8957
+        note: 
+        id: 68135a2f-aeec-41a9-99fa-fcf440597359
+        providerNode:
+          rid: 5035538188074221857
+        consumerNode:
+          rid: 5035538188074221858
+        sizeIn:
+          rid: 5035538188074221859
+        defaultColorIn:
+          rid: 5035538188074221860
+        maskIn:
+          rid: 5035538188074221861
+        textureOut:
+          rid: 5035538188074221862
+    - rid: 5035538188074221857
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: f3876750-e959-4f6d-b76d-2921262c66a0
+        outPorts:
+        - rid: 5035538188074221862
+    - rid: 5035538188074221858
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 4db5df76-afda-4916-8439-34f33d406f4a
+        inPorts:
+        - rid: 5035538188074221859
+        - rid: 5035538188074221860
+        - rid: 5035538188074221861
+    - rid: 5035538188074221859
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Size
+        owner:
+          rid: 5035538188074221856
+        typeName: UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221992
+        isConnectionRequired: 1
+    - rid: 5035538188074221860
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Default Color
+        owner:
+          rid: 5035538188074221856
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221864
+        isConnectionRequired: 0
+    - rid: 5035538188074221861
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Mask
+        owner:
+          rid: 5035538188074221856
+        typeName: InsaneScatterbrain.MapGraph.Mask, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: -2
+        isConnectionRequired: 0
+    - rid: 5035538188074221862
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Empty Texture
+        owner:
+          rid: 5035538188074221856
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221851
+    - rid: 5035538188074221863
+      type: {class: TransparentColorNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -71.791306
+          y: 162.78261
+          width: 147.75653
+          height: 40.069565
+        note: 
+        id: 2cc7e21a-1b7a-48c0-b553-9cc3d7795632
+        outPorts:
+        - rid: 5035538188074221864
+        colorOut:
+          rid: 5035538188074221864
+    - rid: 5035538188074221864
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221863
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221860
+    - rid: 5035538188074221867
+      type: {class: NamedColorNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 267.96524
+          y: 766.3305
+          width: 149.42609
+          height: 75.96521
+        note: 
+        id: faf2fd75-9c1f-4580-92fa-47e0907b7bfb
+        outPorts:
+        - rid: 5035538188074221868
+        namedColorId: 1ed0fec1-bc67-484f-aeef-99def0ab3d5f
+        colorOut:
+          rid: 5035538188074221868
+    - rid: 5035538188074221868
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221867
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221853
+    - rid: 5035538188074221873
+      type: {class: ConstantNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -90.156525
+          y: 575.1653
+          width: 67.61739
+          height: 40.06952
+        note: 
+        id: 5e1bbce0-5f85-4009-867a-110518b1df2c
+        outPorts:
+        - rid: 5035538188074221874
+        constTypeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        serializedVal: 60
+        serializedObj: {fileID: 0}
+    - rid: 5035538188074221874
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221873
+        typeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221833
+    - rid: 5035538188074221875
+      type: {class: ConstantNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -29.760015
+          y: 738.2401
+          width: 0
+          height: 0
+        note: 
+        id: 98666e4e-622b-4f5e-be87-585f15496484
+        outPorts:
+        - rid: 5035538188074221876
+        constTypeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        serializedVal: 99
+        serializedObj: {fileID: 0}
+    - rid: 5035538188074221876
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221875
+        typeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221834
+    - rid: 5035538188074221877
+      type: {class: ProcessGraphNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 413.2174
+          y: 65.11305
+          width: 250.43481
+          height: 100.17391
+        note: 
+        id: 560c2382-ce49-4a0d-b023-b3d1224ab3d0
+        providerNode:
+          rid: 5035538188074221878
+        consumerNode:
+          rid: 5035538188074221879
+        subGraph: {fileID: 11400000, guid: 54685eb38d0e70d51aa6ee268e2e201d, type: 2}
+        isNamed: 1
+    - rid: 5035538188074221878
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 74179074-4a5f-4715-b446-3f7348cc35b4
+        outPorts:
+        - rid: 5035538188074221881
+        - rid: 5035538188074221882
+    - rid: 5035538188074221879
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: e864df04-baca-4a40-9494-d61bc7df95e8
+        inPorts:
+        - rid: 5035538188074221880
+    - rid: 5035538188074221880
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Rectangles
+        owner:
+          rid: 5035538188074221877
+        typeName: UnityEngine.RectInt[], UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221835
+        isConnectionRequired: 1
+    - rid: 5035538188074221881
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Connected Points
+        owner:
+          rid: 5035538188074221877
+        typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int,
+          UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][],
+          InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221887
+        - rid: 5035538188074221887
+    - rid: 5035538188074221882
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Center Points
+        owner:
+          rid: 5035538188074221877
+        typeName: UnityEngine.Vector2Int[], UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedInPorts: []
+    - rid: 5035538188074221883
+      type: {class: DrawManhattanConnectionsNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 737.1131
+          y: 30.052174
+          width: 252.10431
+          height: 348.10437
+        note: 
+        id: 5d39117b-dfe1-4af2-9b02-aba800349e88
+        providerNode:
+          rid: 5035538188074221884
+        consumerNode:
+          rid: 5035538188074221885
+        textureIn:
+          rid: 5035538188074221886
+        connectionsIn:
+          rid: 5035538188074221887
+        drawColorIn:
+          rid: 5035538188074221888
+        connectionWidthIn:
+          rid: 5035538188074221889
+        textureOut:
+          rid: 5035538188074221890
+    - rid: 5035538188074221884
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 7dcfabce-a57b-4b98-bfca-a3fe3ac24049
+        outPorts:
+        - rid: 5035538188074221890
+    - rid: 5035538188074221885
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 8d13d2f7-f35d-4fd4-95eb-f0b21012c66e
+        inPorts:
+        - rid: 5035538188074221886
+        - rid: 5035538188074221887
+        - rid: 5035538188074221888
+        - rid: 5035538188074221889
+    - rid: 5035538188074221886
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Texture
+        owner:
+          rid: 5035538188074221883
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221855
+        isConnectionRequired: 1
+    - rid: 5035538188074221887
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Connected Points
+        owner:
+          rid: 5035538188074221883
+        typeName: InsaneScatterbrain.DataStructures.Pair`1[[UnityEngine.Vector2Int,
+          UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]][],
+          InsaneScatterbrain.Common, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221881
+        isConnectionRequired: 1
+    - rid: 5035538188074221888
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Draw Color
+        owner:
+          rid: 5035538188074221883
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221900
+        isConnectionRequired: 0
+    - rid: 5035538188074221889
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Connection Width
+        owner:
+          rid: 5035538188074221883
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221898
+        isConnectionRequired: 0
+    - rid: 5035538188074221890
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Texture
+        owner:
+          rid: 5035538188074221883
+        typeName: InsaneScatterbrain.MapGraph.TextureData, InsaneScatterbrain.MapGraph,
+          Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221786
+    - rid: 5035538188074221897
+      type: {class: ConstantNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 618.5739
+          y: 266.29565
+          width: 67.61743
+          height: 40.06958
+        note: 
+        id: 8e6cbaeb-1148-4850-815d-68069b24a893
+        outPorts:
+        - rid: 5035538188074221898
+        constTypeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        serializedVal: 1
+        serializedObj: {fileID: 0}
+    - rid: 5035538188074221898
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221897
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221889
+    - rid: 5035538188074221899
+      type: {class: NamedColorNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 469.14783
+          y: 176.13913
+          width: 149.42609
+          height: 75.96521
+        note: 
+        id: 6694f7d0-db5e-4fdf-9d70-b4822d392f9e
+        outPorts:
+        - rid: 5035538188074221900
+        namedColorId: 1ed0fec1-bc67-484f-aeef-99def0ab3d5f
+        colorOut:
+          rid: 5035538188074221900
+    - rid: 5035538188074221900
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221899
+        typeName: UnityEngine.Color32, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+          PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221888
+    - rid: 5035538188074221901
+      type: {class: ConstantNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -627.75653
+          y: 627.7566
+          width: 70.121704
+          height: 40.06952
+        note: 
+        id: f35ba1fb-ec5f-4557-9367-536c6ea57cb3
+        outPorts:
+        - rid: 5035538188074221902
+        constTypeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        serializedVal: 30
+        serializedObj: {fileID: 0}
+    - rid: 5035538188074221902
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221901
+        typeName: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221842
+    - rid: 5035538188074221960
+      type: {class: OutputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 369.4536
+          y: 591.6336
+          width: 0
+          height: 0
+        note: 
+        id: 274092e3-8e36-465c-9ed9-43423e1d0e80
+        inPorts:
+        - rid: 5035538188074221961
+        outputParameterId: dcb386a9-a4dc-48c2-a837-53544e190abc
+        outputTypeName: UnityEngine.RectInt[], UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+    - rid: 5035538188074221961
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221960
+        typeName: UnityEngine.RectInt[], UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedOut:
+          rid: 5035538188074221835
+        isConnectionRequired: 0
+    - rid: 5035538188074221975
+      type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -831.4435
+          y: 496.69565
+          width: 121.878235
+          height: 40.06958
+        note: 
+        id: 0571f2f4-8a47-40a6-859d-b4dc6eb57d5f
+        outPorts:
+        - rid: 5035538188074221976
+        inputParameterId: bfe38872-1c32-4b77-ac72-bb693836c3ce
+        inputTypeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+    - rid: 5035538188074221976
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221975
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221840
+        - rid: 5035538188074221986
+    - rid: 5035538188074221983
+      type: {class: AddIntsNode, ns: InsaneScatterbrain.MapGraph, asm: InsaneScatterbrain.MapGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -682.0174
+          y: 527.58264
+          width: 124.38257
+          height: 100.17395
+        note: 
+        id: c26480c1-c9ca-4236-9a48-cac4873709f5
+        providerNode:
+          rid: 5035538188074221984
+        consumerNode:
+          rid: 5035538188074221985
+    - rid: 5035538188074221984
+      type: {class: ProcessorNode/ProcessorProviderNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 8393718e-616f-4658-9849-3ce9689f6161
+        outPorts:
+        - rid: 5035538188074221987
+    - rid: 5035538188074221985
+      type: {class: ProcessorNode/ProcessorConsumerNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: 0
+          y: 0
+          width: 0
+          height: 0
+        note: 
+        id: 0796404d-0b98-4d3c-82f5-c4aa8578c3e5
+        inPorts:
+        - rid: 5035538188074221986
+        - rid: 5035538188074221988
+    - rid: 5035538188074221986
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: A
+        owner:
+          rid: 5035538188074221983
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221976
+        isConnectionRequired: 1
+    - rid: 5035538188074221987
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: Result
+        owner:
+          rid: 5035538188074221983
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221841
+    - rid: 5035538188074221988
+      type: {class: InPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: B
+        owner:
+          rid: 5035538188074221983
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedOut:
+          rid: 5035538188074221990
+        isConnectionRequired: 1
+    - rid: 5035538188074221989
+      type: {class: ConstantNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -809.73914
+          y: 587.687
+          width: 67.61737
+          height: 40.06958
+        note: 
+        id: 7981f659-d5d4-47ae-bcff-a95638ad85b5
+        outPorts:
+        - rid: 5035538188074221990
+        constTypeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral,
+          PublicKeyToken=b77a5c561934e089
+        serializedVal: 1
+        serializedObj: {fileID: 0}
+    - rid: 5035538188074221990
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221989
+        typeName: System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+        connectedInPorts:
+        - rid: 5035538188074221988
+    - rid: 5035538188074221991
+      type: {class: InputNode, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        graph: {fileID: 0}
+        rect:
+          serializedVersion: 2
+          x: -496.69568
+          y: 353.11304
+          width: 75.96524
+          height: 40.06958
+        note: 
+        id: 4a6e4a27-709e-49f4-9d0b-6253bbbb45fe
+        outPorts:
+        - rid: 5035538188074221992
+        inputParameterId: ddc69435-5cf8-45bd-ac9b-d4596e8e7cc2
+        inputTypeName: UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+    - rid: 5035538188074221992
+      type: {class: OutPort, ns: InsaneScatterbrain.ScriptGraph, asm: InsaneScatterbrain.ScriptGraph}
+      data:
+        name: 
+        owner:
+          rid: 5035538188074221991
+        typeName: UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        connectedInPorts:
+        - rid: 5035538188074221839
+        - rid: 5035538188074221859
