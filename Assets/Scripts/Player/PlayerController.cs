@@ -167,11 +167,13 @@ public class PlayerController : MonoBehaviour
 
     private void NextLevel()
     {
-        TransitionController.LoadWithTransition("Game Scene", "Game Scene").Forget();
+        TransitionController.LoadWithTransition(gameObject.scene.name, $"Level {gameObject.scene.buildIndex + 1}").Forget();
+        //if (gameObject.scene.name == "Level 10")
+        //  TransitionController.LoadWithTransition(gameObject.scene.name, "You win").Forget();
     }
     
     private void GameOver()
     {
-        TransitionController.LoadWithTransition("Game Scene", "Game Scene").Forget();
+        TransitionController.LoadWithTransition(gameObject.scene.name, gameObject.scene.name).Forget();
     }
 }

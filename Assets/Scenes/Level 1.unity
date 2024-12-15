@@ -255,11 +255,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2250798564089643906, guid: 31972533908f0404c8de0b1fe8390204, type: 3}
   m_PrefabInstance: {fileID: 1053659559}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &184906310 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9141778746329229307, guid: 2c4c0e2fd3ebcce45978430e146b7556, type: 3}
-  m_PrefabInstance: {fileID: 7465963157563290751}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &235067368
 GameObject:
   m_ObjectHideFlags: 0
@@ -1197,11 +1192,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!1 &326467244 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4720512172457887987, guid: 7e478094652f9bd4ea9b44b735de44e3, type: 3}
-  m_PrefabInstance: {fileID: 3108401739239694496}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &396574853
 GameObject:
   m_ObjectHideFlags: 0
@@ -1501,17 +1491,6 @@ MonoBehaviour:
   isSettings: 1
   mainMenu: {fileID: 742347002}
   settingsMenu: {fileID: 1868143582}
---- !u!114 &437761589 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3727473848587112555, guid: aee13420e17a9604bba6317d220e02f8, type: 3}
-  m_PrefabInstance: {fileID: 1594038963}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 911e296c023d98241a2aef5e59fb326c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &469613334
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2385,8 +2364,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1117822326}
   - component: {fileID: 1117822325}
-  - component: {fileID: 1117822324}
-  - component: {fileID: 1117822327}
   m_Layer: 10
   m_Name: Grid
   m_TagString: Untagged
@@ -2394,24 +2371,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1117822324
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1117822323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40a9e6deb56a4176a064d19a23a9e909, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  seed: 5
-  level: 3
-  player: {fileID: 437761589}
-  door: {fileID: 184906310}
-  key: {fileID: 326467244}
-  tilemap: {fileID: 282652330}
 --- !u!156049354 &1117822325
 Grid:
   m_ObjectHideFlags: 0
@@ -2441,55 +2400,6 @@ Transform:
   - {fileID: 954803070}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1117822327
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1117822323}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d94fdd1fb77fc654f8f7541901d8e774, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  serializedObjectVersion:
-    version: 1.27.1
-  paramsIn:
-    names:
-    - ddc69435-5cf8-45bd-ac9b-d4596e8e7cc2
-    - bfe38872-1c32-4b77-ac72-bb693836c3ce
-    typeNames:
-    - UnityEngine.Vector2Int, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
-      PublicKeyToken=null
-    - System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-    serializedValues:
-    - 35,35
-    - 5
-    objectNames:
-    - edc408df-ed41-4124-8e7b-76811cafef6d
-    serializedObjects:
-    - {fileID: 282652330}
-    objectArrayNames: []
-    serializedObjectArrays: []
-  runOnAwake: 0
-  runOnStart: 0
-  runAsynchronously: 0
-  enableMultiThreading: 0
-  enableMainThreadTimePerFrameLimit: 1
-  targetTimePerFrame: 16.666666
-  enableObjectPooling: 1
-  skipChecks: 0
-  graphProcessor:
-    graph: {fileID: 11400000, guid: d5837693dee7a5e4ba6329af9c0dcc6f, type: 2}
-    componentDependencies: []
-    seedType: 0
-    seed: 0
-    seedGuid: 
-    isSeedRandom: 1
-  processed:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1250260709 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4834748118129515427, guid: 64dec1beb0afca441b432436c86de483, type: 3}
