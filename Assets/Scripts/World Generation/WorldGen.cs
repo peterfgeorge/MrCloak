@@ -2,7 +2,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
+using InsaneScatterbrain.MapGraph;
+using InsaneScatterbrain.ScriptGraph;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
@@ -16,190 +19,90 @@ namespace DefaultNamespace.World_Generation
     public class WorldGen : MonoBehaviour, IExtendTransition
     {
         public int seed = 3;
-        public WorldGenParameters parameters = new(){roomCountMin = 5, roomCountMax = 15};
-        public Tilemap tilemap;
-        public List<DungeonRoom> rooms = new();
-        public bool enableFogOfWar;
-        public TileBase corridorBrush;
-        public TileBase corridorPlaceholder;
-        private TileBase[] _tiles = Array.Empty<TileBase>();
-        private TileBase[] _roomTiles = Array.Empty<TileBase>();
-
+        public int level = 3;
+        
         public PlayerController player;
-        [SerializeField] private SpriteRenderer fogOfWarSprite;
-        [SerializeField] private Texture2D fogOfWarTexture;
+        public GameObject door;
+        public GameObject key;
+        [SerializeField] private Tilemap tilemap;
+        
         private bool _initialized;
         private TileData _tileData;
 
-        private List<(string, Vector3)> _debugText = new ();
-        
-        public UniTask OnInitialize()
+        private const int MinDivision = 1;
+        private const int DivisionScaling = 2;
+        private static readonly Vector2Int MinSize = new(30, 30);
+        private static readonly Vector2 SizeScaling = new(5, 5);
+
+        public static bool ShouldLoadSave;
+        private ScriptGraphRunner _runner;
+
+        public async UniTask OnInitialize()
         {
+            await UniTask.SwitchToMainThread();
             _initialized = true;
-            return Generate(seed, parameters);
+            
+            _runner = GetComponent<ScriptGraphRunner>();
+
+            if (ShouldLoadSave)
+            {
+                await LoadWorld();
+            }
+            else
+            {
+                await GenerateWorld();
+            }
         }
 
-        public async UniTask Generate(int seed, WorldGenParameters parameters)
+        private async UniTask LoadWorld()
         {
-            _debugText.Clear();
-            tilemap.CompressBounds();
+            
+        }
+
+        private async UniTask GenerateWorld()
+        {
+            var tcs = new UniTaskCompletionSource();
             Random.InitState(seed);
-            var roomCount = Random.Range(parameters.roomCountMin, parameters.roomCountMax);
+            _runner.SetStaticSeed(seed);
+            _runner.SetIsSeedRandom(false);
+            _runner.SetIn("Min Divisions", MinDivision + Mathf.FloorToInt(DivisionScaling * Mathf.Log(level, 2)));
+            _runner.SetIn("Size", MinSize + Vector2Int.RoundToInt(SizeScaling * Mathf.Log(level, 2)));
+            _runner.OnProcessed += Tcs;
+            _runner.Run();
+            await tcs.Task;
+            _runner.OnProcessed -= Tcs;
+            var rooms = new List<RectInt>(_runner.LatestResult["Rooms"] as RectInt[] ?? Array.Empty<RectInt>());
             
-            for (var i = 0; i < roomCount; i++)
-            {
-                var room = rooms[Random.Range(0, rooms.Count)];
-                SpawnRoom(room);
-            }
-
-            CreateFogOfWar();
-            var cellBounds = tilemap.cellBounds;
-            var cellBoundsPositions = cellBounds.allPositionsWithin.ToEnumerable().ToArray();
-            Array.Resize(ref _tiles, cellBounds.size.x * cellBounds.size.y);
-            var corridors = new List<IEnumerator<Vector3Int?>>();
-            var placedCorridors = new List<Vector3Int>();
+            var playerRoomIndex = Random.Range(0, rooms.Count);
+            var playerRoom = rooms[playerRoomIndex];
+            rooms.RemoveAt(playerRoomIndex);
             
-            for (var i = 0; i < tilemap.GetTilesBlockNonAlloc(tilemap.cellBounds, _tiles); i++)
-            {
-                if (_tiles[i] is not CorridorTile _) continue;
-                var dir = Mathf.RoundToInt((tilemap.GetTransformMatrix(cellBoundsPositions[i]).rotation.eulerAngles.z / 90f) % 4);
-                corridors.Add(WalkCorridors(cellBoundsPositions[i], dir).GetEnumerator());
-            }
+            var keyRoomIndex = Random.Range(0, rooms.Count);
+            var keyRoom = rooms[keyRoomIndex];
+            rooms.RemoveAt(keyRoomIndex);
+            
+            var exitRoomIndex = Random.Range(0, rooms.Count);
+            var exitRoom = rooms[exitRoomIndex];
+            rooms.RemoveAt(exitRoomIndex);
 
-            var toBeRemoved = new List<int>();
-            while (corridors.Count > 0)
-            {
-                toBeRemoved.Clear();
-                for (var i = corridors.Count - 1; i >= 0; i--)
-                {
-                    if (!corridors[i].MoveNext())
-                        toBeRemoved.Add(i);
-                    else if(corridors[i].Current.HasValue)
-                        placedCorridors.Add(corridors[i].Current.Value);
-                }
+            player.transform.position = ToWorld(playerRoom.center);
+            key.transform.position = ToWorld(keyRoom.center);
 
-                foreach (var index in toBeRemoved)
-                {
-                    corridors.RemoveAt(index);
-                }
-            }
-
-            foreach (var placedCorridor in placedCorridors)
-            {
-                tilemap.SetTile(placedCorridor, corridorBrush);
-            }
+            var doorSourcePos = ToWorld(exitRoom.center);
+            
+            GetComponentInChildren<CompositeCollider2D>().GenerateGeometry();
+            var hit = Physics2D.Raycast(doorSourcePos, Vector2.up, 99, LayerMask.GetMask("Walls"));
+            door.transform.position = hit ? hit.point + Vector2.up : doorSourcePos;
+            
+            return;
+            void Tcs(IReadOnlyDictionary<string, object> obj) => tcs.TrySetResult();
         }
 
-        private IEnumerable<Vector3Int?> WalkCorridors(Vector3Int position, int dir, int corridorLength = 0)
+        private Vector3 ToWorld(Vector2 input) => input * 6;
+
+        private static Vector3Int ToVector3(Vector2Int vector2Int)
         {
-            var right = (dir + 1) % 4;
-            var left = (dir + 3) % 4;
-            if (corridorLength > 40)
-            {
-                _debugText.Add(($"broken too long! {corridorLength}", tilemap.CellToWorld(position)));
-                foreach (var pos in CancelCorridor())
-                {
-                    yield return pos;
-                }
-                yield break;
-            }
-            
-            tilemap.SetTile(position, corridorPlaceholder);
-            
-            if (tilemap.GetTile(position + DirectionToVector(right)) == corridorPlaceholder || 
-                tilemap.GetTile(position + DirectionToVector(left)) == corridorPlaceholder ||
-                tilemap.GetTile(position + DirectionToVector(dir)) == corridorPlaceholder)
-            {
-                _debugText.Add(($"success {corridorLength}", tilemap.CellToWorld(position)));
-                for (int i = 0; i <= corridorLength; i++)
-                {
-                    yield return position - DirectionToVector(dir) * i;
-                }
-                yield break;
-            }
-            
-            if (tilemap.GetTile(position + DirectionToVector(dir)) != null)
-            {
-                _debugText.Add(($"broken {corridorLength}", tilemap.CellToWorld(position)));
-                foreach (var pos in CancelCorridor())
-                {
-                    yield return pos;
-                }
-                yield break;
-            }
-            
-            //Move
-            position += DirectionToVector(dir);
-            
-            //Paint more
-            foreach (var corridorPos in WalkCorridors(position, dir, corridorLength + 1))
-            {
-                yield return corridorPos;
-            }
-            yield break;
-            IEnumerable<Vector3Int?> CancelCorridor()
-            {
-
-                while (tilemap.GetTile(position + DirectionToVector(right)) != corridorPlaceholder &&
-                    tilemap.GetTile(position + DirectionToVector(left)) != corridorPlaceholder &&
-                    corridorLength >= 0)
-                {
-                    tilemap.SetTile(position, null);
-                    position -= DirectionToVector(dir);
-                    corridorLength--;
-                    yield return null;
-                }
-                for (var i = 0; i <= corridorLength; i++)
-                {
-                    yield return position - DirectionToVector(dir) * i;
-                }
-            }
-        }
-
-        private void OnDrawGizmos()
-        {
-            Handles.BeginGUI();
-            foreach (var pair in _debugText)
-            {
-                Handles.Label(pair.Item2, pair.Item1);
-            }
-            Handles.EndGUI();
-        }
-
-        private Vector3Int DirectionToVector(int direction)
-        {
-            return direction switch
-            {
-                0 => new Vector3Int(0, 1, 0),
-                1 => new Vector3Int(-1, 0, 0),
-                2 => new Vector3Int(0, -1, 0),
-                3 => new Vector3Int(1, 0, 0),
-                _ => new Vector3Int(0, 1, 0),
-            };
-        }
-
-        private void CreateFogOfWar()
-        {
-            if (!enableFogOfWar) return;
-            if(fogOfWarTexture != null)
-                Destroy(fogOfWarTexture);
-            tilemap.CompressBounds();
-            var cellBounds = tilemap.cellBounds;
-            fogOfWarTexture = new Texture2D(cellBounds.size.x, cellBounds.size.y, TextureFormat.R8, false)
-                {
-                    filterMode = FilterMode.Point
-                };
-            fogOfWarTexture.SetPixels32(Enumerable.Repeat(new Color32(0, 0, 0, 255), cellBounds.size.x * cellBounds.size.y).ToArray());
-            fogOfWarTexture.Apply();
-
-            var cellSize = tilemap.cellSize;
-            var center = cellBounds.center;
-            center.Scale(cellSize);
-            var fogOfWarTransform = fogOfWarSprite.transform;
-            fogOfWarTransform.position = center;
-            fogOfWarTransform.localScale = new Vector3(cellBounds.size.x * cellSize.x, cellBounds.size.y * cellSize.y, 1);
-            
-            fogOfWarSprite.material.SetTexture("_Fog", fogOfWarTexture);
+            return new Vector3Int(vector2Int.x, vector2Int.y, 0);
         }
 
         private void OnEnable()
@@ -210,77 +113,7 @@ namespace DefaultNamespace.World_Generation
 
         private void OnDisable()
         {
-            if(fogOfWarTexture != null)
-                Destroy(fogOfWarTexture);
+            
         }
-
-        private static readonly Vector3Int One = new(1, 1);
-        
-        private void SpawnRoom(DungeonRoom room, int depth = 0)
-        {
-            if (depth > 20) return;
-            room.tilemap.CompressBounds();
-            var bounds = room.tilemap.cellBounds;
-            bounds = new BoundsInt(bounds.position - One, bounds.size + One + One);
-            var cellBounds = tilemap.cellBounds;
-            
-            if(bounds.size.y * bounds.size.x > _roomTiles.Length)
-                Array.Resize(ref _roomTiles, bounds.size.y * bounds.size.x);
-            
-            room.tilemap.GetTilesBlockNonAlloc(bounds, _roomTiles);
-            
-            var matrices = bounds.allPositionsWithin.ToEnumerable().Select(pos => room.tilemap.GetTransformMatrix(pos)).ToArray();
-            
-            bounds.position = new Vector3Int(
-                Random.Range(cellBounds.xMin - bounds.size.x,
-                    cellBounds.xMax + bounds.size.x),
-                Random.Range(cellBounds.yMin - bounds.size.y,
-                    cellBounds.yMax + bounds.size.y), 0);
-            
-            if(bounds.size.y * bounds.size.x > _tiles.Length)
-                Array.Resize(ref _tiles, bounds.size.y * bounds.size.x);
-                
-            var tileCount = tilemap.GetTilesBlockNonAlloc(bounds, _tiles);
-            var occupied = _tiles.Take(tileCount).Any(tile => tile != null);
-            if (occupied)
-            {
-                SpawnRoom(room, depth + 1);
-                return;
-            }
-
-            tilemap.SetTilesBlock(bounds, _roomTiles);
-            
-            var positions = bounds.allPositionsWithin.ToEnumerable().ToArray();
-            
-            for (var i = 0; i < positions.Length; i++)
-            {
-                var pos = positions[i];
-                tilemap.SetTransformMatrix(pos, matrices[i]);
-            }
-            
-            tilemap.CompressBounds();
-        }
-
-        private Vector3Int ToInt(Vector3 vector)
-        {
-            return new Vector3Int(Mathf.RoundToInt(vector.x), Mathf.RoundToInt(vector.y), Mathf.RoundToInt(vector.z));
-        }
-
-        private void Update()
-        {
-            if (enableFogOfWar)
-            {
-                var texturePos = tilemap.WorldToCell(player.transform.position) - tilemap.cellBounds.min;
-                fogOfWarTexture.SetPixel(texturePos.x, texturePos.y, Color.white);
-                fogOfWarTexture.Apply();
-            }
-        }
-    }
-
-    [Serializable]
-    public struct WorldGenParameters
-    {
-        public int roomCountMin;
-        public int roomCountMax;
     }
 }

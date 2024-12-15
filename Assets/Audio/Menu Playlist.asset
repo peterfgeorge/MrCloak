@@ -19,9 +19,9 @@ MonoBehaviour:
   MaxAmountOfPlays: 10
   NextPlaylist: {fileID: 0}
   Songs:
-  - Name: 8 Bit Retro Funk
-    Clip: {fileID: 8300000, guid: 0469376ba5226144dbce9f25041f186e, type: 3}
-    PlayCount: 0
+  - Name: 8 Bit Surf
+    Clip: {fileID: 8300000, guid: 7fd1c9f850fc5874e91c51d631f7bcd1, type: 3}
+    PlayCount: 1
     Options:
       Initialized: 1
       MmSoundManagerTrack: 1
@@ -29,7 +29,7 @@ MonoBehaviour:
       Loop: 0
       Volume: 1
       Pitch: 1
-      ID: 0
+      ID: 1
       Fade: 0
       FadeInitialVolume: 0
       FadeDuration: 1
@@ -111,4 +111,4 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
-  PlayCount: 0
+  PlayCount: 1

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5211426666333777492}
   - component: {fileID: 886269847143047815}
   - component: {fileID: 8126730910640201097}
+  - component: {fileID: 5426155605443729451}
   - component: {fileID: 5768322181884407594}
   - component: {fileID: 2784599969460316835}
   - component: {fileID: 908021716335136502}
@@ -98,6 +99,29 @@ MonoBehaviour:
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
   FollowOffset: {x: 0, y: 0, z: -10}
+--- !u!114 &5426155605443729451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8816796721126316396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ApplyAfter: 2
+  ChannelMask: 1
+  Gain: 1
+  Use2DDistance: 1
+  UseCameraSpace: 1
+  ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!114 &5768322181884407594
 MonoBehaviour:
   m_ObjectHideFlags: 0

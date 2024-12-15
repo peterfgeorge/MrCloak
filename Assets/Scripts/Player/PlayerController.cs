@@ -1,4 +1,7 @@
 using System;
+using Cysharp.Threading.Tasks;
+using DefaultNamespace;
+using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -17,7 +20,11 @@ public class PlayerController : MonoBehaviour
 
     public Animator animator;
     private SpriteRenderer spriteRenderer;
-
+    public float footstepTime = 0.6f;
+    public MMF_Player footstepFeedback;
+    public MMF_Player rollUseFeedback;
+    public MMF_Player rollRegenFeedback;
+    
     public Transform feetPos;
     public CapsuleCollider2D playerCollider;
     public LayerMask whatIsLight;
@@ -25,6 +32,7 @@ public class PlayerController : MonoBehaviour
     private bool inLight;
     private bool inDeathLight;
     public float checkRadius;
+    private float _footstepTimer = 0;
     private float lightTimer = 0;
     private float deathLightTimer = 0;
     private Collider2D currentLightCollider;
@@ -52,19 +60,24 @@ public class PlayerController : MonoBehaviour
             Debug.Log(lightTimer);
             if(lightTimer > 1.5f) {
                 Debug.Log("ENEMIES ARE NOW CHASING YOU!!!");
-                henchmenChase(currentLight);
+                HenchmenChase(currentLight);
             }
         } else if(inDeathLight) {
             deathLightTimer += Time.deltaTime;
             Debug.Log(lightTimer);
             if(deathLightTimer > 0.1f) {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                GameOver();
             }
         } else {
             lightTimer = 0;
         }
 
+        var prevRollCooldown = rollCooldown;
         rollCooldown += Time.deltaTime;
+        if (prevRollCooldown < 1.5f && rollCooldown >= 1.5f)
+        {
+            rollRegenFeedback.PlayFeedbacks();
+        }
 
         if (!isRolling)
         {
@@ -78,6 +91,20 @@ public class PlayerController : MonoBehaviour
                 transform.eulerAngles = new Vector3(0, 180, 0);
             else
                 transform.eulerAngles = Vector3.zero;
+
+            if (movement.sqrMagnitude != 0)
+            {
+                _footstepTimer -= Time.deltaTime;
+                if (_footstepTimer <= 0)
+                {
+                    _footstepTimer = footstepTime;
+                    footstepFeedback.PlayFeedbacks();
+                }
+            }
+            else
+            {
+                _footstepTimer = 0f;
+            }
         }
     }
 
@@ -85,9 +112,9 @@ public class PlayerController : MonoBehaviour
     {
         if (!isRolling)
         {
-            rb.MovePosition(rb.position + movement * moveSpeed * Time.fixedDeltaTime);
+            rb.linearVelocity = movement * moveSpeed;
         } else {
-            rb.MovePosition(rb.position + movement * rollSpeed * Time.fixedDeltaTime);
+            rb.linearVelocity = movement * rollSpeed;
         }
     }
 
@@ -95,9 +122,9 @@ public class PlayerController : MonoBehaviour
     {
         if (!isRolling && rollCooldown >= 1.5f && (Math.Abs(movement.x) > .1f || Math.Abs(movement.y) > .1))
         {
-            
             isRolling = true;
             animator.SetBool("IsRolling", true);
+            rollUseFeedback.PlayFeedbacks();
         }
     }
 
@@ -110,18 +137,19 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision) {
         if(collision.gameObject.tag.Equals("Enemy")) {
-             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            GameOver();
         } else if(collision.gameObject.tag.Equals("Key")) {
-             Destroy(collision.gameObject);
-             foundKey = true;
-             Debug.Log("Found Key!");
-        } else if(collision.gameObject.tag.Equals("Door") && foundKey) {
-             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-             Debug.Log("Level Complete!");
+            Destroy(collision.gameObject);
+            foundKey = true;
+            Debug.Log("Found Key!");
+        } else if(collision.gameObject.tag.Equals("Door") && foundKey)
+        {
+            NextLevel();
+            Debug.Log("Level Complete!");
         }
     }
 
-    private void henchmenChase(GameObject currentLight) {
+    private void HenchmenChase(GameObject currentLight) {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         foreach (GameObject enemy in enemies)
         {
@@ -135,5 +163,15 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void NextLevel()
+    {
+        TransitionController.LoadWithTransition("Game Scene", "Game Scene").Forget();
+    }
+    
+    private void GameOver()
+    {
+        TransitionController.LoadWithTransition("Game Scene", "Game Scene").Forget();
     }
 }

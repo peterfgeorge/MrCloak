@@ -42,7 +42,7 @@ namespace DefaultNamespace
 
         private void Update()
         {
-            _animatedProgress = Mathf.Lerp(_animatedProgress, progress, Time.deltaTime * speed);
+            _animatedProgress = Mathf.Lerp(_animatedProgress, progress, Time.unscaledDeltaTime * speed);
             progressBar.fillAmount = _animatedProgress;
         }
 
@@ -63,7 +63,7 @@ namespace DefaultNamespace
         private async UniTask HideTransition()
         {
             ReportProgress(1);
-            await UniTask.Delay(250);
+            await UniTask.Delay(250, DelayType.UnscaledDeltaTime);
             while (fadeProgress >= 0)
             {
                 fadeProgress -= Time.unscaledDeltaTime / duration;
@@ -90,7 +90,7 @@ namespace DefaultNamespace
             //Enable transition camera, to prevent any artifacts
             Instance.camera.gameObject.SetActive(true);
             //Arbitrary delay
-            await UniTask.Delay(50);
+            await UniTask.Delay(50, DelayType.UnscaledDeltaTime);
             
             var loadOperation = SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Additive);
             var progressWatcher = Observable.EveryUpdate(UnityFrameProvider.Update).Subscribe(x => Instance.ReportProgress(loadOperation.progress));
@@ -98,7 +98,7 @@ namespace DefaultNamespace
             progressWatcher.Dispose();
 
             var scene = SceneManager.GetSceneByName(nextScene);
-
+            
             await UniTask.WhenAll(scene.GetRootGameObjects()
                 .SelectMany(go => go.GetComponents<IExtendTransition>())
                 .Where(t => t != null)
@@ -107,6 +107,7 @@ namespace DefaultNamespace
             
             Instance.camera.gameObject.SetActive(false);
             await Instance.HideTransition();
+            SceneManager.SetActiveScene(scene);
             //Release so other transitions can happen
             _semaphore.Release();
         }
