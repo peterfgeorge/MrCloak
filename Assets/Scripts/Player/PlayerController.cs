@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
     public Animator animator;
     private SpriteRenderer spriteRenderer;
     public float footstepTime = 0.6f;
+    public MMF_Player deathFeedback;
     public MMF_Player footstepFeedback;
     public MMF_Player rollUseFeedback;
     public MMF_Player rollRegenFeedback;
@@ -37,7 +38,7 @@ public class PlayerController : MonoBehaviour
     private float deathLightTimer = 0;
     private Collider2D currentLightCollider;
     private GameObject currentLight;
-
+    private bool _dead;
     public bool foundKey = false;
 
     void Start()
@@ -50,6 +51,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (_dead) return;
         currentLightCollider = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
         inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
         inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
@@ -66,7 +68,7 @@ public class PlayerController : MonoBehaviour
             deathLightTimer += Time.deltaTime;
             Debug.Log(lightTimer);
             if(deathLightTimer > 0.1f) {
-                GameOver();
+                GameOver().Forget();
             }
         } else {
             lightTimer = 0;
@@ -110,6 +112,7 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (_dead) return;
         if (!isRolling)
         {
             rb.linearVelocity = movement * moveSpeed;
@@ -137,7 +140,7 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision) {
         if(collision.gameObject.tag.Equals("Enemy")) {
-            GameOver();
+            GameOver().Forget();
         } else if(collision.gameObject.tag.Equals("Key")) {
             Destroy(collision.gameObject);
             foundKey = true;
@@ -150,16 +153,14 @@ public class PlayerController : MonoBehaviour
     }
 
     private void HenchmenChase(GameObject currentLight) {
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        foreach (GameObject enemy in enemies)
+        foreach (var henchman in LargeHenchman.Henchmen)
         {
-            LargeHenchman largeHenchman = enemy.GetComponent<LargeHenchman>();
-            if (largeHenchman != null && largeHenchman.lights != null)
+            if (henchman.lights != null)
             {
                 // Check if the list of lights contains the currentLight
-                if (largeHenchman.lights.Contains(currentLight))
+                if (henchman.lights.Contains(currentLight))
                 {
-                    largeHenchman.chasing = true;
+                    henchman.chasing = true;
                 }
             }
         }
@@ -167,13 +168,20 @@ public class PlayerController : MonoBehaviour
 
     private void NextLevel()
     {
-        TransitionController.LoadWithTransition(gameObject.scene.name, $"Level {gameObject.scene.buildIndex + 1}").Forget();
-        //if (gameObject.scene.name == "Level 10")
-        //  TransitionController.LoadWithTransition(gameObject.scene.name, "You win").Forget();
+        if (gameObject.scene.buildIndex == 3)
+        {
+            TransitionController.LoadWithTransition(gameObject.scene.path, "Thanks for playing").Forget();
+            return;
+        }
+        TransitionController.LoadWithTransition(gameObject.scene.path, $"Level {gameObject.scene.buildIndex + 1}").Forget();
     }
     
-    private void GameOver()
+    private async UniTask GameOver()
     {
-        TransitionController.LoadWithTransition(gameObject.scene.name, gameObject.scene.name).Forget();
+        if (_dead) return;
+        _dead = true;
+        deathFeedback.PlayFeedbacks();
+        await UniTask.Delay(1000, DelayType.UnscaledDeltaTime);
+        await TransitionController.LoadWithTransition(gameObject.scene.name, gameObject.scene.name);
     }
 }

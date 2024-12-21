@@ -9,7 +9,7 @@ namespace DefaultNamespace.UI
     {
         public override void ClickHandler()
         {
-            TransitionController.LoadWithTransition("Main Menu", "Level 1").Forget();
+            TransitionController.LoadWithTransition("Main Menu", "Scenes/Level 1").Forget();
         }
     }
 }

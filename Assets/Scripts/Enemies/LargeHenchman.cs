@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 
 public class LargeHenchman : MonoBehaviour
 {
+    public static List<LargeHenchman> Henchmen = new();
     public float moveSpeed = 5f;
     Rigidbody2D rb;
     private Transform target;
@@ -15,6 +17,16 @@ public class LargeHenchman : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         target = GameObject.FindWithTag("Player").transform;
         Debug.Log(target);
+    }
+
+    private void OnEnable()
+    {
+        Henchmen.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        Henchmen.Remove(this);
     }
 
     // Update is called once per frame
@@ -33,8 +45,9 @@ public class LargeHenchman : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collision) {
-        Debug.Log("triggered!");
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (!collision.gameObject.CompareTag("Player")) return;
         chasing = true;
         animator.SetBool("IsChasing", true);
     }

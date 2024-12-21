@@ -84,6 +84,7 @@ namespace DefaultNamespace
             await UniTask.WaitUntil(() => Instance != null, cancellationToken: UniTask.Delay(1000, DelayType.Realtime).ToCancellationToken());
             //Wait for any existing transitions
             await _semaphore.WaitAsync();
+            Debug.Log($"Loading {nextScene}");
             await Instance.ShowTransition();
             //Unload previous scene
             await SceneManager.UnloadSceneAsync(currentScene);
