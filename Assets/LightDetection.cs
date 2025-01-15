@@ -10,6 +10,7 @@ public class LightDetection : MonoBehaviour
     public LayerMask targetLayer;
     private Vector2 lightPosition;
     private float lightAngleX;
+    private bool wasPlayerHit = false;
     
     private float a;
     private float b;
@@ -58,12 +59,29 @@ public class LightDetection : MonoBehaviour
                 if (hasLineOfSight)
                 {
                     Debug.DrawRay(lightPosition, relativePlayerPosition, Color.green);
-                    Debug.Log("Player is within ellipse and ray hit the player!");
+                    //Debug.Log("Player is within ellipse and ray hit the player!");
+
+                    PlayerController playerScript = ray.collider.GetComponent<PlayerController>();
+                    if (playerScript != null)
+                    {
+                        playerScript.OnRaycastHit(gameObject); // Pass the source GameObject
+                        wasPlayerHit = true;
+                    }
+                }
+                else if (wasPlayerHit) {
+                    // Ray no longer hitting the player
+                    PlayerController playerScript = player.GetComponent<PlayerController>();
+                    if (playerScript != null)
+                    {
+                        playerScript.OnRaycastExit();
+                        wasPlayerHit = false; // Reset the flag
+                    }
+                    Debug.Log("FUCKKKKK");
                 }
                 else
                 {
                     Debug.DrawRay(lightPosition, relativePlayerPosition, Color.red);
-                    Debug.Log("Player is within ellipse, but ray hit another object.");
+                    //Debug.Log("Player is within ellipse, but ray hit another object.");
                 }
             }
         }
@@ -72,7 +90,18 @@ public class LightDetection : MonoBehaviour
             // Player is outside the ellipse
             hasLineOfSight = false;
             Debug.DrawRay(lightPosition, relativePlayerPosition.normalized, Color.blue);
-            Debug.Log("Player is outside the ellipse.");
+            //Debug.Log("Player is outside the ellipse.");
+            
+            if (wasPlayerHit) {
+                    // Ray no longer hitting the player
+                    PlayerController playerScript = player.GetComponent<PlayerController>();
+                    if (playerScript != null)
+                    {
+                        playerScript.OnRaycastExit();
+                        wasPlayerHit = false; // Reset the flag
+                    }
+                    Debug.Log("FUCKKKKK");
+            }
         }
     }
 }

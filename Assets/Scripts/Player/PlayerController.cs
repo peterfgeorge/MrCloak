@@ -52,14 +52,13 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (_dead) return;
-        currentLightCollider = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
-        inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
+        // currentLightCollider = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
+        // inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
         inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
 
         if(inLight) {
-            currentLight = currentLightCollider.gameObject;
+            //currentLight = currentLightCollider.gameObject;
             lightTimer += Time.deltaTime;
-            Debug.Log(lightTimer);
             if(lightTimer > 1.5f) {
                 Debug.Log("ENEMIES ARE NOW CHASING YOU!!!");
                 HenchmenChase(currentLight);
@@ -71,8 +70,14 @@ public class PlayerController : MonoBehaviour
                 GameOver().Forget();
             }
         } else {
-            lightTimer = 0;
+            if (lightTimer > 0) {
+                lightTimer -= Time.deltaTime;
+                Debug.Log(lightTimer);
+            } else {
+                Debug.Log("Timer back to zero");
+            }
         }
+        // Debug.Log("Light Timer: " + lightTimer);
 
         var prevRollCooldown = rollCooldown;
         rollCooldown += Time.deltaTime;
@@ -183,5 +188,22 @@ public class PlayerController : MonoBehaviour
         deathFeedback.PlayFeedbacks();
         await UniTask.Delay(1000, DelayType.UnscaledDeltaTime);
         await TransitionController.LoadWithTransition(gameObject.scene.name, gameObject.scene.name);
+    }
+
+    public void OnRaycastHit(GameObject raySource)
+    {
+        Debug.Log("Raycast hit");
+        currentLight = raySource;
+        inLight = true;
+    }
+
+    public void OnRaycastExit()
+    {
+        Debug.Log("Player is no longer being hit by any raycasts!");
+        if (inLight)
+        {
+            inLight = false;
+            Debug.Log("Player is no longer in light!");
+        }
     }
 }
