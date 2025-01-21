@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.AI;
 
 public class LargeHenchman : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class LargeHenchman : MonoBehaviour
     public bool chasing = false;
     public Animator animator;
     public List<GameObject> lights;
+
+    public NavMeshAgent agent;
 
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
@@ -34,15 +37,17 @@ public class LargeHenchman : MonoBehaviour
     {
         if (target && chasing) {
             animator.SetBool("IsChasing", true);
-            Vector3 direction = (target.position - transform.position).normalized;
-            moveDirection = direction;
+            // Vector3 direction = (target.position - transform.position).normalized;
+            // moveDirection = direction;
+
+            agent.SetDestination(target.position);
         }
     }
 
     private void FixedUpdate() {
-        if (target && chasing) {
-            rb.linearVelocity = new Vector2(moveDirection.x, moveDirection.y) * moveSpeed;
-        }
+        // if (target && chasing) {
+        //     rb.linearVelocity = new Vector2(moveDirection.x, moveDirection.y) * moveSpeed;
+        // }
     }
 
     void OnTriggerEnter2D(Collider2D collision)

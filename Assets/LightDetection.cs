@@ -21,7 +21,7 @@ public class LightDetection : MonoBehaviour
         light2D = GetComponentInChildren<Light2D>();
         if (light2D != null)
         {
-            lightRadius = light2D.pointLightInnerRadius;
+            lightRadius = light2D.pointLightOuterRadius;
             lightPosition = light2D.transform.position;
             lightAngleX = light2D.transform.eulerAngles.x;
             a = lightRadius; // Semi-major axis
@@ -91,7 +91,7 @@ public class LightDetection : MonoBehaviour
             hasLineOfSight = false;
             Debug.DrawRay(lightPosition, relativePlayerPosition.normalized, Color.blue);
             //Debug.Log("Player is outside the ellipse.");
-            
+
             if (wasPlayerHit) {
                     // Ray no longer hitting the player
                     PlayerController playerScript = player.GetComponent<PlayerController>();
