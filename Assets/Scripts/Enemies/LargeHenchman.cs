@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine.AI;
+using Pathfinding;
 
 public class LargeHenchman : MonoBehaviour
 {
@@ -16,10 +18,21 @@ public class LargeHenchman : MonoBehaviour
 
     public NavMeshAgent agent;
 
+    private IAstarAI parentAi;
+
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         target = GameObject.FindWithTag("Player").transform;
         Debug.Log(target);
+    }
+
+    void Start() {
+        parentAi = GetComponentInParent<IAstarAI>();
+
+        if (parentAi == null)
+        {
+            Debug.LogError("ParentScript not found on parent GameObject!");
+        }
     }
 
     private void OnEnable()
