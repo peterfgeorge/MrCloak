@@ -8,20 +8,15 @@ using Pathfinding;
 public class LargeHenchman : MonoBehaviour
 {
     public static List<LargeHenchman> Henchmen = new();
-    public float moveSpeed = 5f;
-    Rigidbody2D rb;
     private Transform target;
-    Vector2 moveDirection;
     public bool chasing = false;
     public Animator animator;
     public List<GameObject> lights;
-
-    public NavMeshAgent agent;
+    private bool hasFlipped = false;
 
     private IAstarAI parentAi;
 
     private void Awake() {
-        rb = GetComponent<Rigidbody2D>();
         target = GameObject.FindWithTag("Player").transform;
         Debug.Log(target);
     }
@@ -31,7 +26,7 @@ public class LargeHenchman : MonoBehaviour
 
         if (parentAi == null)
         {
-            Debug.LogError("ParentScript not found on parent GameObject!");
+            Debug.LogError("ParentAi not found on parent GameObject!");
         }
     }
 
@@ -48,18 +43,36 @@ public class LargeHenchman : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        float velocityX = parentAi.velocity.x;
+
         if (target && chasing) {
             animator.SetBool("IsChasing", true);
-            // Vector3 direction = (target.position - transform.position).normalized;
-            // moveDirection = direction;
+            parentAi.canMove = true;
+        }            
 
-            agent.SetDestination(target.position);
+        if (velocityX < -0.4f) {
+            transform.eulerAngles = new Vector3(0, 180, 0);
+            
+        } else if (velocityX > 0.4f) {
+                transform.eulerAngles = Vector3.zero;
         }
-    }
 
-    private void FixedUpdate() {
-        // if (target && chasing) {
-        //     rb.linearVelocity = new Vector2(moveDirection.x, moveDirection.y) * moveSpeed;
+        // if (velocityX < -0.4f) {
+        //     transform.parent.eulerAngles = new Vector3(0, 180, 0);
+        //     if (!hasFlipped) {
+        //         // Move only on the x-axis by -0.5
+        //         transform.parent.position = new Vector3(transform.parent.position.x - 1.75f, transform.parent.position.y, transform.parent.position.z);
+        //         hasFlipped = true;
+        //         Debug.Log("Flipped Left");
+        //     }
+        // } else if (velocityX > 0.4f) {
+        //         transform.parent.eulerAngles = Vector3.zero;
+        //         if (hasFlipped) {
+        //             // Move only on the x-axis by 0.5
+        //             transform.parent.position = new Vector3(transform.parent.position.x + 1.75f, transform.parent.position.y, transform.parent.position.z);
+        //             hasFlipped = false;
+        //             Debug.Log("Flipped Right");
+        //         }
         // }
     }
 

@@ -76,7 +76,6 @@ public class LightDetection : MonoBehaviour
                         playerScript.OnRaycastExit();
                         wasPlayerHit = false; // Reset the flag
                     }
-                    Debug.Log("FUCKKKKK");
                 }
                 else
                 {
@@ -100,7 +99,6 @@ public class LightDetection : MonoBehaviour
                         playerScript.OnRaycastExit();
                         wasPlayerHit = false; // Reset the flag
                     }
-                    Debug.Log("FUCKKKKK");
             }
         }
     }
