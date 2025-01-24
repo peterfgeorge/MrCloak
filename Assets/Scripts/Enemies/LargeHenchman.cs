@@ -14,11 +14,15 @@ public class LargeHenchman : MonoBehaviour
     public List<GameObject> lights;
     private bool hasFlipped = false;
 
+    private Vector2 startingPosition;
+    public PolygonCollider2D chaseArea;
+
     private IAstarAI parentAi;
 
     private void Awake() {
         target = GameObject.FindWithTag("Player").transform;
         Debug.Log(target);
+        startingPosition = transform.position;
     }
 
     void Start() {
@@ -84,5 +88,13 @@ public class LargeHenchman : MonoBehaviour
     }
     void OnCollisionEnter2D(Collision2D collision) {
         Debug.Log("collided!");
+    }
+    void OnTriggerExit2D(Collider2D collision)
+    { Debug.Log("No longer chasing");
+        if (collision.gameObject == chaseArea.gameObject) {
+            chasing = false;
+            parentAi.canMove = false;
+            animator.SetBool("IsChasing", false);
+        }
     }
 }
