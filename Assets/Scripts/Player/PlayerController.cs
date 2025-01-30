@@ -94,9 +94,9 @@ public class PlayerController : MonoBehaviour
             animator.SetFloat("XSpeed", Mathf.Abs(movement.x * moveSpeed));
             animator.SetFloat("YSpeed", Mathf.Abs(movement.y * moveSpeed));
 
-            if (movement.x < 0)
+            if (movement.x < -0.1)
                 transform.eulerAngles = new Vector3(0, 180, 0);
-            else
+            else if (movement.x > 0.1)
                 transform.eulerAngles = Vector3.zero;
 
             if (movement.sqrMagnitude != 0)
