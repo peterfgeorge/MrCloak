@@ -14,19 +14,23 @@ public class LargeHenchman : MonoBehaviour
     public List<GameObject> lights;
     private bool hasFlipped = false;
 
-    private Vector2 startingPosition;
+    private Vector3 startingPosition;
     public PolygonCollider2D chaseArea;
 
     private IAstarAI parentAi;
+    private AIDestinationSetter parentTarget;
+    private float waitTimer = 0;
+    private bool waiting = false;
 
     private void Awake() {
         target = GameObject.FindWithTag("Player").transform;
         Debug.Log(target);
-        startingPosition = transform.position;
+        startingPosition = transform.parent.position;
     }
 
     void Start() {
         parentAi = GetComponentInParent<IAstarAI>();
+        parentTarget = GetComponentInParent<AIDestinationSetter>();
 
         if (parentAi == null)
         {
@@ -60,31 +64,27 @@ public class LargeHenchman : MonoBehaviour
         } else if (velocityX > 0.4f) {
                 transform.eulerAngles = Vector3.zero;
         }
-
-        // if (velocityX < -0.4f) {
-        //     transform.parent.eulerAngles = new Vector3(0, 180, 0);
-        //     if (!hasFlipped) {
-        //         // Move only on the x-axis by -0.5
-        //         transform.parent.position = new Vector3(transform.parent.position.x - 1.75f, transform.parent.position.y, transform.parent.position.z);
-        //         hasFlipped = true;
-        //         Debug.Log("Flipped Left");
-        //     }
-        // } else if (velocityX > 0.4f) {
-        //         transform.parent.eulerAngles = Vector3.zero;
-        //         if (hasFlipped) {
-        //             // Move only on the x-axis by 0.5
-        //             transform.parent.position = new Vector3(transform.parent.position.x + 1.75f, transform.parent.position.y, transform.parent.position.z);
-        //             hasFlipped = false;
-        //             Debug.Log("Flipped Right");
-        //         }
-        // }
+        if(waiting) {
+            waitTimer += Time.deltaTime;
+            if(waitTimer > 3) {
+                returnToOriginalPosition();
+            }
+        }
+        if(Vector3.Distance(transform.parent.position, startingPosition) < .3f && !chasing) {
+            henchmanWait();
+            animator.SetBool("IsChasing", false);
+            parentAi.canMove = false;
+        }
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.gameObject.CompareTag("Player")) return;
+        waiting = false;
+        waitTimer = 0;
         chasing = true;
         animator.SetBool("IsChasing", true);
+        parentTarget.target = target;
     }
     void OnCollisionEnter2D(Collision2D collision) {
         Debug.Log("collided!");
@@ -92,9 +92,24 @@ public class LargeHenchman : MonoBehaviour
     void OnTriggerExit2D(Collider2D collision)
     { Debug.Log("No longer chasing");
         if (collision.gameObject == chaseArea.gameObject) {
-            chasing = false;
-            parentAi.canMove = false;
-            animator.SetBool("IsChasing", false);
+            henchmanWait();
         }
+    }
+
+    void henchmanWait() {
+        Debug.Log("Henchman waiting");
+        chasing = false;
+        parentAi.canMove = false;
+        animator.SetBool("IsChasing", false);
+        waiting = true;
+    }
+
+    void returnToOriginalPosition() {
+        Debug.Log("Returning to original position");
+        GameObject tempTarget = new GameObject("TempTarget");
+        tempTarget.transform.position = startingPosition;
+        parentTarget.target = tempTarget.transform;
+        parentAi.canMove = true;
+        animator.SetBool("IsChasing", true);
     }
 }
