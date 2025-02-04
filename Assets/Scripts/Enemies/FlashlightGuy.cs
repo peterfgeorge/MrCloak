@@ -1,4 +1,5 @@
 using UnityEngine;
+using Pathfinding;
 
 public class FlashlightGuy : MonoBehaviour
 {
@@ -11,11 +12,21 @@ public class FlashlightGuy : MonoBehaviour
     public Transform[] moveSpots;
     private int currentSpot = 0;
 
-    private Vector2 movement;
-    private Vector2 previousPosition;
+    private Vector3 movement;
+    private Vector3 previousPosition;
+    private IAstarAI parentAi;
+    private AIDestinationSetter parentTarget;
+    private GameObject tempTarget;
+
+
+    private void Awake() {
+        tempTarget = new GameObject("TempTarget");
+    }
     
     void Start()
     {
+        parentAi = GetComponentInParent<IAstarAI>();
+        parentTarget = GetComponentInParent<AIDestinationSetter>();
         previousPosition = transform.position;
     }
 
@@ -23,17 +34,12 @@ public class FlashlightGuy : MonoBehaviour
         // Only move if wait time is over
         if (waitTime <= 0)
         {
-            Vector2 targetPosition = moveSpots[currentSpot].position;
-            Vector2 newPosition = Vector2.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
-
-            // Calculate the movement vector
-            movement = (newPosition - (Vector2)transform.position) / Time.deltaTime;
-
-            // Update the position
-            transform.position = newPosition;
+            Vector3 targetPosition = moveSpots[currentSpot].position;
+            tempTarget.transform.position = targetPosition;
+            parentTarget.target = tempTarget.transform;
 
             // Check if the character reached the current spot
-            if (Vector2.Distance(transform.position, moveSpots[currentSpot].position) < 0.2f)
+            if (Vector3.Distance(tempTarget.transform.position, moveSpots[currentSpot].position) < 0.2f)
             {
                 currentSpot = (currentSpot + 1) % moveSpots.Length;
                 if(moveSpots[currentSpot].position.x > transform.position.x) {
@@ -56,16 +62,16 @@ public class FlashlightGuy : MonoBehaviour
 
     void Update()
     {
-        
-        animator.SetFloat("XSpeed", Mathf.Abs(movement.x));
-        animator.SetFloat("YSpeed", movement.y);
+        Vector2 parentVelocity = parentAi.velocity; // Get parent's velocity
+        animator.SetFloat("XSpeed", Mathf.Abs(parentVelocity.x)); 
+        animator.SetFloat("YSpeed", parentVelocity.y);
 
-        // Flip the sprite based on movement direction
-        if (movement.x < 0)
+        float velocityX = parentAi.velocity.x;
+        if (velocityX < -0.1)
         {
             transform.eulerAngles = new Vector3(0, 180, 0);
         }
-        else if (movement.x > 0)
+        else if (velocityX > 0.1)
         {
             transform.eulerAngles = Vector3.zero;
         }
