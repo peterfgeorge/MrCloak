@@ -17,6 +17,9 @@ public class FlashlightGuy : MonoBehaviour
     private IAstarAI parentAi;
     private AIDestinationSetter parentTarget;
     private GameObject tempTarget;
+    
+    public bool doLoop = true;
+    private bool goingBack = false;
 
 
     private void Awake() {
@@ -41,7 +44,25 @@ public class FlashlightGuy : MonoBehaviour
             // Check if the character reached the current spot
             if (Vector3.Distance(tempTarget.transform.position, moveSpots[currentSpot].position) < 0.2f)
             {
-                currentSpot = (currentSpot + 1) % moveSpots.Length;
+                if(doLoop) {
+                    currentSpot = (currentSpot + 1) % moveSpots.Length;
+                } else {
+                    if(!goingBack) {
+                        currentSpot++;
+                    } else {
+                        currentSpot--;
+                    }
+                    if(currentSpot >= moveSpots.Length) {
+                        Debug.Log("Current spot: " + currentSpot);
+                        Debug.Log("Length: " + moveSpots.Length);
+                        goingBack = true;
+                        currentSpot = moveSpots.Length - 2;
+                    } else if(currentSpot < 0) {
+                        goingBack = false;
+                        currentSpot = 1;
+                    }
+                }
+                
                 if(moveSpots[currentSpot].position.x > transform.position.x) {
                     transform.eulerAngles = new Vector3(0, 180, 0);
                 } else {
