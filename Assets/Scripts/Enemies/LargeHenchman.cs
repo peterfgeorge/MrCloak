@@ -21,11 +21,13 @@ public class LargeHenchman : MonoBehaviour
     private AIDestinationSetter parentTarget;
     private float waitTimer = 0;
     private bool waiting = false;
+    private GameObject tempTarget;
 
     private void Awake() {
         target = GameObject.FindWithTag("Player").transform;
         Debug.Log(target);
         startingPosition = transform.parent.position;
+        tempTarget = new GameObject("TempTarget");
     }
 
     void Start() {
@@ -70,8 +72,13 @@ public class LargeHenchman : MonoBehaviour
                 returnToOriginalPosition();
             }
         }
-        if(Vector3.Distance(transform.parent.position, startingPosition) < .3f && !chasing) {
+        if(Vector3.Distance(transform.parent.position, startingPosition) > .3f && !chasing && !waiting) {
+            // Debug.Log(transform.parent.position + " " + startingPosition);
             henchmanWait();
+            animator.SetBool("IsChasing", false);
+            parentAi.canMove = false;
+        } else if (Vector3.Distance(transform.parent.position, startingPosition) < .3f && !chasing) {
+            Debug.Log(transform.parent.position + " " + startingPosition);
             animator.SetBool("IsChasing", false);
             parentAi.canMove = false;
         }
@@ -90,7 +97,8 @@ public class LargeHenchman : MonoBehaviour
         Debug.Log("collided!");
     }
     void OnTriggerExit2D(Collider2D collision)
-    { Debug.Log("No longer chasing");
+    { 
+        Debug.Log("No longer chasing");
         if (collision.gameObject == chaseArea.gameObject) {
             henchmanWait();
         }
@@ -106,7 +114,6 @@ public class LargeHenchman : MonoBehaviour
 
     void returnToOriginalPosition() {
         Debug.Log("Returning to original position");
-        GameObject tempTarget = new GameObject("TempTarget");
         tempTarget.transform.position = startingPosition;
         parentTarget.target = tempTarget.transform;
         parentAi.canMove = true;
