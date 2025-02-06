@@ -84,7 +84,7 @@ public class LargeHenchman : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    public void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.gameObject.CompareTag("Player")) return;
         waiting = false;
@@ -97,7 +97,7 @@ public class LargeHenchman : MonoBehaviour
         Debug.Log("collided!");
     }
     void OnTriggerExit2D(Collider2D collision)
-    { 
+    {
         Debug.Log("No longer chasing");
         if (collision.gameObject == chaseArea.gameObject) {
             henchmanWait();

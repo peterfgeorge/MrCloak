@@ -72,9 +72,9 @@ public class PlayerController : MonoBehaviour
         } else {
             if (lightTimer > 0) {
                 lightTimer -= Time.deltaTime;
-                Debug.Log(lightTimer);
+                // Debug.Log(lightTimer);
             } else {
-                Debug.Log("Timer back to zero");
+                // Debug.Log("Timer back to zero");
             }
         }
         // Debug.Log("Light Timer: " + lightTimer);
@@ -165,7 +165,7 @@ public class PlayerController : MonoBehaviour
                 // Check if the list of lights contains the currentLight
                 if (henchman.lights.Contains(currentLight))
                 {
-                    henchman.chasing = true;
+                    henchman.OnTriggerEnter2D(playerCollider);
                 }
             }
         }

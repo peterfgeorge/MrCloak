@@ -11,13 +11,14 @@ public class LightDetection : MonoBehaviour
     private Vector2 lightPosition;
     private float lightAngleX;
     private bool wasPlayerHit = false;
+    public bool isTopTorch = false;
     
     private float a;
     private float b;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player");
+        player = GameObject.Find("Player");
         light2D = GetComponentInChildren<Light2D>();
         if (light2D != null)
         {
@@ -45,12 +46,20 @@ public class LightDetection : MonoBehaviour
         // Check if the player is within the ellipse
         float dx = relativePlayerPosition.x;
         float dy = relativePlayerPosition.y;
-        bool isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f;
+
+        bool isWithinEllipse;
+
+        if  (isTopTorch) {
+            isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f && dy < 0;
+        } else {
+            isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f;
+        }
+        
 
         if (isWithinEllipse)
         {
             // Perform the raycast
-            RaycastHit2D ray = Physics2D.Raycast(lightPosition, relativePlayerPosition, targetLayer);
+            RaycastHit2D ray = Physics2D.Raycast(lightPosition, relativePlayerPosition, Mathf.Infinity, targetLayer);
 
             if (ray.collider != null)
             {
@@ -59,13 +68,14 @@ public class LightDetection : MonoBehaviour
                 if (hasLineOfSight)
                 {
                     Debug.DrawRay(lightPosition, relativePlayerPosition, Color.green);
-                    //Debug.Log("Player is within ellipse and ray hit the player!");
+                    Debug.Log("Collided with: " + ray.collider.name);
 
                     PlayerController playerScript = ray.collider.GetComponent<PlayerController>();
                     if (playerScript != null)
                     {
                         playerScript.OnRaycastHit(gameObject); // Pass the source GameObject
                         wasPlayerHit = true;
+                        //Debug.Log("Player is within ellipse and ray hit the player!");
                     }
                 }
                 else if (wasPlayerHit) {
@@ -81,6 +91,9 @@ public class LightDetection : MonoBehaviour
                 {
                     Debug.DrawRay(lightPosition, relativePlayerPosition, Color.red);
                     //Debug.Log("Player is within ellipse, but ray hit another object.");
+                    if(isTopTorch) {
+                        
+                    }
                 }
             }
         }
