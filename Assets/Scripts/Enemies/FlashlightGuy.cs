@@ -20,6 +20,7 @@ public class FlashlightGuy : MonoBehaviour
     
     public bool doLoop = true;
     private bool goingBack = false;
+    private bool reachedSpot = true;
 
 
     private void Awake() {
@@ -31,19 +32,24 @@ public class FlashlightGuy : MonoBehaviour
         parentAi = GetComponentInParent<IAstarAI>();
         parentTarget = GetComponentInParent<AIDestinationSetter>();
         previousPosition = transform.position;
+        waitTime = startWaitTime;
     }
 
     void FixedUpdate() {
-        // Only move if wait time is over
-        if (waitTime <= 0)
+        // Only move if wait time is over and parent has reached the target
+        if (waitTime <= 0 || !reachedSpot)
         {
+            Debug.Log("Moving");
+            reachedSpot = false;
             Vector3 targetPosition = moveSpots[currentSpot].position;
             tempTarget.transform.position = targetPosition;
             parentTarget.target = tempTarget.transform;
 
             // Check if the character reached the current spot
-            if (Vector3.Distance(tempTarget.transform.position, moveSpots[currentSpot].position) < 0.2f)
+            if (Vector3.Distance(tempTarget.transform.position, parentTarget.transform.position) < 0.2f)
             {
+                reachedSpot = true;
+                Debug.Log("Reached spot");
                 if(doLoop) {
                     currentSpot = (currentSpot + 1) % moveSpots.Length;
                 } else {
@@ -71,11 +77,12 @@ public class FlashlightGuy : MonoBehaviour
                 waitTime = startWaitTime; // Reset the wait time
             }
         }
-        else
+        else if (reachedSpot && waitTime > 0)
         {
             // If waiting, set movement to zero
             movement = Vector2.zero;
             waitTime -= Time.deltaTime;
+            Debug.Log("Waiting");
         }
 
         previousPosition = transform.position;
