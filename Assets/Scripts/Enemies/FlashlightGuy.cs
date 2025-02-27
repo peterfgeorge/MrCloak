@@ -1,5 +1,6 @@
 using UnityEngine;
 using Pathfinding;
+using System.Collections.Generic;
 
 public class FlashlightGuy : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class FlashlightGuy : MonoBehaviour
     public float startWaitTime;
     private float waitTime;
 
-    public Transform[] moveSpots;
+    private List<Vector3> moveSpots = new List<Vector3>(); // Stores world positions of waypoints
     private int currentSpot = 0;
 
     private Vector3 movement;
@@ -29,6 +30,21 @@ public class FlashlightGuy : MonoBehaviour
     
     void Start()
     {
+        // Find all waypoints under the "Waypoints" child
+        Transform waypointsParent = transform.Find("Waypoints");
+        if (waypointsParent != null)
+        {
+            foreach (Transform child in waypointsParent)
+            {
+                moveSpots.Add(child.position); // Store world position instead of reference
+            }
+        }
+
+        if (moveSpots.Count == 0)
+        {
+            Debug.LogError("No waypoints assigned for " + gameObject.name);
+        }
+
         parentAi = GetComponentInParent<IAstarAI>();
         parentTarget = GetComponentInParent<AIDestinationSetter>();
         previousPosition = transform.position;
@@ -41,7 +57,7 @@ public class FlashlightGuy : MonoBehaviour
         {
             Debug.Log("Moving");
             reachedSpot = false;
-            Vector3 targetPosition = moveSpots[currentSpot].position;
+            Vector3 targetPosition = moveSpots[currentSpot];
             tempTarget.transform.position = targetPosition;
             parentTarget.target = tempTarget.transform;
 
@@ -51,25 +67,25 @@ public class FlashlightGuy : MonoBehaviour
                 reachedSpot = true;
                 Debug.Log("Reached spot");
                 if(doLoop) {
-                    currentSpot = (currentSpot + 1) % moveSpots.Length;
+                    currentSpot = (currentSpot + 1) % moveSpots.Count;
                 } else {
                     if(!goingBack) {
                         currentSpot++;
                     } else {
                         currentSpot--;
                     }
-                    if(currentSpot >= moveSpots.Length) {
+                    if(currentSpot >= moveSpots.Count) {
                         Debug.Log("Current spot: " + currentSpot);
-                        Debug.Log("Length: " + moveSpots.Length);
+                        Debug.Log("Length: " + moveSpots.Count);
                         goingBack = true;
-                        currentSpot = moveSpots.Length - 2;
+                        currentSpot = moveSpots.Count - 2;
                     } else if(currentSpot < 0) {
                         goingBack = false;
                         currentSpot = 1;
                     }
                 }
                 
-                if(moveSpots[currentSpot].position.x > transform.position.x) {
+                if(moveSpots[currentSpot].x > transform.position.x) {
                     transform.eulerAngles = new Vector3(0, 180, 0);
                 } else {
                     transform.eulerAngles = Vector3.zero;
