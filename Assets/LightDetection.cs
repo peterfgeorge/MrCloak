@@ -12,6 +12,9 @@ public class LightDetection : MonoBehaviour
     private float lightAngleX;
     private bool wasPlayerHit = false;
     public bool isTopTorch = false;
+    public bool isFlashlight = false;
+    private float lightInnerAngle;
+    private Vector2 lightDirection;
     
     private float a;
     private float b;
@@ -20,6 +23,7 @@ public class LightDetection : MonoBehaviour
     {
         player = GameObject.Find("Player");
         light2D = GetComponentInChildren<Light2D>();
+        lightInnerAngle = light2D.pointLightInnerAngle;
         if (light2D != null)
         {
             lightRadius = light2D.pointLightOuterRadius;
@@ -33,7 +37,14 @@ public class LightDetection : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (isFlashlight)
+        {
+            // Update light position
+            lightPosition = light2D.transform.position;
+
+            // Debugging
+            Debug.DrawRay(lightPosition, lightDirection * 2f, Color.yellow); // Visualize the light direction
+        }
     }
 
 
@@ -42,6 +53,16 @@ public class LightDetection : MonoBehaviour
         // Calculate the player's relative position
         Vector2 playerPosition = player.transform.position;
         Vector2 relativePlayerPosition = playerPosition - lightPosition;
+
+        if(!isFlashlight) {
+            lightDirection = transform.up;
+        } else {
+            lightDirection = relativePlayerPosition.normalized;
+        }
+
+        float angleToPlayer = Vector2.Angle(lightDirection, relativePlayerPosition);
+        float angleThreshold = lightInnerAngle / 2f;
+        bool isWithinAngle = angleToPlayer <= angleThreshold;
 
         // Check if the player is within the ellipse
         float dx = relativePlayerPosition.x;
@@ -56,7 +77,7 @@ public class LightDetection : MonoBehaviour
         }
         
 
-        if (isWithinEllipse)
+        if (isWithinEllipse && isWithinAngle)
         {
             // Perform the raycast
             RaycastHit2D ray = Physics2D.Raycast(lightPosition, relativePlayerPosition, Mathf.Infinity, targetLayer);
