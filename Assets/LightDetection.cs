@@ -4,6 +4,8 @@ using UnityEngine.Rendering.Universal;
 public class LightDetection : MonoBehaviour
 {
     private GameObject player;
+    private GameObject lightSource;
+    private GameObject parentGameObject;
     private bool hasLineOfSight = false;
     public float lightRadius = 1f;
     private Light2D light2D;
@@ -21,12 +23,18 @@ public class LightDetection : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        lightSource = transform.Find("InnerLight 2D")?.gameObject;
+        parentGameObject = gameObject;
         player = GameObject.Find("Player");
         light2D = GetComponentInChildren<Light2D>();
         lightInnerAngle = light2D.pointLightInnerAngle;
         if (light2D != null)
         {
-            lightRadius = light2D.pointLightOuterRadius;
+            if(isFlashlight) {
+                lightRadius = light2D.pointLightInnerRadius;
+            } else {
+                lightRadius = light2D.pointLightOuterRadius;
+            }
             lightPosition = light2D.transform.position;
             lightAngleX = light2D.transform.eulerAngles.x;
             a = lightRadius; // Semi-major axis
@@ -42,8 +50,22 @@ public class LightDetection : MonoBehaviour
             // Update light position
             lightPosition = light2D.transform.position;
 
+            if(lightSource.transform.rotation.z == 0) {
+                lightDirection = lightSource.transform.up;
+                Debug.Log("UP");
+            } else if (lightSource.transform.rotation.z == -180) {
+                lightDirection = -lightSource.transform.right;
+                Debug.Log("DOWN");
+            } else if(lightSource.transform.rotation.z == -90 && parentGameObject.transform.rotation.y == -180) {
+                lightDirection = -lightSource.transform.up;
+                Debug.Log("LEFT");
+            } else {
+                lightDirection = lightSource.transform.up;
+                Debug.Log("RIGHT");
+            }
+
             // Debugging
-            Debug.DrawRay(lightPosition, lightDirection * 2f, Color.yellow); // Visualize the light direction
+            Debug.DrawRay(lightPosition, lightDirection, Color.yellow); // Visualize the light direction
         }
     }
 
@@ -56,8 +78,6 @@ public class LightDetection : MonoBehaviour
 
         if(!isFlashlight) {
             lightDirection = transform.up;
-        } else {
-            lightDirection = relativePlayerPosition.normalized;
         }
 
         float angleToPlayer = Vector2.Angle(lightDirection, relativePlayerPosition);
