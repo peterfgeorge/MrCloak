@@ -120,7 +120,7 @@ namespace UnityEngine.Rendering.Universal
 
         [FormerlySerializedAs("m_LightVolumeIntensityEnabled")]
         [SerializeField] bool m_LightVolumeEnabled = false;
-        [SerializeField] int[] m_ApplyToSortingLayers;  // These are sorting layer IDs. If we need to update this at runtime make sure we add code to update global lights
+        [SerializeField] public int[] m_ApplyToSortingLayers;  // These are sorting layer IDs. If we need to update this at runtime make sure we add code to update global lights
 
         [Reload("Textures/2D/Sparkle.png")]
         [SerializeField] Sprite m_LightCookieSprite;
