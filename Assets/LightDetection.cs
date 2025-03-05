@@ -49,21 +49,7 @@ public class LightDetection : MonoBehaviour
         {
             // Update light position
             lightPosition = light2D.transform.position;
-
-            if(lightSource.transform.rotation.z == 0) {
-                lightDirection = lightSource.transform.up;
-                Debug.Log("UP");
-            } else if (lightSource.transform.rotation.z == -180) {
-                lightDirection = -lightSource.transform.right;
-                Debug.Log("DOWN");
-            } else if(lightSource.transform.rotation.z == -90 && parentGameObject.transform.rotation.y == -180) {
-                lightDirection = -lightSource.transform.up;
-                Debug.Log("LEFT");
-            } else {
-                lightDirection = lightSource.transform.up;
-                Debug.Log("RIGHT");
-            }
-
+            lightDirection = light2D.transform.up;
             // Debugging
             Debug.DrawRay(lightPosition, lightDirection, Color.yellow); // Visualize the light direction
         }
