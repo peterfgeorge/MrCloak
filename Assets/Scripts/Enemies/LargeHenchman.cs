@@ -25,7 +25,7 @@ public class LargeHenchman : MonoBehaviour
 
     private void Awake() {
         target = GameObject.FindWithTag("Player").transform;
-        Debug.Log(target);
+        // Debug.Log(target);
         startingPosition = transform.parent.position;
         tempTarget = new GameObject("TempTarget");
     }
@@ -78,7 +78,7 @@ public class LargeHenchman : MonoBehaviour
             animator.SetBool("IsChasing", false);
             parentAi.canMove = false;
         } else if (Vector3.Distance(transform.parent.position, startingPosition) < .3f && !chasing) {
-            Debug.Log(transform.parent.position + " " + startingPosition);
+            // Debug.Log(transform.parent.position + " " + startingPosition);
             animator.SetBool("IsChasing", false);
             parentAi.canMove = false;
         }

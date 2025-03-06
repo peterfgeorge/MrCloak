@@ -173,7 +173,7 @@ public class PlayerController : MonoBehaviour
 
     private void NextLevel()
     {
-        if (gameObject.scene.buildIndex == 3)
+        if (gameObject.scene.buildIndex == 10)
         {
             TransitionController.LoadWithTransition(gameObject.scene.path, "Thanks for playing").Forget();
             return;

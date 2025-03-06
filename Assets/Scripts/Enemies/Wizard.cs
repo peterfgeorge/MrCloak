@@ -1,9 +1,12 @@
 using UnityEngine;
+using System.Collections;
 
 public class Wizard : MonoBehaviour
 {
     public Animator animator;
     public GameObject fireballPrefab;
+    private Rigidbody2D rb;
+    public float freezeDuration;
     public Transform shootPoint;
     public bool shootingConstant = false;
     public bool shootingRight = false;
@@ -12,7 +15,9 @@ public class Wizard : MonoBehaviour
     public bool shootingDown = false;
     void Start()
     {
-        
+        rb = GetComponent<Rigidbody2D>();
+        FreezeCharacter();
+        StartCoroutine(UnfreezeAfterDelay());
     }
 
     void Awake() {
@@ -44,6 +49,36 @@ public class Wizard : MonoBehaviour
     {
         
     }
+
+    void FreezeCharacter()
+    {
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false; // Disables physics
+        }
+
+        if (animator != null)
+        {
+            animator.speed = 0; // Stops animation playback
+        }
+    }
+
+    IEnumerator UnfreezeAfterDelay()
+    {
+        yield return new WaitForSeconds(freezeDuration);
+        
+        if (rb != null)
+        {
+            rb.simulated = true;
+        }
+
+        if (animator != null)
+        {
+            animator.speed = 1;
+        }
+    }
+
     private void ShootRight() {
         Debug.Log("Shooting Right!");
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation);
