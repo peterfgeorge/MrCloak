@@ -22,6 +22,9 @@ public class FlashlightGuy : MonoBehaviour
     public bool doLoop = true;
     private bool goingBack = false;
     private bool reachedSpot = true;
+    
+    public float timer = 0;
+    private bool yFlip = false;
 
 
     private void Awake() {
@@ -85,11 +88,11 @@ public class FlashlightGuy : MonoBehaviour
                     }
                 }
                 
-                if(moveSpots[currentSpot].x > transform.position.x) {
-                    transform.eulerAngles = new Vector3(0, 180, 0);
-                } else {
-                    transform.eulerAngles = Vector3.zero;
-                }
+                // if(moveSpots[currentSpot].x > transform.position.x) {
+                //     transform.eulerAngles = new Vector3(0, 180, 0);
+                // } else {
+                //     transform.eulerAngles = Vector3.zero;
+                // }
                 waitTime = startWaitTime; // Reset the wait time
             }
         }
@@ -107,17 +110,56 @@ public class FlashlightGuy : MonoBehaviour
     void Update()
     {
         Vector2 parentVelocity = parentAi.velocity; // Get parent's velocity
+
+        timer += Time.deltaTime;
+        if(timer > .1f) {
+            animator.SetBool("CanSwitch", true);
+        } else {
+            animator.SetBool("CanSwitch", false);
+        }
+
+        if(Mathf.Abs(parentVelocity.x) < Mathf.Abs(parentVelocity.y)) {
+            // we need to have a timer that counts up from 0 to .2 and when this is true we can set the animator bool to actually switch the animation
+            // however, this check is running every update when I only want this check to run when the animation is actually switching
+            // so what I can do is check if the animator bool is true and only check then if x is less than y and if so, set the timer to 0 and add time to the timer until it reaches .2
+            // then set the animator bool to false and the animation will switch
+            
+            animator.SetBool("XGreater", false);
+        } else {
+            animator.SetBool("XGreater", true);
+        }
+        
         animator.SetFloat("XSpeed", Mathf.Abs(parentVelocity.x)); 
         animator.SetFloat("YSpeed", parentVelocity.y);
 
+
+
+
+
+
         float velocityX = parentAi.velocity.x;
-        if (velocityX < -0.1)
+        if (velocityX < -0.6  && transform.eulerAngles.y != 180f && yFlip == false)
+        {
+            timer = 0;
+            yFlip = true;
+            animator.SetBool("CanSwitch", false);
+        }
+        else if (velocityX > 0.6  && transform.eulerAngles.y != 0f && yFlip == false)
+        {
+            timer = 0;
+            yFlip = true;
+            animator.SetBool("CanSwitch", false);
+        }
+
+        if (velocityX < -0.6  && transform.eulerAngles.y != 180f && animator.GetBool("CanSwitch") == true)
         {
             transform.eulerAngles = new Vector3(0, 180, 0);
+            yFlip = false;
         }
-        else if (velocityX > 0.1)
+        else if (velocityX > 0.6  && transform.eulerAngles.y != 0f && animator.GetBool("CanSwitch") == true)
         {
             transform.eulerAngles = Vector3.zero;
+            yFlip = false;
         }
     }
 }
