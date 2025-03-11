@@ -8,7 +8,6 @@ public class wizardShootDelay : StateMachineBehaviour
     //{
     //    
     //}
-    public float delayBeforeNextShot = 2f; // Delay in seconds
     private bool isWaiting = false; // Prevent multiple triggers
     private MonoBehaviour monoBehaviour;
 
@@ -21,9 +20,9 @@ public class wizardShootDelay : StateMachineBehaviour
             isWaiting = true; // Prevent multiple triggers
 
             // Get the script that controls movement
-            Wizard characterScript = animator.GetComponent<Wizard>();
+            Wizard wizardScript = animator.GetComponent<Wizard>();
 
-            if (characterScript != null)
+            if (wizardScript != null)
             {
                 animator.speed = 0f; // Freeze the character
 
@@ -31,14 +30,14 @@ public class wizardShootDelay : StateMachineBehaviour
                     monoBehaviour = animator.GetComponent<MonoBehaviour>();
 
                 if (monoBehaviour != null)
-                    monoBehaviour.StartCoroutine(ResumeAfterDelay(characterScript, animator, stateInfo));
+                    monoBehaviour.StartCoroutine(ResumeAfterDelay(wizardScript, animator, stateInfo));
             }
         }
     }
 
-    private IEnumerator ResumeAfterDelay(Wizard characterScript, Animator animator, AnimatorStateInfo stateInfo)
+    private IEnumerator ResumeAfterDelay(Wizard wizardScript, Animator animator, AnimatorStateInfo stateInfo)
     {
-        yield return new WaitForSeconds(delayBeforeNextShot); // Wait for delay
+        yield return new WaitForSeconds(wizardScript.shootDelay); // Wait for delay
         Debug.Log("Animator Speed Before: " + animator.speed);
         animator.speed = 1f;
         Debug.Log("Animator Speed After: " + animator.speed);

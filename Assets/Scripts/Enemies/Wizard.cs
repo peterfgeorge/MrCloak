@@ -7,6 +7,7 @@ public class Wizard : MonoBehaviour
     public GameObject fireballPrefab;
     private Rigidbody2D rb;
     public float initialFreezeDuration;
+    public float shootDelay = 0f;
     public Transform shootPoint;
     public bool shootingConstant = false;
     public bool shootingRight = false;
