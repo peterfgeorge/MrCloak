@@ -6,7 +6,7 @@ public class Wizard : MonoBehaviour
     public Animator animator;
     public GameObject fireballPrefab;
     private Rigidbody2D rb;
-    public float freezeDuration;
+    public float initialFreezeDuration;
     public Transform shootPoint;
     public bool shootingConstant = false;
     public bool shootingRight = false;
@@ -66,7 +66,7 @@ public class Wizard : MonoBehaviour
 
     IEnumerator UnfreezeAfterDelay()
     {
-        yield return new WaitForSeconds(freezeDuration);
+        yield return new WaitForSeconds(initialFreezeDuration);
         
         if (rb != null)
         {
