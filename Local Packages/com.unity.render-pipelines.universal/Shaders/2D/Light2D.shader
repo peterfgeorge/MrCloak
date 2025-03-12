@@ -148,10 +148,11 @@ Shader "Hidden/Light2D"
 
             FragmentOutput frag_shape(Varyings i, PerLight2D light)
             {
+                half2 newUv = floor(i.uv * 64.0) / 64.0;
                 half4 lightColor = i.color;
                 if (_L2D_LIGHT_TYPE == 2)
                 {
-                    half4 cookie = SAMPLE_TEXTURE2D(_CookieTex, sampler_CookieTex, i.uv);
+                    half4 cookie = SAMPLE_TEXTURE2D(_CookieTex, sampler_CookieTex, newUv);
 #if USE_ADDITIVE_BLENDING
                     lightColor *= cookie * cookie.a;
 #else
@@ -161,11 +162,11 @@ Shader "Hidden/Light2D"
                 else
                 {
 #if USE_ADDITIVE_BLENDING
-                    lightColor *= SAMPLE_TEXTURE2D(_FalloffLookup, sampler_FalloffLookup, i.uv).r;
+                    lightColor *= SAMPLE_TEXTURE2D(_FalloffLookup, sampler_FalloffLookup, newUv).r;
 #elif USE_VOLUMETRIC
-                    lightColor.a = i.color.a * SAMPLE_TEXTURE2D(_FalloffLookup, sampler_FalloffLookup, i.uv).r;
+                    lightColor.a = i.color.a * SAMPLE_TEXTURE2D(_FalloffLookup, sampler_FalloffLookup, newUv).r;
 #else
-                    lightColor.a = SAMPLE_TEXTURE2D(_FalloffLookup, sampler_FalloffLookup, i.uv).r;
+                    lightColor.a = SAMPLE_TEXTURE2D(_FalloffLookup, sampler_FalloffLookup, newUv).r;
 #endif
                 }
 
@@ -178,7 +179,8 @@ Shader "Hidden/Light2D"
 
             FragmentOutput frag_point(Varyings i, PerLight2D light)
             {
-                half4 lookupValue = SAMPLE_TEXTURE2D(_LightLookup, sampler_LightLookup, i.lookupUV);  // r = distance, g = angle, b = x direction, a = y direction
+                half2 newUv = floor(i.lookupUV * 64.0) / 64.0;
+                half4 lookupValue = SAMPLE_TEXTURE2D(_LightLookup, sampler_LightLookup, newUv);  // r = distance, g = angle, b = x direction, a = y direction
 
                 // Inner Radius
                 half attenuation = saturate(_L2D_INNER_RADIUS_MULT * lookupValue.r);   // This is the code to take care of our inner radius
@@ -195,7 +197,7 @@ Shader "Hidden/Light2D"
 
                 half4 lightColor = _L2D_COLOR;
 #if USE_POINT_LIGHT_COOKIES
-                half4 cookieColor = SAMPLE_TEXTURE2D(_PointLightCookieTex, sampler_PointLightCookieTex, i.lookupUV);
+                half4 cookieColor = SAMPLE_TEXTURE2D(_PointLightCookieTex, sampler_PointLightCookieTex, mappedUV);
                 lightColor = cookieColor * _L2D_COLOR;
 #endif
 
@@ -205,7 +207,7 @@ Shader "Hidden/Light2D"
                 lightColor.a = attenuation;
 #endif
 
-#if !USE_VOLUMETRIC
+#if true || !USE_VOLUMETRIC
                 APPLY_NORMALS_LIGHTING(i, lightColor, _L2D_POSITION.xyz, _L2D_POSITION.w);
 #endif
                 APPLY_SHADOWS(i, lightColor, _L2D_SHADOW_INTENSITY);
