@@ -13,7 +13,7 @@ public class wizardShootDelay : StateMachineBehaviour
 
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        Debug.Log("Normalized Time: " + stateInfo.normalizedTime);
+        // Debug.Log("Normalized Time: " + stateInfo.normalizedTime);
         // Check if animation has completed one full cycle (normalizedTime >= 1)
         if (stateInfo.normalizedTime >= 1f && !isWaiting)
         {
@@ -38,9 +38,9 @@ public class wizardShootDelay : StateMachineBehaviour
     private IEnumerator ResumeAfterDelay(Wizard wizardScript, Animator animator, AnimatorStateInfo stateInfo)
     {
         yield return new WaitForSeconds(wizardScript.shootDelay); // Wait for delay
-        Debug.Log("Animator Speed Before: " + animator.speed);
+        // Debug.Log("Animator Speed Before: " + animator.speed);
         animator.speed = 1f;
-        Debug.Log("Animator Speed After: " + animator.speed);
+        // Debug.Log("Animator Speed After: " + animator.speed);
         animator.Play(stateInfo.fullPathHash, -1, 0f); // Restart the animation
         isWaiting = false; // Reset for the next loop
     }
