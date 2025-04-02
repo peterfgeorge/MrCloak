@@ -1,17 +1,10 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
-using Cysharp.Threading.Tasks;
-using InsaneScatterbrain.MapGraph;
 using InsaneScatterbrain.ScriptGraph;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Experimental.Rendering;
 using UnityEngine.Tilemaps;
 using Utilities;
-using World_Generation;
 using Random = UnityEngine.Random;
 
 namespace DefaultNamespace.World_Generation
@@ -37,9 +30,9 @@ namespace DefaultNamespace.World_Generation
         public static bool ShouldLoadSave;
         private ScriptGraphRunner _runner;
 
-        public async UniTask OnInitialize()
+        public async Awaitable OnInitialize()
         {
-            await UniTask.SwitchToMainThread();
+            await Awaitable.MainThreadAsync();
             _initialized = true;
             
             _runner = GetComponent<ScriptGraphRunner>();
@@ -54,14 +47,14 @@ namespace DefaultNamespace.World_Generation
             }
         }
 
-        private async UniTask LoadWorld()
+        private async Awaitable LoadWorld()
         {
             
         }
 
-        private async UniTask GenerateWorld()
+        private async Awaitable GenerateWorld()
         {
-            var tcs = new UniTaskCompletionSource();
+            var tcs = new TaskCompletionSource<bool>();
             Random.InitState(seed);
             _runner.SetStaticSeed(seed);
             _runner.SetIsSeedRandom(false);
@@ -95,7 +88,7 @@ namespace DefaultNamespace.World_Generation
             door.transform.position = hit ? hit.point + Vector2.up : doorSourcePos;
             
             return;
-            void Tcs(IReadOnlyDictionary<string, object> obj) => tcs.TrySetResult();
+            void Tcs(IReadOnlyDictionary<string, object> obj) => tcs.TrySetResult(true);
         }
 
         private Vector3 ToWorld(Vector2 input) => input * 6;
@@ -108,7 +101,7 @@ namespace DefaultNamespace.World_Generation
         private void OnEnable()
         {
             if (_initialized) return;
-            OnInitialize().Forget();
+            OnInitialize().DontAwait();
         }
 
         private void OnDisable()

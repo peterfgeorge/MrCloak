@@ -1,34 +1,69 @@
 ﻿using System;
-using System.Reflection;
-using BeardPhantom.RuntimeTypeCache;
-using Saving.Attributes;
-using Unity.Serialization.Json;
+using System.IO;
+using System.Text;
+using DefaultNamespace;
+using Unity.Collections;
+using Unity.Collections.LowLevel.Unsafe;
+using Unity.Collections.LowLevel.Unsafe.NotBurstCompatible;
+using Unity.Serialization.Binary;
 using UnityEngine;
-using Utilities;
-using Debug = UnityEngine.Debug;
 
 namespace Saving
 {
-    public static class SaveSystem
+    public class SaveSystem : MonoBehaviour
     {
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-        public static void Initialize()
+        public SaveData defaultModel;
+        private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "save.bin");
+        private static bool _eventRegistered;
+        private void Awake()
         {
-            var adaptersCount = 0;
-            var migrationsCount = 0;
-            
-            foreach (var adapter in GlobalTypeCache.GetTypesWithAttribute<AdapterAttribute>())
-            {
-                JsonSerialization.AddGlobalAdapter(Activator.CreateInstance(adapter) as IJsonAdapter);
-                adaptersCount++;
-            }
+            Load();
+            if(!_eventRegistered)
+                Application.wantsToQuit += SaveOnQuit;
+            _eventRegistered = true;
+        }
 
-            foreach (var migration in GlobalTypeCache.GetTypesWithAttribute<MigrationAttribute>())
+        private bool SaveOnQuit()
+        {
+            _eventRegistered = false;
+            Application.wantsToQuit -= SaveOnQuit;
+            Save();
+            return true;
+        }
+
+        public void Load()
+        {
+            Destroy(SaveData.Active);
+            
+            SaveData.Active = defaultModel != null ? Instantiate(defaultModel) : ScriptableObject.CreateInstance<SaveData>();
+            
+            unsafe
             {
-                JsonSerialization.AddGlobalMigration(Activator.CreateInstance(migration) as IJsonMigration);
-                migrationsCount++;
-            }            
-            Debug.Log($"Registered {adaptersCount} adapters and {migrationsCount} migrations");
+                if (!File.Exists(SaveFilePath)) return;
+                var array = File.ReadAllBytes(SaveFilePath);
+                if (array.Length == 0) return;
+                try
+                {
+                    var reader = new UnsafeAppendBuffer.Reader(UnsafeUtility.PinGCArrayAndGetDataAddress(array, out var gcHandle), array.Length);
+                    SaveData.Active.data = BinarySerialization.FromBinary<SaveData.Data>(&reader);
+                    UnsafeUtility.ReleaseGCObject(gcHandle);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                }
+            }
+        }
+
+        public void Save()
+        {
+            unsafe
+            {
+                using var stream = new UnsafeAppendBuffer(UnsafeUtility.SizeOf<SaveData.Data>(), UnsafeUtility.AlignOf<SaveData.Data>(), Allocator.Temp);
+                BinarySerialization.ToBinary(&stream, SaveData.Active.data);
+                var array = (&stream)->ToBytesNBC();
+                File.WriteAllBytes(SaveFilePath, array);
+            }
         }
     }
 }

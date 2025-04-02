@@ -1,9 +1,7 @@
-﻿using System;
-using Cysharp.Threading.Tasks;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace DefaultNamespace.UI
+namespace UI
 {
     [RequireComponent(typeof(Button))]
     public abstract class ButtonBehaviour : MonoBehaviour

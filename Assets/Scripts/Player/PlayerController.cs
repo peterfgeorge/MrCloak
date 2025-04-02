@@ -1,10 +1,9 @@
 using System;
-using Cysharp.Threading.Tasks;
 using DefaultNamespace;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
+using Utilities;
 
 public class PlayerController : MonoBehaviour
 {
@@ -67,7 +66,7 @@ public class PlayerController : MonoBehaviour
             deathLightTimer += Time.deltaTime;
             Debug.Log(lightTimer);
             if(deathLightTimer > 0.1f) {
-                GameOver().Forget();
+                GameOver().DontAwait();
             }
         } else {
             if (lightTimer > 0) {
@@ -145,7 +144,7 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision) {
         if(collision.gameObject.tag.Equals("Enemy")) {
-            GameOver().Forget();
+            GameOver().DontAwait();
         } else if(collision.gameObject.tag.Equals("Key")) {
             Destroy(collision.gameObject);
             foundKey = true;
@@ -175,18 +174,18 @@ public class PlayerController : MonoBehaviour
     {
         if (gameObject.scene.buildIndex == 10)
         {
-            TransitionController.LoadWithTransition(gameObject.scene.path, "Thanks for playing").Forget();
+            TransitionController.LoadWithTransition(gameObject.scene.path, "Thanks for playing").DontAwait();
             return;
         }
-        TransitionController.LoadWithTransition(gameObject.scene.path, $"Level {gameObject.scene.buildIndex + 1}").Forget();
+        TransitionController.LoadWithTransition(gameObject.scene.path, $"Level {gameObject.scene.buildIndex + 1}").DontAwait();
     }
     
-    private async UniTask GameOver()
+    private async Awaitable GameOver()
     {
         if (_dead) return;
         _dead = true;
         deathFeedback.PlayFeedbacks();
-        await UniTask.Delay(1000, DelayType.UnscaledDeltaTime);
+        await AwaitableExtensions.Delay(1000);
         await TransitionController.LoadWithTransition(gameObject.scene.name, gameObject.scene.name);
     }
 

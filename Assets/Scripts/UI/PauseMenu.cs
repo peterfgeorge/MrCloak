@@ -1,13 +1,12 @@
-﻿using System;
-using System.Threading;
-using Cysharp.Threading.Tasks;
+﻿using System.Threading;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Utilities;
 
-namespace DefaultNamespace.UI
+namespace UI
 {
     public class PauseMenu : MonoBehaviour
     {
@@ -31,10 +30,10 @@ namespace DefaultNamespace.UI
 
         private void Pause(InputAction.CallbackContext _)
         {
-            Toggle().Forget();
+            Toggle().DontAwait();
         }
 
-        public async UniTaskVoid Toggle()
+        public async Awaitable Toggle()
         {
             await _semaphore.WaitAsync();
             try

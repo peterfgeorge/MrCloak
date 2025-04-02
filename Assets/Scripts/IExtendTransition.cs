@@ -1,9 +1,9 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using UnityEngine;
 
 namespace DefaultNamespace
 {
     public interface IExtendTransition
     {
-        public UniTask OnInitialize();
+        public Awaitable OnInitialize();
     }
 }
