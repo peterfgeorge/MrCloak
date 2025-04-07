@@ -18,16 +18,16 @@ public class Fireball : MonoBehaviour
 
     void Update() {
         if(right) {
-            Debug.Log("Shooting Right!");
+            // Debug.Log("Shooting Right!");
             rb.linearVelocity = Vector2.right * speed;
         } else if(left) {
-            Debug.Log("Shooting Left!");
+            // Debug.Log("Shooting Left!");
             rb.linearVelocity = Vector2.left * speed;
         } else if(up) {
-            Debug.Log("Shooting Up!");
+            // Debug.Log("Shooting Up!");
             rb.linearVelocity = Vector2.up * speed;
         } else if(down) {
-            Debug.Log("Shooting Down!");
+            // Debug.Log("Shooting Down!");
             rb.linearVelocity = Vector2.down * speed;
         }
     }

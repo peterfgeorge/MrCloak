@@ -58,7 +58,7 @@ public class FlashlightGuy : MonoBehaviour
         // Only move if wait time is over and parent has reached the target
         if (waitTime <= 0 || !reachedSpot)
         {
-            Debug.Log("Moving");
+            // Debug.Log("Moving");
             reachedSpot = false;
             Vector3 targetPosition = moveSpots[currentSpot];
             tempTarget.transform.position = targetPosition;
@@ -67,8 +67,8 @@ public class FlashlightGuy : MonoBehaviour
             // Check if the character reached the current spot
             if (Vector3.Distance(tempTarget.transform.position, parentTarget.transform.position) < 0.2f)
             {
-                reachedSpot = true;
-                Debug.Log("Reached spot");
+                // reachedSpot = true;
+                // Debug.Log("Reached spot");
                 if(doLoop) {
                     currentSpot = (currentSpot + 1) % moveSpots.Count;
                 } else {
@@ -78,8 +78,8 @@ public class FlashlightGuy : MonoBehaviour
                         currentSpot--;
                     }
                     if(currentSpot >= moveSpots.Count) {
-                        Debug.Log("Current spot: " + currentSpot);
-                        Debug.Log("Length: " + moveSpots.Count);
+                        // Debug.Log("Current spot: " + currentSpot);
+                        // Debug.Log("Length: " + moveSpots.Count);
                         goingBack = true;
                         currentSpot = moveSpots.Count - 2;
                     } else if(currentSpot < 0) {
@@ -101,7 +101,7 @@ public class FlashlightGuy : MonoBehaviour
             // If waiting, set movement to zero
             movement = Vector2.zero;
             waitTime -= Time.deltaTime;
-            Debug.Log("Waiting");
+            // Debug.Log("Waiting");
         }
 
         previousPosition = transform.position;

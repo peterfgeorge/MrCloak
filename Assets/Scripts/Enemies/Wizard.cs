@@ -81,25 +81,25 @@ public class Wizard : MonoBehaviour
     }
 
     private void ShootRight() {
-        Debug.Log("Shooting Right!");
+        // Debug.Log("Shooting Right!");
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation);
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.right = true;
     }
     private void ShootLeft() {
-        Debug.Log("Shooting Left!");
+        // Debug.Log("Shooting Left!");
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 0));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.left = true;
     }
     private void ShootUp() {
-        Debug.Log("Shooting Up!");
+        // Debug.Log("Shooting Up!");
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 270));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.up = true;
     }
     private void ShootDown() {
-        Debug.Log("Shooting Down!");
+        // Debug.Log("Shooting Down!");
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 90));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.down = true;
