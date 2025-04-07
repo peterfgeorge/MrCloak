@@ -18,8 +18,8 @@ public class PlayerController : MonoBehaviour
     private bool isRolling;
     private float rollCooldown = 3f;
 
-    public Animator animator;
-    private SpriteRenderer spriteRenderer;
+    private GameObject playerSprite;
+    private Animator animator;
     public float footstepTime = 0.6f;
     public MMF_Player deathFeedback;
     public MMF_Player footstepFeedback;
@@ -44,13 +44,15 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        playerSprite = GameObject.Find("PlayerSprite");
+        animator = playerSprite.GetComponent<Animator>();
+
 
         rollInput.action.performed += context => StartRoll();
     }
 
     void Update()
-    {
+    { 
         if (_dead) return;
         // currentLightCollider = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
         // inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);

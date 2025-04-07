@@ -21,11 +21,11 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -4709456396536258026, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
+      value: {fileID: 780761792, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
     - time: 0.11111111
-      value: {fileID: -4529042392078601758, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
+      value: {fileID: -509290902, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
     - time: 0.22222222
-      value: {fileID: -7446026091647042388, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
+      value: {fileID: -878793207, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -48,9 +48,9 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -4709456396536258026, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
-    - {fileID: -4529042392078601758, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
-    - {fileID: -7446026091647042388, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
+    - {fileID: 780761792, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
+    - {fileID: -509290902, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
+    - {fileID: -878793207, guid: e33eab66e7cdd22498086bdda36b5002, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -77,7 +77,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.33333334
-    functionName: EndRoll
+    functionName: CallEndRoll
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
