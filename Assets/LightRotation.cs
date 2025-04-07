@@ -10,6 +10,7 @@ public class LightRotation : MonoBehaviour
     public float maxSpeed = 90f;
     public float accelTime = 2f;
     public AnimationCurve accelerationCurve;
+    public bool circular = false; // NEW toggle for continuous rotation
 
     private RotationMotionHelper motionHelper;
     private float decelDistance;
@@ -25,7 +26,8 @@ public class LightRotation : MonoBehaviour
     private float startAngle = 0f;
     private float goalAngle = 0f;
 
-    private bool clockwise = true;
+    public bool clockwise = true;
+    float rotationAmount;
 
     void Start()
     {
@@ -50,6 +52,13 @@ public class LightRotation : MonoBehaviour
     void Update()
     {
         float directionMultiplier = clockwise ? -1f : 1f;
+
+        if (circular)
+        {
+            rotationAmount = maxSpeed * Time.deltaTime * directionMultiplier;
+            rotationPointTransform.Rotate(Vector3.forward, rotationAmount);
+            return;
+        }
 
         if (isWaiting)
         {
@@ -102,7 +111,7 @@ public class LightRotation : MonoBehaviour
             Debug.Log($"[Accelerating] Timer: {accelTimer:F2}, Multiplier: {multiplier:F2}, Speed: {speed:F2}");
         }
 
-        float rotationAmount = speed * Time.deltaTime * directionMultiplier;
+        rotationAmount = speed * Time.deltaTime * directionMultiplier;
 
         if (Mathf.Abs(currentAngle + Mathf.Abs(rotationAmount)) > totalRotationDistance)
         {
