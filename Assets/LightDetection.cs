@@ -70,23 +70,56 @@ public class LightDetection : MonoBehaviour
         float angleThreshold = lightInnerAngle / 2f;
         bool isWithinAngle = angleToPlayer <= angleThreshold;
 
-        // Check if the player is within the ellipse
-        float dx = relativePlayerPosition.x;
-        float dy = relativePlayerPosition.y;
+        // Old code, keeping until we know we don't need it
+        // // Check if the player is within the ellipse
+        // float dx = relativePlayerPosition.x;
+        // float dy = relativePlayerPosition.y;
 
-        bool isWithinEllipse;
+        // bool isWithinEllipse;
 
-        if  (isTopTorch) {
-            isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f && dy < 0;
-        } else {
-            isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f;
+        // if  (isTopTorch) {
+        //     isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f && dy < 0;
+        // } else {
+        //     isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f;
+        // }
+
+        Vector2 directionToPlayer = relativePlayerPosition.normalized;
+        float angleDeg = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x) * Mathf.Rad2Deg;
+        float angleRad = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x);
+
+        // Offsets in degrees
+        float leftAngleDeg = angleDeg - 15f;
+        float rightAngleDeg = angleDeg + 15f;
+
+        // Convert to radians
+        float leftRad = leftAngleDeg * Mathf.Deg2Rad;
+        float rightRad = rightAngleDeg * Mathf.Deg2Rad;
+
+        // Directions for side rays
+        Vector2 leftDir = new Vector2(Mathf.Cos(leftRad), Mathf.Sin(leftRad));
+        Vector2 rightDir = new Vector2(Mathf.Cos(rightRad), Mathf.Sin(rightRad));
+
+        // Get ellipse radius in those directions
+        float leftRadius = GetEllipseRadiusAtAngle(leftRad, a, b);
+        float rightRadius = GetEllipseRadiusAtAngle(rightRad, a, b);
+
+        // Ellipse semi-axes
+        float ellipseRadius = GetEllipseRadiusAtAngle(angleRad, a, b);
+
+        // Optional: Add `dy < 0` check if top torch
+        if (isTopTorch && relativePlayerPosition.y >= 0)
+        {
+            // Player is above, skip
+            return;
         }
-        
+    
 
-        if (isWithinEllipse && isWithinAngle)
+        if (isWithinAngle)
         {
             // Perform the raycast
-            RaycastHit2D ray = Physics2D.Raycast(lightPosition, relativePlayerPosition, Mathf.Infinity, targetLayer);
+            RaycastHit2D ray = Physics2D.Raycast(lightPosition, directionToPlayer, ellipseRadius, targetLayer);
+            RaycastHit2D leftRay = Physics2D.Raycast(lightPosition, leftDir, leftRadius, targetLayer);
+            RaycastHit2D rightRay = Physics2D.Raycast(lightPosition, rightDir, rightRadius, targetLayer);
 
             if (ray.collider != null)
             {
@@ -94,7 +127,9 @@ public class LightDetection : MonoBehaviour
 
                 if (hasLineOfSight)
                 {
-                    Debug.DrawRay(lightPosition, relativePlayerPosition, Color.green);
+                    Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.green); // center
+                    Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.green); // left
+                    Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.green); // right
                     Debug.Log("Collided with: " + ray.collider.name);
 
                     PlayerController playerScript = ray.collider.GetComponent<PlayerController>();
@@ -116,7 +151,9 @@ public class LightDetection : MonoBehaviour
                 }
                 else
                 {
-                    Debug.DrawRay(lightPosition, relativePlayerPosition, Color.red);
+                    Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.red); // center
+                    Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.red); // left
+                    Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.red); // right
                     //Debug.Log("Player is within ellipse, but ray hit another object.");
                     if(isTopTorch) {
                         
@@ -128,7 +165,9 @@ public class LightDetection : MonoBehaviour
         {
             // Player is outside the ellipse
             hasLineOfSight = false;
-            Debug.DrawRay(lightPosition, relativePlayerPosition.normalized, Color.blue);
+            Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.blue); // center
+            Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.blue); // left
+            Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.blue);
             //Debug.Log("Player is outside the ellipse.");
 
             if (wasPlayerHit) {
@@ -141,5 +180,12 @@ public class LightDetection : MonoBehaviour
                     }
             }
         }
+    }
+
+    float GetEllipseRadiusAtAngle(float angleRad, float a, float b)
+    {
+        float cos = Mathf.Cos(angleRad);
+        float sin = Mathf.Sin(angleRad);
+        return (a * b) / Mathf.Sqrt((b * cos) * (b * cos) + (a * sin) * (a * sin));
     }
 }
