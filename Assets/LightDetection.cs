@@ -30,7 +30,7 @@ public class LightDetection : MonoBehaviour
         lightInnerAngle = light2D.pointLightInnerAngle;
         if (light2D != null)
         {
-            if(isFlashlight) {
+            if(isFlashlight || isTopTorch) {
                 lightRadius = light2D.pointLightInnerRadius;
             } else {
                 lightRadius = light2D.pointLightOuterRadius;
