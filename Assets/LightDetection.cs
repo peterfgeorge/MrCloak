@@ -15,7 +15,8 @@ public class LightDetection : MonoBehaviour
     private bool wasPlayerHit = false;
     public bool isTopTorch = false;
     public bool isFlashlight = false;
-    private float lightInnerAngle;
+    public bool isLighthouse = false;
+    private float lightAngle;
     private Vector2 lightDirection;
     
     private float a;
@@ -27,7 +28,11 @@ public class LightDetection : MonoBehaviour
         parentGameObject = gameObject;
         player = GameObject.Find("Player");
         light2D = GetComponentInChildren<Light2D>();
-        lightInnerAngle = light2D.pointLightInnerAngle;
+        if(isLighthouse) {
+            lightAngle = light2D.pointLightOuterAngle;
+        } else {
+            lightAngle = light2D.pointLightInnerAngle;
+        }
         if (light2D != null)
         {
             if(isFlashlight || isTopTorch) {
@@ -45,7 +50,7 @@ public class LightDetection : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isFlashlight)
+        if (isFlashlight || isLighthouse)
         {
             // Update light position
             lightPosition = light2D.transform.position;
@@ -62,12 +67,12 @@ public class LightDetection : MonoBehaviour
         Vector2 playerPosition = player.transform.position;
         Vector2 relativePlayerPosition = playerPosition - lightPosition;
 
-        if(!isFlashlight) {
+        if(!isFlashlight && !isLighthouse) {
             lightDirection = transform.up;
         }
 
         float angleToPlayer = Vector2.Angle(lightDirection, relativePlayerPosition);
-        float angleThreshold = lightInnerAngle / 2f;
+        float angleThreshold = lightAngle / 2f;
         bool isWithinAngle = angleToPlayer <= angleThreshold;
 
         // Old code, keeping until we know we don't need it
@@ -112,10 +117,6 @@ public class LightDetection : MonoBehaviour
             // Player is above, skip
             return;
         }
-    
-
-        if (isWithinAngle)
-        {
             // Perform the raycast
             RaycastHit2D ray = Physics2D.Raycast(lightPosition, directionToPlayer, ellipseRadius, targetLayer);
             RaycastHit2D leftRay = Physics2D.Raycast(lightPosition, leftDir, leftRadius, targetLayer);
@@ -123,15 +124,15 @@ public class LightDetection : MonoBehaviour
 
             if (ray.collider != null || leftRay.collider != null || rightRay.collider != null)
             {
+                // Check which (if any) of the rays hit the player and are within the cone
                 RaycastHit2D hitRay = default;
+                bool rayValid = ray.collider != null && ray.collider.CompareTag("Player") && IsDirectionWithinAngle(directionToPlayer, angleThreshold);
+                bool leftValid = leftRay.collider != null && leftRay.collider.CompareTag("Player") && IsDirectionWithinAngle(leftDir, angleThreshold);
+                bool rightValid = rightRay.collider != null && rightRay.collider.CompareTag("Player") && IsDirectionWithinAngle(rightDir, angleThreshold);
 
-                if (ray.collider != null && ray.collider.CompareTag("Player")) {
-                    hitRay = ray;
-                } else if (rightRay.collider != null && rightRay.collider.CompareTag("Player")) {
-                    hitRay = rightRay;
-                } else if (leftRay.collider != null && leftRay.collider.CompareTag("Player")) {
-                    hitRay = leftRay;
-                }
+                if (rayValid) hitRay = ray;
+                else if (rightValid) hitRay = rightRay;
+                else if (leftValid) hitRay = leftRay;
 
                 hasLineOfSight = hitRay.collider != null;
 
@@ -187,8 +188,6 @@ public class LightDetection : MonoBehaviour
                         }
                 }
             }
-        }
-        
     }
 
     float GetEllipseRadiusAtAngle(float angleRad, float a, float b)
@@ -196,5 +195,11 @@ public class LightDetection : MonoBehaviour
         float cos = Mathf.Cos(angleRad);
         float sin = Mathf.Sin(angleRad);
         return (a * b) / Mathf.Sqrt((b * cos) * (b * cos) + (a * sin) * (a * sin));
+    }
+
+    bool IsDirectionWithinAngle(Vector2 direction, float angleThreshold)
+    {
+        float angleToPlayer = Vector2.Angle(lightDirection, direction);
+        return angleToPlayer <= angleThreshold;
     }
 }
