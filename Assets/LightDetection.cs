@@ -88,8 +88,8 @@ public class LightDetection : MonoBehaviour
         float angleRad = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x);
 
         // Offsets in degrees
-        float leftAngleDeg = angleDeg - 15f;
-        float rightAngleDeg = angleDeg + 15f;
+        float leftAngleDeg = angleDeg - 8f;
+        float rightAngleDeg = angleDeg + 8f;
 
         // Convert to radians
         float leftRad = leftAngleDeg * Mathf.Deg2Rad;
@@ -121,18 +121,28 @@ public class LightDetection : MonoBehaviour
             RaycastHit2D leftRay = Physics2D.Raycast(lightPosition, leftDir, leftRadius, targetLayer);
             RaycastHit2D rightRay = Physics2D.Raycast(lightPosition, rightDir, rightRadius, targetLayer);
 
-            if (ray.collider != null)
+            if (ray.collider != null || leftRay.collider != null || rightRay.collider != null)
             {
-                hasLineOfSight = ray.collider.CompareTag("Player");
+                RaycastHit2D hitRay = default;
+
+                if (ray.collider != null && ray.collider.CompareTag("Player")) {
+                    hitRay = ray;
+                } else if (rightRay.collider != null && rightRay.collider.CompareTag("Player")) {
+                    hitRay = rightRay;
+                } else if (leftRay.collider != null && leftRay.collider.CompareTag("Player")) {
+                    hitRay = leftRay;
+                }
+
+                hasLineOfSight = hitRay.collider != null;
 
                 if (hasLineOfSight)
                 {
                     Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.green); // center
                     Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.green); // left
                     Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.green); // right
-                    Debug.Log("Collided with: " + ray.collider.name);
+                    Debug.Log("Collided with: " + hitRay.collider.name);
 
-                    PlayerController playerScript = ray.collider.GetComponent<PlayerController>();
+                    PlayerController playerScript = hitRay.collider.GetComponent<PlayerController>();
                     if (playerScript != null)
                     {
                         playerScript.OnRaycastHit(gameObject); // Pass the source GameObject
