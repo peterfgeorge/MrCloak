@@ -159,27 +159,26 @@ public class LightDetection : MonoBehaviour
                         
                     }
                 }
-            }
-        }
-        else
-        {
-            // Player is outside the ellipse
-            hasLineOfSight = false;
-            Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.blue); // center
-            Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.blue); // left
-            Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.blue);
-            //Debug.Log("Player is outside the ellipse.");
+            } else {
+                // Player is outside the ellipse
+                hasLineOfSight = false;
+                Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.blue); // center
+                Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.blue); // left
+                Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.blue);
+                //Debug.Log("Player is outside the ellipse.");
 
-            if (wasPlayerHit) {
-                    // Ray no longer hitting the player
-                    PlayerController playerScript = player.GetComponent<PlayerController>();
-                    if (playerScript != null)
-                    {
-                        playerScript.OnRaycastExit();
-                        wasPlayerHit = false; // Reset the flag
-                    }
+                if (wasPlayerHit) {
+                        // Ray no longer hitting the player
+                        PlayerController playerScript = player.GetComponent<PlayerController>();
+                        if (playerScript != null)
+                        {
+                            playerScript.OnRaycastExit();
+                            wasPlayerHit = false; // Reset the flag
+                        }
+                }
             }
         }
+        
     }
 
     float GetEllipseRadiusAtAngle(float angleRad, float a, float b)
