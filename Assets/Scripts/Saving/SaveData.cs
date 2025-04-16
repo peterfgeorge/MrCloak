@@ -15,7 +15,9 @@ namespace Saving
         [Serializable, GeneratePropertyBag]
         public struct Data
         {
+            public OverworldNode lastVisitedNode;
             public OverworldNode[] revealedNodes;
+            public OverworldNode[] animate;
         }
     }
 }
