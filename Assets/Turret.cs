@@ -11,6 +11,7 @@ public class Turret : MonoBehaviour
     }
 
     public GameObject LightBullet;
+    private Transform shootPoint;
     public Sprite[] spriteFrames;
     public FrameOption selectedFrame;
     private SpriteRenderer spriteRenderer;
@@ -18,9 +19,11 @@ public class Turret : MonoBehaviour
     public float shootDelay;
     public float startDelay;
     public int numberOfBounces;
+    public float bulletSpeed;
     void Start()
     {
-        spriteRenderer = transform.Find("TurretSprite")?.gameObject.GetComponent<SpriteRenderer>();
+        spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+        shootPoint = transform.Find("ShootPoint");
         ApplyFrame();
     }
 
@@ -35,5 +38,8 @@ public class Turret : MonoBehaviour
         {
             spriteRenderer.sprite = spriteFrames[index];
         }
+    }
+    public void shootBullet() {
+        GameObject lightBulletInstance = Instantiate(LightBullet, shootPoint.position, shootPoint.rotation);
     }
 }
