@@ -7,7 +7,8 @@ public class Turret : MonoBehaviour
         Right,
         UpRight,
         DownRight,
-        Down
+        Down,
+        Up
     }
 
     public GameObject LightBullet;
@@ -20,11 +21,18 @@ public class Turret : MonoBehaviour
     public float startDelay;
     public int numberOfBounces;
     public float bulletSpeed;
+    private Animator animator;
     void Start()
     {
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         shootPoint = transform.Find("ShootPoint");
         ApplyFrame();
+        animator = GetComponent<Animator>();
+        animator.SetInteger("animationNum", (int)selectedFrame);
+
+        if(flipped) {
+            transform.eulerAngles = new Vector3(0, 180, 0);
+        }
     }
 
     void Update()
@@ -41,5 +49,10 @@ public class Turret : MonoBehaviour
     }
     public void shootBullet() {
         GameObject lightBulletInstance = Instantiate(LightBullet, shootPoint.position, shootPoint.rotation);
+        LightBullet lightBulletScript = lightBulletInstance.GetComponent<LightBullet>();
+        lightBulletScript.frame = selectedFrame;
+        lightBulletScript.speed = bulletSpeed;
+        lightBulletScript.flipped = flipped;
+        lightBulletScript.InitVelocity(selectedFrame);
     }
 }

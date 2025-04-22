@@ -14,6 +14,9 @@ TextureImporter:
   - first:
       213: 6944465581484222218
     second: turret3_3
+  - first:
+      213: -7164478751510998243
+    second: turret3_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -125,10 +128,10 @@ TextureImporter:
       name: turret3_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 4
         y: 0
-        width: 32
-        height: 32
+        width: 28
+        height: 31
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,9 +150,9 @@ TextureImporter:
       name: turret3_1
       rect:
         serializedVersion: 2
-        x: 32
+        x: 36
         y: 0
-        width: 32
+        width: 28
         height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -169,9 +172,9 @@ TextureImporter:
       name: turret3_2
       rect:
         serializedVersion: 2
-        x: 64
+        x: 68
         y: 0
-        width: 32
+        width: 28
         height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -191,9 +194,9 @@ TextureImporter:
       name: turret3_3
       rect:
         serializedVersion: 2
-        x: 96
+        x: 100
         y: 0
-        width: 32
+        width: 25
         height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -209,11 +212,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: turret3_4
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d135a57d888a29c90800000000000000
+      internalID: -7164478751510998243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8c83e5c7ce95ab94388fce9af2d1a1c4
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -227,6 +252,7 @@ TextureImporter:
       turret3_1: 5144581523707476605
       turret3_2: -4563467909183604436
       turret3_3: 6944465581484222218
+      turret3_4: -7164478751510998243
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

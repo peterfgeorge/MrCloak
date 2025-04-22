@@ -8,6 +8,12 @@ TextureImporter:
   - first:
       213: 3061208868973253662
     second: lightBullet_1
+  - first:
+      213: 3885805240046426557
+    second: lightBullet_2
+  - first:
+      213: 4620015393203597284
+    second: lightBullet_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -119,10 +125,10 @@ TextureImporter:
       name: lightBullet_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 16
-        height: 16
+        x: 1
+        y: 1
+        width: 14
+        height: 14
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,10 +147,10 @@ TextureImporter:
       name: lightBullet_1
       rect:
         serializedVersion: 2
-        x: 16
-        y: 0
-        width: 16
-        height: 16
+        x: 17
+        y: 1
+        width: 14
+        height: 14
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -159,11 +165,55 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: lightBullet_2
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 1
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db9915727472de530800000000000000
+      internalID: 3885805240046426557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lightBullet_3
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 0
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4efacb0b5879d1040800000000000000
+      internalID: 4620015393203597284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 3f48f456c935ca344a4b224ce0141e4c
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -175,6 +225,8 @@ TextureImporter:
     nameFileIdTable:
       lightBullet_0: -1583072513233143532
       lightBullet_1: 3061208868973253662
+      lightBullet_2: 3885805240046426557
+      lightBullet_3: 4620015393203597284
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
