@@ -54,5 +54,6 @@ public class Turret : MonoBehaviour
         lightBulletScript.speed = bulletSpeed;
         lightBulletScript.flipped = flipped;
         lightBulletScript.InitVelocity(selectedFrame);
+        lightBulletScript.numberOfBounces = numberOfBounces;
     }
 }

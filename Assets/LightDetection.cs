@@ -16,6 +16,7 @@ public class LightDetection : MonoBehaviour
     public bool isTopTorch = false;
     public bool isFlashlight = false;
     public bool isLighthouse = false;
+    public bool isLightBullet = false;
     private float lightAngle;
     private Vector2 lightDirection;
     
@@ -50,7 +51,7 @@ public class LightDetection : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (isFlashlight || isLighthouse)
+        if (isFlashlight || isLighthouse || isLightBullet)
         {
             // Update light position
             lightPosition = light2D.transform.position;
