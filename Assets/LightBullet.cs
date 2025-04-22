@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LightBullet : MonoBehaviour
@@ -8,6 +9,7 @@ public class LightBullet : MonoBehaviour
     public bool flipped = false;
     public int numberOfBounces;
     private Animator animator;
+    public List<GameObject> henchmenList;
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -49,6 +51,9 @@ public class LightBullet : MonoBehaviour
             Debug.Log("Hit the player!");
             // e.g. destroy ball, deal damage, trigger explosion, etc.
             animator.SetBool("isDead", true);
+            foreach(GameObject henchman in henchmenList) {
+                henchman.GetComponent<LargeHenchman>().chasing = true;
+            }
             return;
         }
 

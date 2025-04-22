@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Turret : MonoBehaviour
@@ -22,6 +23,7 @@ public class Turret : MonoBehaviour
     public int numberOfBounces;
     public float bulletSpeed;
     private Animator animator;
+    public List<GameObject> henchmenList;
     void Start()
     {
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
@@ -55,5 +57,10 @@ public class Turret : MonoBehaviour
         lightBulletScript.flipped = flipped;
         lightBulletScript.InitVelocity(selectedFrame);
         lightBulletScript.numberOfBounces = numberOfBounces;
+        lightBulletScript.henchmenList = henchmenList;
+
+        foreach(GameObject henchman in henchmenList) {
+            henchman.GetComponent<LargeHenchman>().lights.Add(lightBulletInstance);
+        }
     }
 }
