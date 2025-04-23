@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class LightRotation : MonoBehaviour
@@ -29,6 +30,8 @@ public class LightRotation : MonoBehaviour
     public bool clockwise = true;
     float rotationAmount;
 
+    public Animator lighthouseGraphicAnimator;
+
     void Start()
     {
         rotationPointTransform = transform.Find("RotationPoint");
@@ -57,6 +60,7 @@ public class LightRotation : MonoBehaviour
         {
             rotationAmount = maxSpeed * Time.deltaTime * directionMultiplier;
             rotationPointTransform.Rotate(Vector3.forward, rotationAmount);
+            currentAngle += rotationAmount;
             return;
         }
 
@@ -130,5 +134,13 @@ public class LightRotation : MonoBehaviour
             currentAngle = totalRotationDistance;
             isWaiting = true;
         }
+    }
+
+    private void LateUpdate()
+    {
+        while (currentAngle < 0)
+            currentAngle += 360;
+        currentAngle %= 360;
+        lighthouseGraphicAnimator.Play("Rotation", 0, Mathf.Clamp01(Mathf.Repeat((450 - currentAngle) / 180f, 2f)));
     }
 }

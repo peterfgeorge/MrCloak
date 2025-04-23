@@ -162,6 +162,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   circular: 1
   clockwise: 1
+  lighthouseGraphicAnimator: {fileID: 1668658311014216472}
 --- !u!61 &6360409321131306517
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -272,6 +273,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lighthouse
       objectReference: {fileID: 0}
+    - target: {fileID: 1160356261127867848, guid: b978f19486314114bb0321255cc60292, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 316960e4720466e4595e61ea5b06c8df, type: 2}
     - target: {fileID: 3626916397498700004, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SortingOrder
       value: 1
@@ -337,6 +342,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -8435245712485981826, guid: b978f19486314114bb0321255cc60292, type: 3}
+--- !u!95 &1668658311014216472 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1160356261127867848, guid: b978f19486314114bb0321255cc60292, type: 3}
+  m_PrefabInstance: {fileID: 518523342994292432}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7667290285983154653 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: b978f19486314114bb0321255cc60292, type: 3}
