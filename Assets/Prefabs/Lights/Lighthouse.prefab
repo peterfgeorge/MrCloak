@@ -182,7 +182,7 @@ GameObject:
   - component: {fileID: 6690362273528159983}
   - component: {fileID: 8098739333320630110}
   - component: {fileID: 6360409321131306517}
-  m_Layer: 10
+  m_Layer: 2
   m_Name: Lighthouse
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,7 +284,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.000028397888, y: -0.13381173}
+  m_Offset: {x: -0.0007703528, y: -0.15349522}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -294,7 +294,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.15182918, y: 0.10591}
+  m_Size: {x: 0.13253488, y: 0.066543}
   m_EdgeRadius: 0
 --- !u!1 &6136488471002875824
 GameObject:
@@ -306,6 +306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7447496993362937272}
   - component: {fileID: 1115607591986441449}
+  - component: {fileID: 4470732001033116539}
   m_Layer: 0
   m_Name: RotationPoint
   m_TagString: Untagged
@@ -384,6 +385,26 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4470732001033116539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6136488471002875824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2b84649b90e61046a3f572946ead242, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lightRadius: 1
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 1152
+  isTopTorch: 0
+  isFlashlight: 0
+  isLighthouse: 1
+  isLightBullet: 0
 --- !u!1 &8118180938839873129
 GameObject:
   m_ObjectHideFlags: 0
