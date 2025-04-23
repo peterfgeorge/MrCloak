@@ -1,9 +1,6 @@
-﻿using System;
-using Cysharp.Threading.Tasks;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
 
-namespace DefaultNamespace.UI
+namespace UI
 {
     public class ExitButton : ButtonBehaviour
     {

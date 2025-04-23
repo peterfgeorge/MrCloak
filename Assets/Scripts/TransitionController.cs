@@ -1,14 +1,12 @@
 ﻿using System;
 using System.Linq;
 using System.Threading;
-using System.Threading.Tasks;
-using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
-using R3;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Utilities;
 
 namespace DefaultNamespace
 {
@@ -46,7 +44,7 @@ namespace DefaultNamespace
             progressBar.fillAmount = _animatedProgress;
         }
 
-        private async UniTask ShowTransition()
+        private async Awaitable ShowTransition()
         {
             _animatedProgress = 0;
             if(feedback != null)
@@ -56,32 +54,32 @@ namespace DefaultNamespace
             {
                 fadeProgress += Time.unscaledDeltaTime / duration;
                 targetMaterial.SetFloat("_Progress", 1f - fadeProgress);
-                await UniTask.Yield(PlayerLoopTiming.Update);
+                await Awaitable.NextFrameAsync();
             }
         }
         
-        private async UniTask HideTransition()
+        private async Awaitable HideTransition()
         {
             ReportProgress(1);
-            await UniTask.Delay(250, DelayType.UnscaledDeltaTime);
+            await AwaitableExtensions.Delay(250);
             while (fadeProgress >= 0)
             {
                 fadeProgress -= Time.unscaledDeltaTime / duration;
                 targetMaterial.SetFloat("_Progress", 1f - fadeProgress);
-                await UniTask.Yield(PlayerLoopTiming.Update);
+                await Awaitable.NextFrameAsync();
             }
             await group.DOFade(0f, 0.2f);
         }
 
         public void ReportProgress(float progress) => this.progress = progress;
 
-        public static async UniTask LoadWithTransition(string currentScene, string nextScene)
+        public static async Awaitable LoadWithTransition(string currentScene, string nextScene)
         {
             //Load transition scene if not loaded
             if(Instance == null)
                 await SceneManager.LoadSceneAsync("Transition", LoadSceneMode.Additive);
             //Wait for Transition Controller to be valid
-            await UniTask.WaitUntil(() => Instance != null, cancellationToken: UniTask.Delay(1000, DelayType.Realtime).ToCancellationToken());
+            await AwaitableExtensions.WaitUntil(() => Instance != null, cancellationToken: new CancellationTokenSource(1000).Token);
             //Wait for any existing transitions
             await _semaphore.WaitAsync();
             Debug.Log($"Loading {nextScene}");
@@ -91,19 +89,19 @@ namespace DefaultNamespace
             //Enable transition camera, to prevent any artifacts
             Instance.camera.gameObject.SetActive(true);
             //Arbitrary delay
-            await UniTask.Delay(50, DelayType.UnscaledDeltaTime);
+            await AwaitableExtensions.Delay(50);
             
             var loadOperation = SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Additive);
-            var progressWatcher = Observable.EveryUpdate(UnityFrameProvider.Update).Subscribe(x => Instance.ReportProgress(loadOperation.progress));
+            Awaitable.BackgroundThreadAsync().OnCompleted(WatchProgress(loadOperation).AsAction());
             await loadOperation;
-            progressWatcher.Dispose();
 
             var scene = SceneManager.GetSceneByName(nextScene);
             
-            await UniTask.WhenAll(scene.GetRootGameObjects()
+            await AwaitableExtensions.WhenAll(scene.GetRootGameObjects()
                 .SelectMany(go => go.GetComponents<IExtendTransition>())
                 .Where(t => t != null)
                 .Select(t => t.OnInitialize())
+                .ToArray()
             );
             
             Instance.camera.gameObject.SetActive(false);
@@ -111,6 +109,12 @@ namespace DefaultNamespace
             SceneManager.SetActiveScene(scene);
             //Release so other transitions can happen
             _semaphore.Release();
+        }
+
+        private static async Awaitable WatchProgress(AsyncOperation loadOperation)
+        {
+            while(Instance != null && !loadOperation.isDone)
+                Instance.ReportProgress(loadOperation.progress);
         }
     }
 }

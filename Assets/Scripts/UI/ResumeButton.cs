@@ -1,19 +1,18 @@
-﻿using Cysharp.Threading.Tasks;
-using DG.Tweening;
-using UnityEngine;
+﻿using UnityEngine;
+using Utilities;
 
-namespace DefaultNamespace.UI
+namespace UI
 {
     public class ResumeButton : ButtonBehaviour
     {
         public override void ClickHandler()
         {
-            HidePauseMenu().Forget();
+            HidePauseMenu().DontAwait();
         }
 
-        private async UniTaskVoid HidePauseMenu()
+        private async Awaitable HidePauseMenu()
         {
-            PauseMenu.Instance.Toggle().Forget();
+            await PauseMenu.Instance.Toggle();
         }
     }
 }

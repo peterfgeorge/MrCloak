@@ -1,11 +1,10 @@
-﻿using System;
-using Cysharp.Threading.Tasks;
-using DG.Tweening;
+﻿using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Utilities;
 
-namespace DefaultNamespace.UI
+namespace UI
 {
     public class ToggleSettingsButton : ButtonBehaviour
     {
@@ -15,10 +14,10 @@ namespace DefaultNamespace.UI
         
         public override void ClickHandler()
         {
-            ToggleSettings().Forget();
+            ToggleSettings().DontAwait();
         }
 
-        private async UniTaskVoid ToggleSettings()
+        private async Awaitable ToggleSettings()
         {
             if (isSettings)
             {

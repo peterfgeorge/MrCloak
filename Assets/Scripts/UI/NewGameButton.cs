@@ -1,15 +1,13 @@
-﻿using System;
-using Cysharp.Threading.Tasks;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using DefaultNamespace;
+using Utilities;
 
-namespace DefaultNamespace.UI
+namespace UI
 {
     public class NewGameButton : ButtonBehaviour
     {
         public override void ClickHandler()
         {
-            TransitionController.LoadWithTransition("Main Menu", "Scenes/Level 1").Forget();
+            TransitionController.LoadWithTransition("Main Menu", "Scenes/Level 1").DontAwait();
         }
     }
 }

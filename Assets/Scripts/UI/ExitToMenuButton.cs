@@ -1,16 +1,17 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using DefaultNamespace;
 using UnityEngine;
+using Utilities;
 
-namespace DefaultNamespace.UI
+namespace UI
 {
     public class ExitToMenuButton : ButtonBehaviour
     {
         public override void ClickHandler()
         {
-            TransitionController.LoadWithTransition(gameObject.scene.name, "Main Menu").ContinueWith(() =>
+            TransitionController.LoadWithTransition(gameObject.scene.name, "Main Menu").Then(() =>
             {
                 Time.timeScale = 1f;
-            }).Forget();
+            }).DontAwait();
         }
     }
 }
