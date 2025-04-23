@@ -499,6 +499,20 @@
       },
       "url": "https://packages.unity.com"
     },
+    "net.pixelpart": {
+      "version": "file:../Local Packages/pixelpart-plugin-unity/pixelpart",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {}
+    },
+    "net.pixelpart.urp": {
+      "version": "file:../Local Packages/pixelpart-plugin-unity/pixelpart.urp",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "net.pixelpart": "1.7.1"
+      }
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
