@@ -32,6 +32,9 @@
         },
         {
             "m_Id": "009b6dfe9d4443af982307e66770e4ac"
+        },
+        {
+            "m_Id": "bbefb79b2f81447ba408c882d5f8292b"
         }
     ],
     "m_Keywords": [],
@@ -104,11 +107,28 @@
         },
         {
             "m_Id": "aa291162a8414f2a94dee8e68f558c36"
+        },
+        {
+            "m_Id": "148d9f5c51b244bf87fd7bdace3730da"
         }
     ],
     "m_GroupDatas": [],
     "m_StickyNoteDatas": [],
     "m_Edges": [
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "148d9f5c51b244bf87fd7bdace3730da"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "78596b848beb4092aaa794e38147b3f0"
+                },
+                "m_SlotId": -2008447121
+            }
+        },
         {
             "m_OutputSlot": {
                 "m_Node": {
@@ -468,6 +488,42 @@
     },
     "m_Labels": [],
     "m_Space": 0
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "148d9f5c51b244bf87fd7bdace3730da",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 1040.9791259765625,
+            "y": 564.253173828125,
+            "width": 0.0,
+            "height": 0.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "d6e4045c424c4c789337eb5eeb67c57e"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "bbefb79b2f81447ba408c882d5f8292b"
+    }
 }
 
 {
@@ -1211,6 +1267,9 @@
             "m_Id": "694e3d3f1dc2469a83d19e77c6df6d8b"
         },
         {
+            "m_Id": "fe56fca1c3c24fddb7959fa809194c66"
+        },
+        {
             "m_Id": "d10449cc6cb842158c5321f7971f38fa"
         },
         {
@@ -1235,7 +1294,8 @@
         "a819bdf0-1f93-45f4-a499-f5d5f1ec1311",
         "5f75dd30-a8c3-41ec-82ef-3e0203bcf52e",
         "16e8a8a7-c3df-449b-858c-a0b5a0e554b7",
-        "461ef655-a3c5-49d0-bc49-95be25a08477"
+        "461ef655-a3c5-49d0-bc49-95be25a08477",
+        "6e034f8d-9361-4a6f-a185-b6d222de937e"
     ],
     "m_PropertyIds": [
         1068403376,
@@ -1246,7 +1306,8 @@
         688641846,
         844244594,
         1351025245,
-        -958415863
+        -958415863,
+        -2008447121
     ],
     "m_Dropdowns": [],
     "m_DropdownSelectedEntries": []
@@ -1767,6 +1828,9 @@
         },
         {
             "m_Id": "f175e72a73f3429a99354e3740ef37b8"
+        },
+        {
+            "m_Id": "bbefb79b2f81447ba408c882d5f8292b"
         }
     ]
 }
@@ -1827,6 +1891,36 @@
     },
     "m_Labels": [],
     "m_Space": 3
+}
+
+{
+    "m_SGVersion": 3,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.ColorShaderProperty",
+    "m_ObjectId": "bbefb79b2f81447ba408c882d5f8292b",
+    "m_Guid": {
+        "m_GuidSerialized": "d69ecc90-9243-46b1-bef8-1c765790f27a"
+    },
+    "m_Name": "Color",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Color",
+    "m_DefaultReferenceName": "_Color",
+    "m_OverrideReferenceName": "_Tint",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "m_Hidden": false,
+    "m_Value": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+    },
+    "isMainColor": true,
+    "m_ColorMode": 0
 }
 
 {
@@ -2070,6 +2164,31 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+    "m_ObjectId": "d6e4045c424c4c789337eb5eeb67c57e",
+    "m_Id": 0,
+    "m_DisplayName": "Color",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Texture2DInputMaterialSlot",
     "m_ObjectId": "da573d1b94b1485b9cdfcceec8edd5e2",
     "m_Id": -113191689,
@@ -2201,5 +2320,30 @@
     "m_StageCapability": 3,
     "m_Value": false,
     "m_DefaultValue": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+    "m_ObjectId": "fe56fca1c3c24fddb7959fa809194c66",
+    "m_Id": -2008447121,
+    "m_DisplayName": "Color",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "_Color",
+    "m_StageCapability": 2,
+    "m_Value": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0,
+        "w": 1.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_Labels": []
 }
 

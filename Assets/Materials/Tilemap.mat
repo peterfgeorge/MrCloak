@@ -19,7 +19,7 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties: _LightOffset
+  m_LockedProperties: _LightOffset _MainTex
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -61,7 +61,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DitherStrength: 0.194
+    - _ApplyLightAfterLUT: 0
+    - _DitherStrength: 0.125
     - _EnableExternalAlpha: 0
     - _LightOffset: 0
     - _LightStepSize: 3
@@ -70,8 +71,9 @@ Material:
     - _UseLightSteps: 1
     - _ZWrite: 0
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0.19023676, g: 0.19265307, b: 0.23584908, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Tint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &4324271860507209848
