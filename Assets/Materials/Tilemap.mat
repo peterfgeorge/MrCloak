@@ -61,6 +61,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ApplyLightAfterLUT: 1
     - _DitherStrength: 0.194
     - _EnableExternalAlpha: 0
     - _LightOffset: 0
