@@ -91,7 +91,14 @@ namespace DefaultNamespace
             return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
         }
 
-        public static async Awaitable LoadWithTransition<T1, T2, T3, T4>(T1 currentScene, T2 nextScene, Func<T1, T4> unloadFunction, Func<T2, T3> loadFunction, Func<T3, Awaitable> awaitFunc, Func<T4, Awaitable> awaitFunc2, Func<T3, float> progressGetter, Func<T3, bool> doneGetter)
+        public static async Awaitable LoadWithTransition<Tunloaded, Tloaded, Ttask, Ttask2>(Tunloaded currentScene, 
+            Tloaded nextScene, 
+            Func<Tunloaded, Ttask2> unloadFunction, 
+            Func<Tloaded, Ttask> loadFunction, 
+            Func<Ttask, Awaitable> awaitFunc, 
+            Func<Ttask2, Awaitable> awaitFunc2, 
+            Func<Ttask, float> progressGetter, 
+            Func<Ttask, bool> doneGetter)
         {
             //Load transition scene if not loaded
             if(Instance == null)
@@ -120,8 +127,12 @@ namespace DefaultNamespace
                 case Scene scene2:
                     scene = scene2;
                     break;
+                case AssetReferenceScene:
+                    if (loadOperation is AsyncOperationHandle<SceneInstance> handle)
+                        scene = handle.Result.Scene;
+                    break;
                 default:
-                    Debug.LogError("Couldn't deduce scene type, this will fail to make scene active.");
+                    Debug.LogError($"Couldn't deduce scene type ({nextScene.GetType()}), this will fail to make scene active.");
                     break;
             }
 
