@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
+using System.Threading.Tasks;
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
@@ -12,7 +13,7 @@ namespace Utilities
 {
     public static class AwaitableExtensions
     {
-        public static async Awaitable Delay(int milliseconds)
+        public static async Awaitable Delay(int milliseconds, bool returnToMainThread = true)
         {
             var timer = milliseconds / 1000f;
             while (timer > 0)
@@ -70,6 +71,28 @@ namespace Utilities
         // {
         //     return tweener.AsyncWaitForCompletion().GetAwaiter();
         // }
+        
+        public static async Awaitable WhenAll(CancellationToken cancellationToken, params Awaitable[] awaitables)
+        {
+            if (awaitables.Length == 0) return;
+            var queue = new Queue<Awaitable>(awaitables);
+            var exceptions = new List<Exception>();
+            while (queue.TryDequeue(out var awaitable))
+            {
+                if (cancellationToken.IsCancellationRequested) throw new TaskCanceledException();
+                try
+                {
+                    await awaitable;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                    exceptions.Add(e);
+                }
+            }
+
+            throw new AggregateException(exceptions);
+        }
         
         public static async Awaitable WhenAll(params Awaitable[] awaitables)
         {

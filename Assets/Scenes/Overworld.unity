@@ -193,8 +193,8 @@ Transform:
   m_GameObject: {fileID: 309843279}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.023357, y: -1.3298712, z: -0.27257365}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0.847, z: 0}
+  m_LocalScale: {x: 0.16575125, y: 0.16575125, z: 0.16575125}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 545663751}
@@ -240,10 +240,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_SortingLayerID: -1463990765
+  m_SortingLayer: 6
+  m_SortingOrder: 1
+  m_Sprite: {fileID: 21300014, guid: 358b5d9f23bc9413e87c9948acc67ee1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -429,7 +429,7 @@ Transform:
   m_GameObject: {fileID: 545663750}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -21.40105, y: 1.2198564, z: 0.27257365}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -624,8 +624,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8865882f6e4f45f58edc379df542c87b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  home: {fileID: 765813572}
+  selected: {fileID: 0}
   nodes: []
-  cursor: {fileID: 0}
+  cursor: {fileID: 545663751}
+  testMode: 1
+  testNode: {fileID: 11400000, guid: 07bb5fb825038b946b6401e0470b30b3, type: 2}
+  move: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  confirm: {fileID: 0}
 --- !u!114 &765813571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -639,10 +645,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   node: {fileID: 11400000, guid: bf1c504dba986844da90bff68b283166, type: 2}
+  cursorPlacement: {x: -37.24, y: -8.44}
   up: {fileID: 765813573}
   right: {fileID: 0}
   down: {fileID: 765813572}
   left: {fileID: 0}
+  scene:
+    m_AssetGUID: 88edf983b3e3ad64c9340e4daa183261
+    m_SubObjectName: 
+    m_SubObjectGUID: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 1
+  animationStateName: 1
 --- !u!114 &765813572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,10 +670,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   node: {fileID: 11400000, guid: be2a717fa6487ed4482dacc46180449b, type: 2}
+  cursorPlacement: {x: -38.87, y: -10.3}
   up: {fileID: 765813571}
   right: {fileID: 0}
   down: {fileID: 0}
   left: {fileID: 0}
+  scene:
+    m_AssetGUID: 88edf983b3e3ad64c9340e4daa183261
+    m_SubObjectName: 
+    m_SubObjectGUID: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 1
+  animationStateName: 
 --- !u!114 &765813573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -673,10 +695,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   node: {fileID: 11400000, guid: 07bb5fb825038b946b6401e0470b30b3, type: 2}
+  cursorPlacement: {x: -35.3, y: -10.3}
   up: {fileID: 0}
   right: {fileID: 0}
   down: {fileID: 765813571}
   left: {fileID: 0}
+  scene:
+    m_AssetGUID: 88edf983b3e3ad64c9340e4daa183261
+    m_SubObjectName: 
+    m_SubObjectGUID: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 1
+  animationStateName: 2
 --- !u!4 &765813576 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7878350319992209165, guid: 7ca11cf4c50d11e4b815d563c0b2068e, type: 3}

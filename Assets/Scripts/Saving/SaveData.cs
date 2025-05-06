@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Overworld;
 using Unity.Properties;
 using UnityEngine;
@@ -16,8 +17,10 @@ namespace Saving
         public struct Data
         {
             public OverworldNode lastVisitedNode;
-            public OverworldNode[] revealedNodes;
-            public OverworldNode[] animate;
+            public List<OverworldNode> revealedNodes;
+            public List<OverworldNode> animate;
         }
+
+        public void Modify(Func<Data, Data> process) => data = process(data);
     }
 }

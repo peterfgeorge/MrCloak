@@ -4,6 +4,9 @@ using System.Threading;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Utilities;
@@ -49,7 +52,7 @@ namespace DefaultNamespace
             _animatedProgress = 0;
             if(feedback != null)
                 feedback.PlayFeedbacks();
-            group.DOFade(1f, 0.2f);
+            group.DOFade(1f, 0.2f).SetUpdate(true);
             while (fadeProgress <= 1)
             {
                 fadeProgress += Time.unscaledDeltaTime / duration;
@@ -73,7 +76,22 @@ namespace DefaultNamespace
 
         public void ReportProgress(float progress) => this.progress = progress;
 
-        public static async Awaitable LoadWithTransition(string currentScene, string nextScene)
+        public static Awaitable LoadWithTransition(string currentScene, string nextScene)
+        {
+            return LoadWithTransition(currentScene, nextScene, SceneManager.UnloadSceneAsync, DefaultLoadFunction, GetAwaiterFromAsyncOperation, GetAwaiterFromAsyncOperation, a => a.progress, a => a.isDone);
+        }
+
+        private static async Awaitable GetAwaiterFromAsyncOperation(AsyncOperation op)
+        {
+            await op;
+        }
+
+        private static AsyncOperation DefaultLoadFunction(string sceneName)
+        {
+            return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        }
+
+        public static async Awaitable LoadWithTransition<T1, T2, T3, T4>(T1 currentScene, T2 nextScene, Func<T1, T4> unloadFunction, Func<T2, T3> loadFunction, Func<T3, Awaitable> awaitFunc, Func<T4, Awaitable> awaitFunc2, Func<T3, float> progressGetter, Func<T3, bool> doneGetter)
         {
             //Load transition scene if not loaded
             if(Instance == null)
@@ -81,40 +99,72 @@ namespace DefaultNamespace
             //Wait for Transition Controller to be valid
             await AwaitableExtensions.WaitUntil(() => Instance != null, cancellationToken: new CancellationTokenSource(1000).Token);
             //Wait for any existing transitions
+            await Awaitable.BackgroundThreadAsync();
             await _semaphore.WaitAsync();
-            Debug.Log($"Loading {nextScene}");
+            
+            await Awaitable.MainThreadAsync();
             await Instance.ShowTransition();
-            //Unload previous scene
-            await SceneManager.UnloadSceneAsync(currentScene);
-            //Enable transition camera, to prevent any artifacts
+            await awaitFunc2(unloadFunction(currentScene));
             Instance.camera.gameObject.SetActive(true);
-            //Arbitrary delay
             await AwaitableExtensions.Delay(50);
-            
-            var loadOperation = SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Additive);
-            Awaitable.BackgroundThreadAsync().OnCompleted(WatchProgress(loadOperation).AsAction());
-            await loadOperation;
+            var loadOperation = loadFunction(nextScene);
+            Awaitable.BackgroundThreadAsync().OnCompleted(WatchProgress(progressGetter, doneGetter, loadOperation).AsAction());
+            await Awaitable.MainThreadAsync();
+            await awaitFunc(loadOperation);
+            Scene scene = default;
+            switch (nextScene)
+            {
+                case string str:
+                    scene = SceneManager.GetSceneByName(str);
+                    break;
+                case Scene scene2:
+                    scene = scene2;
+                    break;
+                default:
+                    Debug.LogError("Couldn't deduce scene type, this will fail to make scene active.");
+                    break;
+            }
 
-            var scene = SceneManager.GetSceneByName(nextScene);
-            
-            await AwaitableExtensions.WhenAll(scene.GetRootGameObjects()
-                .SelectMany(go => go.GetComponents<IExtendTransition>())
-                .Where(t => t != null)
-                .Select(t => t.OnInitialize())
-                .ToArray()
-            );
-            
+            if (scene != default)
+            {
+                try
+                {
+                    await AwaitableExtensions.WhenAll(new CancellationTokenSource(10000).Token,
+                        scene.GetRootGameObjects().SelectMany(go => go.GetComponents<IExtendTransition>()).Where(t => t != null).Select(t => t.OnInitialize()).ToArray());
+                    SceneManager.SetActiveScene(scene);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                }
+            }
+
             Instance.camera.gameObject.SetActive(false);
             await Instance.HideTransition();
-            SceneManager.SetActiveScene(scene);
-            //Release so other transitions can happen
             _semaphore.Release();
         }
 
-        private static async Awaitable WatchProgress(AsyncOperation loadOperation)
+        private static async Awaitable WatchProgress<T3>(Func<T3, float> progressGetter, Func<T3, bool> doneGetter, T3 loadOperation)
         {
-            while(Instance != null && !loadOperation.isDone)
-                Instance.ReportProgress(loadOperation.progress);
+            var progress = 0f;
+            while (Instance != null && !doneGetter(loadOperation))
+            {
+                progress = progressGetter(loadOperation);
+                Instance.ReportProgress(progress);
+                await Awaitable.NextFrameAsync();
+            }
+        }
+
+        public static Awaitable LoadWithTransition(Scene currentScene, AssetReferenceScene nextScene)
+        {
+            return LoadWithTransition(currentScene, nextScene, SceneManager.UnloadSceneAsync, AddressablesLoadFunction, AwaitFunc, GetAwaiterFromAsyncOperation, a => a.PercentComplete, a => a.IsDone);
+        }
+
+        private static async Awaitable AwaitFunc(AsyncOperationHandle<SceneInstance> a) { await a.Task; }
+
+        private static AsyncOperationHandle<SceneInstance> AddressablesLoadFunction(AssetReferenceScene asset)
+        {
+            return Addressables.LoadSceneAsync(asset, LoadSceneMode.Additive);
         }
     }
 }
