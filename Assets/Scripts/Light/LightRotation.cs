@@ -45,9 +45,19 @@ public class LightRotation : MonoBehaviour
 
         startAngle = rotationStartAngle;
         goalAngle = rotationEndAngle;
-        totalRotationDistance = Mathf.Abs(goalAngle - startAngle);
+        if (clockwise) {
+            totalRotationDistance = 360 - Mathf.Abs(goalAngle - startAngle);
+        } else {
+            totalRotationDistance = Mathf.Abs(goalAngle - startAngle);
+        }
 
         decelDistance = motionHelper.GetDecelerationDistance();
+
+        //set the rotation point to the start angle
+        rotationPointTransform.Rotate(Vector3.forward, startAngle);
+        currentAngle = startAngle;
+        isWaiting = false;
+        currentAngle = 0f;
 
         Debug.Log($"[Start] From {startAngle} to {goalAngle}, totalRotationDistance: {totalRotationDistance}, decelDistance: {decelDistance}");
     }
@@ -67,7 +77,7 @@ public class LightRotation : MonoBehaviour
         if (isWaiting)
         {
             currentTime += Time.deltaTime;
-            Debug.Log($"[Waiting] Timer: {currentTime}/{waitTime}");
+            //Debug.Log($"[Waiting] Timer: {currentTime}/{waitTime}");
             if (currentTime >= waitTime)
             {
                 isWaiting = false;
@@ -79,15 +89,14 @@ public class LightRotation : MonoBehaviour
                 clockwise = !clockwise;
                 startAngle = goalAngle;
                 goalAngle = clockwise ? rotationEndAngle : rotationStartAngle;
-                totalRotationDistance = Mathf.Abs(goalAngle - startAngle);
-
-                Debug.Log($"[Switching Direction] New start: {startAngle}, goal: {goalAngle}, totalDistance: {totalRotationDistance}");
+                Debug.Log("Running");
+                //Debug.Log($"[Switching Direction] New start: {startAngle}, goal: {goalAngle}, totalDistance: {totalRotationDistance}");
             }
             return;
         }
 
         float angleRemaining = totalRotationDistance - currentAngle;
-        Debug.Log("ANGLE REMAINING: " + angleRemaining);
+        //Debug.Log("ANGLE REMAINING: " + angleRemaining);
         float speed;
 
         if (angleRemaining <= decelDistance)
@@ -95,11 +104,11 @@ public class LightRotation : MonoBehaviour
             decelTimer += Time.deltaTime;
             float multiplier = motionHelper.GetDecelerationMultiplier(decelTimer);
             speed = maxSpeed * multiplier;
-            Debug.Log($"[Decelerating] Timer: {decelTimer:F2}, Multiplier: {multiplier:F2}, Speed: {speed:F2}");
+            //Debug.Log($"[Decelerating] Timer: {decelTimer:F2}, Multiplier: {multiplier:F2}, Speed: {speed:F2}");
 
             if (speed <= 0.01f)
             {
-                Debug.Log("[Deceleration Stuck] Speed too low, snapping to end.");
+                //Debug.Log("[Deceleration Stuck] Speed too low, snapping to end.");
                 float remainingRotation = directionMultiplier * (totalRotationDistance - currentAngle);
                 rotationPointTransform.Rotate(Vector3.forward, remainingRotation);
                 currentAngle = totalRotationDistance;
@@ -112,7 +121,7 @@ public class LightRotation : MonoBehaviour
             accelTimer += Time.deltaTime;
             float multiplier = motionHelper.GetAccelerationMultiplier(accelTimer);
             speed = maxSpeed * multiplier;
-            Debug.Log($"[Accelerating] Timer: {accelTimer:F2}, Multiplier: {multiplier:F2}, Speed: {speed:F2}");
+            //Debug.Log($"[Accelerating] Timer: {accelTimer:F2}, Multiplier: {multiplier:F2}, Speed: {speed:F2}");
         }
 
         rotationAmount = speed * Time.deltaTime * directionMultiplier;
@@ -120,17 +129,17 @@ public class LightRotation : MonoBehaviour
         if (Mathf.Abs(currentAngle + Mathf.Abs(rotationAmount)) > totalRotationDistance)
         {
             rotationAmount = directionMultiplier * (totalRotationDistance - currentAngle);
-            Debug.Log("[Clamp] Adjusted rotation to avoid overshoot.");
+            //Debug.Log("[Clamp] Adjusted rotation to avoid overshoot.");
         }
 
         rotationPointTransform.Rotate(Vector3.forward, rotationAmount);
         currentAngle += Mathf.Abs(rotationAmount);
 
-        Debug.Log($"[Rotating] Amount: {rotationAmount:F2}, CurrentAngle: {currentAngle:F2}/{totalRotationDistance}");
+        //Debug.Log($"[Rotating] Amount: {rotationAmount:F2}, CurrentAngle: {currentAngle:F2}/{totalRotationDistance}");
 
         if (currentAngle >= totalRotationDistance)
         {
-            Debug.Log("[Reached Goal] Waiting begins.");
+            //Debug.Log("[Reached Goal] Waiting begins.");
             currentAngle = totalRotationDistance;
             isWaiting = true;
         }
