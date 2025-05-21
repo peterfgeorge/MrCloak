@@ -68,7 +68,7 @@ public class FlashlightGuy : MonoBehaviour
             // Check if the character reached the current spot
             if (Vector3.Distance(tempTarget.transform.position, parentTarget.transform.position) < 0.2f)
             {
-                // reachedSpot = true;
+            reachedSpot = true;
                 // Debug.Log("Reached spot");
                 if(doLoop) {
                     currentSpot = (currentSpot + 1) % moveSpots.Count;
