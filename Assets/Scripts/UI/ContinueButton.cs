@@ -7,7 +7,7 @@ namespace UI
     {
         public override void ClickHandler()
         {
-            TransitionController.LoadWithTransition("Main Menu", "Game Scene").DontAwait();
+            TransitionController.LoadWithTransition(gameObject.scene, "Game Scene").DontAwait();
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using DefaultNamespace;
+using DefaultNamespace.Elements;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -151,10 +152,13 @@ public class PlayerController : MonoBehaviour
             Destroy(collision.gameObject);
             foundKey = true;
             Debug.Log("Found Key!");
-        } else if(collision.gameObject.tag.Equals("Door") && foundKey)
+        } /*TODO: REMOVE*/else if(collision.gameObject.tag.Equals("Door") && foundKey)
         {
-            NextLevel();
-            Debug.Log("Level Complete!");
+            // NextLevel();
+            Debug.LogError("Level Complete! BUT IT'S OBSOLETE WAY OF HANDLING EXITS, USE EXIT SCRIPT");
+        } else if (collision.gameObject.TryGetComponent(out NoteTrigger note))
+        {
+            note.ShowNote();
         }
     }
 
@@ -176,10 +180,10 @@ public class PlayerController : MonoBehaviour
     {
         if (gameObject.scene.buildIndex == 10)
         {
-            TransitionController.LoadWithTransition(gameObject.scene.path, "Thanks for playing").DontAwait();
+            TransitionController.LoadWithTransition(gameObject.scene, "Thanks for playing").DontAwait();
             return;
         }
-        TransitionController.LoadWithTransition(gameObject.scene.path, $"Level {gameObject.scene.buildIndex + 1}").DontAwait();
+        TransitionController.LoadWithTransition(gameObject.scene, $"Level {gameObject.scene.buildIndex + 1}").DontAwait();
     }
     
     private async Awaitable GameOver()
@@ -188,7 +192,7 @@ public class PlayerController : MonoBehaviour
         _dead = true;
         deathFeedback.PlayFeedbacks();
         await AwaitableExtensions.Delay(1000);
-        await TransitionController.LoadWithTransition(gameObject.scene.name, gameObject.scene.name);
+        await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);
     }
 
     public void OnRaycastHit(GameObject raySource)

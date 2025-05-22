@@ -5,9 +5,11 @@ namespace UI
 {
     public class NewGameButton : ButtonBehaviour
     {
+        public AssetReferenceScene level1;
+        
         public override void ClickHandler()
         {
-            TransitionController.LoadWithTransition("Main Menu", "Scenes/Level 1").DontAwait();
+            TransitionController.LoadWithTransition(gameObject.scene, level1).DontAwait();
         }
     }
 }

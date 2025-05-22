@@ -1,0 +1,59 @@
+using System;
+using DefaultNamespace.Elements;
+using Febucci.UI;
+using Febucci.UI.Core;
+using Overworld;
+using Saving;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class NoteUI : MonoBehaviour
+{
+    public TMP_Text text;
+    public Button closeButton;
+    public CanvasGroup canvasGroup;
+
+    private Note _note;
+    private NoteGroupUI _group;
+
+    private void Awake()
+    {
+        _group = gameObject.GetComponentInParent<NoteGroupUI>();
+    }
+
+    public void Close()
+    {
+        _group.SetLayoutHorizontal();
+        gameObject.SetActive(false);
+        NoteGroupUI.HideNote(_note);
+    }
+
+    public void EvaluateVisibility()
+    {
+        var parent = transform.parent;
+        var childCount = parent.childCount;
+        Transform lastChild;
+        do
+        {
+            lastChild = parent.GetChild(childCount - 1);
+            childCount--;
+        }
+        while (!lastChild.gameObject.activeSelf && childCount > 0);
+        canvasGroup.interactable = transform == lastChild;
+    }
+    
+    public void ShowNote(Note note)
+    {
+        _note = note;
+        gameObject.SetActive(true);
+        text.text = note.noteText;
+        EventSystem.current.SetSelectedGameObject(canvasGroup.GetComponentInChildren<Selectable>().gameObject);
+        if (TryGetComponent(out TypewriterByCharacter typewriter))
+        {
+            // typewriter.ShowText(message);
+            typewriter.StartShowingText();
+        }
+    }
+}

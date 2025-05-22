@@ -8,7 +8,7 @@ namespace UI
     {
         public override void ClickHandler()
         {
-            TransitionController.LoadWithTransition(gameObject.scene.name, "Main Menu").Then(() =>
+            TransitionController.LoadWithTransition(gameObject.scene, "Main Menu").Then(() =>
             {
                 Time.timeScale = 1f;
             }).DontAwait();

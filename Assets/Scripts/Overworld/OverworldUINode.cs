@@ -10,27 +10,34 @@ namespace Overworld
     {
         [Required]
         public OverworldNode node;
-        public Vector2 cursorPlacement;
-        
-        public OverworldUINode up;
-        public OverworldUINode right;
-        public OverworldUINode down;
-        public OverworldUINode left;
 
         public AssetReferenceScene scene;
+        public GameObject selectedGraphic;
 
-        public string animationStateName;
-
-        [Button]
-        private void SetCursorToCenter()
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            cursorPlacement = GetComponent<Renderer>().bounds.center;
+            if (other.gameObject.TryGetComponent(out OverworldPlayer overworldPlayer))
+            {
+                overworldPlayer.SetNode(this);
+            }
         }
 
-        private void OnDrawGizmosSelected()
+        private void OnTriggerExit2D(Collider2D other)
         {
-            Gizmos.color = Color.red;
-            Gizmos.DrawSphere(cursorPlacement, 0.2f);
+            if (other.gameObject.TryGetComponent(out OverworldPlayer overworldPlayer))
+            {
+                overworldPlayer.SetNode(null);
+            }
+        }
+
+        public void Select()
+        {
+            selectedGraphic.SetActive(true);
+        }
+        
+        public void Blur()
+        {
+            selectedGraphic.SetActive(false);
         }
     }
 }
