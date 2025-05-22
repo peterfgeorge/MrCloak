@@ -8,7 +8,6 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
-  importerVersion: 1
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -139,7 +138,12 @@ ScriptedImporter:
     spriteBone: []
     spriteOutline: []
     vertices: []
-    spritePhysicsOutline: []
+    spritePhysicsOutline:
+    - outline:
+      - {x: -98, y: -617}
+      - {x: 0, y: -550}
+      - {x: 0, y: -528}
+      - {x: -32, y: -528}
     indices: 
     edges: []
     tessellationDetail: 0
@@ -181,4 +185,3 @@ ScriptedImporter:
   secondarySpriteTextures: []
   spritePackingTag: 
   canvasSize: {x: 576, y: 1824}
-  previousTextureSize: {x: 1024, y: 2048}

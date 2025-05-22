@@ -298,6 +298,7 @@ MonoBehaviour:
   frame: 0
   flipped: 0
   numberOfBounces: 0
+  henchmenList: []
 --- !u!50 &8435822206392011572
 Rigidbody2D:
   serializedVersion: 5
@@ -314,7 +315,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: f296d6791d2545344b7503992c566c41, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

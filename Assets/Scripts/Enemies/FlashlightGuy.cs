@@ -33,6 +33,7 @@ public class FlashlightGuy : MonoBehaviour
     
     void Start()
     {
+        animator.SetBool("CanSwitch", true);
         // Find all waypoints under the "Waypoints" child
         Transform waypointsParent = transform.Find("Waypoints");
         if (waypointsParent != null)
@@ -67,7 +68,7 @@ public class FlashlightGuy : MonoBehaviour
             // Check if the character reached the current spot
             if (Vector3.Distance(tempTarget.transform.position, parentTarget.transform.position) < 0.2f)
             {
-                // reachedSpot = true;
+            reachedSpot = true;
                 // Debug.Log("Reached spot");
                 if(doLoop) {
                     currentSpot = (currentSpot + 1) % moveSpots.Count;
@@ -113,9 +114,9 @@ public class FlashlightGuy : MonoBehaviour
 
         timer += Time.deltaTime;
         if(timer > .1f) {
-            animator.SetBool("CanSwitch", true);
+            //animator.SetBool("CanSwitch", true);
         } else {
-            animator.SetBool("CanSwitch", false);
+            //animator.SetBool("CanSwitch", false);
         }
 
         if(Mathf.Abs(parentVelocity.x) < Mathf.Abs(parentVelocity.y)) {
@@ -125,7 +126,7 @@ public class FlashlightGuy : MonoBehaviour
             // then set the animator bool to false and the animation will switch
             
             animator.SetBool("XGreater", false);
-        } else {
+        } else if(Mathf.Abs(parentVelocity.x) > .8f) {
             animator.SetBool("XGreater", true);
         }
         
@@ -142,21 +143,21 @@ public class FlashlightGuy : MonoBehaviour
         {
             timer = 0;
             yFlip = true;
-            animator.SetBool("CanSwitch", false);
+            //animator.SetBool("CanSwitch", false);
         }
         else if (velocityX > 0.6  && transform.eulerAngles.y != 0f && yFlip == false)
         {
             timer = 0;
             yFlip = true;
-            animator.SetBool("CanSwitch", false);
+            //animator.SetBool("CanSwitch", false);
         }
 
-        if (velocityX < -0.6  && transform.eulerAngles.y != 180f && animator.GetBool("CanSwitch") == true)
+        if (velocityX < -0.6  && transform.eulerAngles.y != 180f)
         {
             transform.eulerAngles = new Vector3(0, 180, 0);
             yFlip = false;
         }
-        else if (velocityX > 0.6  && transform.eulerAngles.y != 0f && animator.GetBool("CanSwitch") == true)
+        else if (velocityX > 0.6  && transform.eulerAngles.y != 0f)
         {
             transform.eulerAngles = Vector3.zero;
             yFlip = false;

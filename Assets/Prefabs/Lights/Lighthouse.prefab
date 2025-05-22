@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6690362273528159983}
   - component: {fileID: 8098739333320630110}
-  - component: {fileID: 6360409321131306517}
+  - component: {fileID: 8572984374174295056}
   m_Layer: 2
   m_Name: Lighthouse
   m_TagString: Untagged
@@ -112,7 +112,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.21814322, y: 0, z: 0, w: 0.9759168}
   m_LocalPosition: {x: 17.9, y: 39.65, z: -0.03145174}
-  m_LocalScale: {x: 9, y: 9, z: 9}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7447496993362937272}
@@ -163,8 +163,8 @@ MonoBehaviour:
   circular: 1
   clockwise: 1
   lighthouseGraphicAnimator: {fileID: 1668658311014216472}
---- !u!61 &6360409321131306517
-BoxCollider2D:
+--- !u!70 &8572984374174295056
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -179,7 +179,7 @@ BoxCollider2D:
     m_Bits: 3959
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -197,18 +197,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0007703528, y: -0.15349522}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.25, y: 0.48}
-    newSize: {x: 0.24, y: 0.48}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.13253488, y: 0.066543}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0.029266175, y: 0.48310882}
+  m_Size: {x: 1.1096828, y: 0.47041196}
+  m_Direction: 1
 --- !u!1 &6136488471002875824
 GameObject:
   m_ObjectHideFlags: 0

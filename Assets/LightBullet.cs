@@ -5,6 +5,7 @@ public class LightBullet : MonoBehaviour
 {
     public float speed = 5f;
     private Rigidbody2D rb;
+    private Vector2 previousVelocity;
     public Turret.FrameOption frame;
     public bool flipped = false;
     public int numberOfBounces;
@@ -16,9 +17,9 @@ public class LightBullet : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
-    void Update()
+    void FixedUpdate()
     {
-
+        previousVelocity = rb.linearVelocity;
     }
 
     public void InitVelocity(Turret.FrameOption frame) {
@@ -57,41 +58,39 @@ public class LightBullet : MonoBehaviour
             return;
         }
 
-        if (numberOfBounces == 1) {
+        if (numberOfBounces < 1) {
             animator.SetBool("isDead", true);
             return;
         }
 
         numberOfBounces--;
 
-        Vector2 currentVelocity = rb.linearVelocity;
-
-        // Make sure the velocity is never near-zero
-        if (currentVelocity.magnitude < 0.01f)
-        {
-            // Nudge it in a direction to escape
-            currentVelocity = transform.right * 5f;
-        }
+        Vector2 incidentDirection = previousVelocity.normalized;
+        float speed = previousVelocity.magnitude;
 
         foreach (ContactPoint2D contact in collision.contacts)
         {
             Vector2 normal = contact.normal;
 
-            // Direct reflect without normalizing or tweaking
-            Vector2 reflected = Vector2.Reflect(currentVelocity, normal);
+            // Ignore bad normals (e.g., contact.normal facing same direction as velocity)
+            if (Vector2.Dot(incidentDirection, normal) >= 0)
+            {
+                Debug.Log("Ignored invalid contact normal (dot product >= 0)");
+                continue;
+            }
 
-            // Apply it directly
-            rb.linearVelocity = reflected;
+            // Calculate correct reflected direction and apply it
+            Vector2 reflectedDirection = Vector2.Reflect(incidentDirection, normal);
+            Vector2 newVelocity = reflectedDirection * speed;
+            rb.linearVelocity = newVelocity;
 
-            Debug.Log("Reflected Velocity: " + rb.linearVelocity);
-
-
-            // Debug rays to visualize
+            // Debug info
+            Debug.Log($"Bounce! In: {previousVelocity}, Out: {newVelocity}, Normal: {normal}");
             Debug.DrawRay(contact.point, normal, Color.green, 1f);
-            Debug.DrawRay(contact.point, currentVelocity.normalized, Color.blue, 1f);
-            Debug.DrawRay(contact.point, reflected.normalized, Color.red, 1f);
+            Debug.DrawRay(contact.point, incidentDirection, Color.blue, 1f);
+            Debug.DrawRay(contact.point, reflectedDirection, Color.red, 1f);
 
-            break;
+            break; // We handle only the first contact point
         }
     }
     
