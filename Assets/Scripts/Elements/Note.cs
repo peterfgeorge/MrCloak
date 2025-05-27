@@ -5,7 +5,7 @@ namespace DefaultNamespace.Elements
     [CreateAssetMenu]
     public class Note : ScriptableObject
     {
-        [TextArea]
+        [TextArea(20, 150)]
         public string noteText;
     }
 }
