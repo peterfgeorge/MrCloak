@@ -15,9 +15,21 @@ namespace Saving
         public SaveData defaultModel;
         private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "save.bin");
         private static bool _eventRegistered;
+
+        public static SaveSystem instance;
+        
         private void Awake()
         {
+            if (instance != null)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            instance = this;
+            transform.SetParent(null);
+            DontDestroyOnLoad(gameObject);
             Load();
+            
             if(!_eventRegistered)
                 Application.wantsToQuit += SaveOnQuit;
             _eventRegistered = true;
@@ -33,7 +45,8 @@ namespace Saving
 
         public void Load()
         {
-            Destroy(SaveData.Active);
+            if(SaveData.Active != null)
+                Destroy(SaveData.Active);
             
             SaveData.Active = defaultModel != null ? Instantiate(defaultModel) : ScriptableObject.CreateInstance<SaveData>();
             

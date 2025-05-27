@@ -54,32 +54,23 @@ public class PlayerController : MonoBehaviour
     void Update()
     { 
         if (_dead) return;
-        // currentLightCollider = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
-        // inLight = Physics2D.OverlapCircle(feetPos.position, checkRadius, whatIsLight);
+        //todo: move to dead light script
         inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
 
         if(inLight) {
-            //currentLight = currentLightCollider.gameObject;
             lightTimer += Time.deltaTime;
             if(lightTimer > 1.5f) {
-                Debug.Log("ENEMIES ARE NOW CHASING YOU!!!");
+                //todo: add timer
                 HenchmenChase(currentLight);
             }
         } else if(inDeathLight) {
             deathLightTimer += Time.deltaTime;
-            Debug.Log(lightTimer);
             if(deathLightTimer > 0.1f) {
                 GameOver().DontAwait();
             }
-        } else {
-            if (lightTimer > 0) {
-                lightTimer -= Time.deltaTime;
-                // Debug.Log(lightTimer);
-            } else {
-                // Debug.Log("Timer back to zero");
-            }
+        } else if (lightTimer > 0) {
+            lightTimer -= Time.deltaTime;
         }
-        // Debug.Log("Light Timer: " + lightTimer);
 
         var prevRollCooldown = rollCooldown;
         rollCooldown += Time.deltaTime;
@@ -152,10 +143,6 @@ public class PlayerController : MonoBehaviour
             Destroy(collision.gameObject);
             foundKey = true;
             Debug.Log("Found Key!");
-        } /*TODO: REMOVE*/else if(collision.gameObject.tag.Equals("Door") && foundKey)
-        {
-            // NextLevel();
-            Debug.LogError("Level Complete! BUT IT'S OBSOLETE WAY OF HANDLING EXITS, USE EXIT SCRIPT");
         } else if (collision.gameObject.TryGetComponent(out NoteTrigger note))
         {
             note.ShowNote();
@@ -174,16 +161,6 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
-    }
-
-    private void NextLevel()
-    {
-        if (gameObject.scene.buildIndex == 10)
-        {
-            TransitionController.LoadWithTransition(gameObject.scene, "Thanks for playing").DontAwait();
-            return;
-        }
-        TransitionController.LoadWithTransition(gameObject.scene, $"Level {gameObject.scene.buildIndex + 1}").DontAwait();
     }
     
     private async Awaitable GameOver()
@@ -204,11 +181,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnRaycastExit()
     {
-        Debug.Log("Player is no longer being hit by any raycasts!");
-        if (inLight)
-        {
+        if (inLight) 
             inLight = false;
-            Debug.Log("Player is no longer in light!");
-        }
     }
 }
