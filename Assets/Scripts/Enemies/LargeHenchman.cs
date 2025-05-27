@@ -2,8 +2,14 @@ using System;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using UnityEngine.AI;
 using Pathfinding;
+using Sirenix.OdinInspector;
+using Utilities;
+using Random = UnityEngine.Random;
 
 public class LargeHenchman : MonoBehaviour
 {
@@ -11,13 +17,17 @@ public class LargeHenchman : MonoBehaviour
     private Transform target;
     public bool chasing = false;
     public Animator animator;
-    public List<GameObject> lights;
+    public bool combineLightsAndProximityDetection;
+    public List<LightDetection> lights = new ();
+    [HideIf("@(lights.Count != 0 && !combineLightsAndProximityDetection)")]
+    public float detectionRange = 15;
     private bool hasFlipped = false;
 
     private Vector3 startingPosition;
     public PolygonCollider2D chaseArea;
 
-    private IAstarAI parentAi;
+    private IAstarAI _parentAi;
+    private Seeker _parentSeeker;
     private AIDestinationSetter parentTarget;
     private float waitTimer = 0;
     private bool waiting = false;
@@ -25,16 +35,17 @@ public class LargeHenchman : MonoBehaviour
 
     private void Awake() {
         target = GameObject.FindWithTag("Player").transform;
-        // Debug.Log(target);
         startingPosition = transform.parent.position;
         tempTarget = new GameObject("TempTarget");
     }
 
     void Start() {
-        parentAi = GetComponentInParent<IAstarAI>();
+        _parentAi = GetComponentInParent<IAstarAI>();
+        _parentSeeker = GetComponentInParent<Seeker>();
         parentTarget = GetComponentInParent<AIDestinationSetter>();
-
-        if (parentAi == null)
+        
+        
+        if (_parentAi == null)
         {
             Debug.LogError("ParentAi not found on parent GameObject!");
         }
@@ -53,11 +64,11 @@ public class LargeHenchman : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float velocityX = parentAi.velocity.x;
+        float velocityX = _parentAi.velocity.x;
 
         if (target && chasing) {
             animator.SetBool("IsChasing", true);
-            parentAi.canMove = true;
+            _parentAi.canMove = true;
         }            
 
         if (velocityX < -0.4f) {
@@ -69,54 +80,100 @@ public class LargeHenchman : MonoBehaviour
         if(waiting) {
             waitTimer += Time.deltaTime;
             if(waitTimer > 3) {
-                returnToOriginalPosition();
+                ReturnToOriginalPosition();
             }
         }
         if(Vector3.Distance(transform.parent.position, startingPosition) > .3f && !chasing && !waiting) {
             // Debug.Log(transform.parent.position + " " + startingPosition);
-            henchmanWait();
+            HenchmanWait();
             animator.SetBool("IsChasing", false);
-            parentAi.canMove = false;
+            _parentAi.canMove = false;
         } else if (Vector3.Distance(transform.parent.position, startingPosition) < .3f && !chasing) {
             // Debug.Log(transform.parent.position + " " + startingPosition);
             animator.SetBool("IsChasing", false);
-            parentAi.canMove = false;
+            _parentAi.canMove = false;
         }
     }
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.gameObject.CompareTag("Player")) return;
+        Chase();
+    }
+
+    private void Chase()
+    {
         waiting = false;
         waitTimer = 0;
         chasing = true;
         animator.SetBool("IsChasing", true);
         parentTarget.target = target;
     }
-    void OnCollisionEnter2D(Collision2D collision) {
-        Debug.Log("collided!");
-    }
+
     void OnTriggerExit2D(Collider2D collision)
     {
         Debug.Log("No longer chasing");
-        if (collision.gameObject == chaseArea.gameObject) {
-            henchmanWait();
+        if (chaseArea != null && collision.gameObject == chaseArea.gameObject) {
+            HenchmanWait();
         }
     }
 
-    void henchmanWait() {
+    public async Awaitable<Path> GetPathTo(Vector3 point)
+    {
+        var abPath = ABPath.Construct(transform.position, point, null);
+        AstarPath.StartPath(abPath);
+        await AwaitableExtensions.WaitUntil(() => abPath.CompleteState != PathCompleteState.NotCalculated, new CancellationTokenSource(1000).Token);
+        return abPath;
+    }
+
+    void HenchmanWait() {
         Debug.Log("Henchman waiting");
         chasing = false;
-        parentAi.canMove = false;
+        _parentAi.canMove = false;
         animator.SetBool("IsChasing", false);
         waiting = true;
     }
 
-    void returnToOriginalPosition() {
+    void ReturnToOriginalPosition() {
         Debug.Log("Returning to original position");
         tempTarget.transform.position = startingPosition;
         parentTarget.target = tempTarget.transform;
-        parentAi.canMove = true;
+        _parentAi.canMove = true;
         animator.SetBool("IsChasing", true);
+    }
+
+    public async Awaitable Alert(float range, params LightDetection[] alertedLights)
+    {
+        if (lights.Any())
+        {
+            if (lights.Intersect(alertedLights).Any())
+                Chase();
+            if(!combineLightsAndProximityDetection)
+                return;
+        }
+
+        var randomLight = alertedLights[Random.Range(0, alertedLights.Length)];
+        var path = await GetPathTo(randomLight.transform.position);
+        var distance = path.GetTotalLength();
+        if (distance < range)
+            Chase();
+        else
+            Debug.Log($"{gameObject.name} decided not to chase, as the target was too far ({distance} / {range})");
+    }
+
+    public static void AlertAllHenchmen(LightDetection light, float range)
+    {
+        foreach (var henchman in Henchmen)
+        {
+            henchman.Alert(range, light).DontAwait();
+        }
+    }
+    
+    public static void AlertAllHenchmen(List<LightDetection> lights)
+    {
+        foreach (var henchman in Henchmen)
+        {
+            henchman.Alert(henchman.detectionRange, lights.ToArray()).DontAwait();
+        }
     }
 }

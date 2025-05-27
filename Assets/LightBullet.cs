@@ -1,45 +1,67 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Utilities;
 
+[RequireComponent(typeof(Animator))]
 public class LightBullet : MonoBehaviour
 {
     public float speed = 5f;
-    private Rigidbody2D rb;
-    private Vector2 previousVelocity;
+    private Rigidbody2D _rb;
+    private Vector2 _previousVelocity;
     public Turret.FrameOption frame;
-    public bool flipped = false;
+    public bool flipped;
     public int numberOfBounces;
-    private Animator animator;
-    public List<GameObject> henchmenList;
+    private Animator _animator;
+    public List<LargeHenchman> henchmenList;
+    [SerializeField] private float alertRange = 15;
+
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
+        _rb = GetComponent<Rigidbody2D>();
+        _animator = GetComponent<Animator>();
     }
 
     void FixedUpdate()
     {
-        previousVelocity = rb.linearVelocity;
+        _previousVelocity = _rb.linearVelocity;
     }
 
-    public void InitVelocity(Turret.FrameOption frame) {
+    public void InitVelocity(Turret.FrameOption frame)
+    {
         if(flipped) {
             speed *= -1;
         }
-        if(frame == Turret.FrameOption.Up) {
-            rb.linearVelocity = -Vector2.down * speed;
-        } else if(frame == Turret.FrameOption.Down) {
-            rb.linearVelocity = Vector2.down * speed;
-        } else if(frame == Turret.FrameOption.Right) {
-            rb.linearVelocity = Vector2.right * speed;
-        } else if ((frame == Turret.FrameOption.UpRight && !flipped) || (frame == Turret.FrameOption.DownRight && flipped)) {
-            float angleInDegrees = 30f;
-            Vector2 direction = Quaternion.Euler(0, 0, angleInDegrees) * Vector2.right;
-            rb.linearVelocity = direction * speed;
-        } else if ((frame == Turret.FrameOption.DownRight && !flipped) || (frame == Turret.FrameOption.UpRight && flipped)) {
-            float angleInDegrees = -30f;
-            Vector2 direction = Quaternion.Euler(0, 0, angleInDegrees) * Vector2.right;
-            rb.linearVelocity = direction * speed;
+
+        switch (frame)
+        {
+            case Turret.FrameOption.Up:
+                _rb.linearVelocity = -Vector2.down * speed;
+                break;
+            case Turret.FrameOption.Down:
+                _rb.linearVelocity = Vector2.down * speed;
+                break;
+            case Turret.FrameOption.Right:
+                _rb.linearVelocity = Vector2.right * speed;
+                break;
+            case Turret.FrameOption.UpRight when !flipped:
+            case Turret.FrameOption.DownRight when flipped:
+            {
+                float angleInDegrees = 30f;
+                Vector2 direction = Quaternion.Euler(0, 0, angleInDegrees) * Vector2.right;
+                _rb.linearVelocity = direction * speed;
+                break;
+            }
+            case Turret.FrameOption.DownRight when !flipped:
+            case Turret.FrameOption.UpRight when flipped:
+            {
+                float angleInDegrees = -30f;
+                Vector2 direction = Quaternion.Euler(0, 0, angleInDegrees) * Vector2.right;
+                _rb.linearVelocity = direction * speed;
+                break;
+            }
+            default:
+                throw new ArgumentOutOfRangeException(nameof(frame), frame, null);
         }
     }
 
@@ -51,22 +73,24 @@ public class LightBullet : MonoBehaviour
             // Do something else if it's the player
             Debug.Log("Hit the player!");
             // e.g. destroy ball, deal damage, trigger explosion, etc.
-            animator.SetBool("isDead", true);
-            foreach(GameObject henchman in henchmenList) {
-                henchman.GetComponent<LargeHenchman>().chasing = true;
-            }
+            _animator.SetBool("isDead", true);
+            // foreach(LargeHenchman henchman in henchmenList) {
+            //     henchman.chasing = true;
+            // }
+            
+            LargeHenchman.AlertAllHenchmen(GetComponent<LightDetection>(), alertRange);
             return;
         }
 
         if (numberOfBounces < 1) {
-            animator.SetBool("isDead", true);
+            _animator.SetBool("isDead", true);
             return;
         }
 
         numberOfBounces--;
 
-        Vector2 incidentDirection = previousVelocity.normalized;
-        float speed = previousVelocity.magnitude;
+        Vector2 incidentDirection = _previousVelocity.normalized;
+        float speed = _previousVelocity.magnitude;
 
         foreach (ContactPoint2D contact in collision.contacts)
         {
@@ -82,10 +106,10 @@ public class LightBullet : MonoBehaviour
             // Calculate correct reflected direction and apply it
             Vector2 reflectedDirection = Vector2.Reflect(incidentDirection, normal);
             Vector2 newVelocity = reflectedDirection * speed;
-            rb.linearVelocity = newVelocity;
+            _rb.linearVelocity = newVelocity;
 
             // Debug info
-            Debug.Log($"Bounce! In: {previousVelocity}, Out: {newVelocity}, Normal: {normal}");
+            Debug.Log($"Bounce! In: {_previousVelocity}, Out: {newVelocity}, Normal: {normal}");
             Debug.DrawRay(contact.point, normal, Color.green, 1f);
             Debug.DrawRay(contact.point, incidentDirection, Color.blue, 1f);
             Debug.DrawRay(contact.point, reflectedDirection, Color.red, 1f);
@@ -94,7 +118,7 @@ public class LightBullet : MonoBehaviour
         }
     }
     
-    public void destroyLightBullet() {
+    public void DestroyLightBullet() {
         Destroy(gameObject);
     }
 }

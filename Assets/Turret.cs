@@ -23,8 +23,9 @@ public class Turret : MonoBehaviour
     public int numberOfBounces;
     public float bulletSpeed;
     private Animator animator;
-    public List<GameObject> henchmenList;
-    void Start()
+    
+    public List<LargeHenchman> henchmenList = new ();
+    private void Start()
     {
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
         shootPoint = transform.Find("ShootPoint");
@@ -36,12 +37,8 @@ public class Turret : MonoBehaviour
             transform.eulerAngles = new Vector3(0, 180, 0);
         }
     }
-
-    void Update()
-    {
-        
-    }
-    void ApplyFrame()
+    
+    private void ApplyFrame()
     {
         int index = (int)selectedFrame;
         if (spriteFrames != null && spriteFrames.Length > index)
@@ -49,18 +46,18 @@ public class Turret : MonoBehaviour
             spriteRenderer.sprite = spriteFrames[index];
         }
     }
-    public void shootBullet() {
-        GameObject lightBulletInstance = Instantiate(LightBullet, shootPoint.position, shootPoint.rotation);
-        LightBullet lightBulletScript = lightBulletInstance.GetComponent<LightBullet>();
-        lightBulletScript.frame = selectedFrame;
-        lightBulletScript.speed = bulletSpeed;
-        lightBulletScript.flipped = flipped;
-        lightBulletScript.InitVelocity(selectedFrame);
-        lightBulletScript.numberOfBounces = numberOfBounces;
-        lightBulletScript.henchmenList = henchmenList;
-
-        foreach(GameObject henchman in henchmenList) {
-            henchman.GetComponent<LargeHenchman>().lights.Add(lightBulletInstance);
+    public void ShootBullet() {
+        var bullet = Instantiate(LightBullet, shootPoint.position, shootPoint.rotation);
+        var bulletScript = bullet.GetComponent<LightBullet>();
+        bulletScript.frame = selectedFrame;
+        bulletScript.speed = bulletSpeed;
+        bulletScript.flipped = flipped;
+        bulletScript.InitVelocity(selectedFrame);
+        bulletScript.numberOfBounces = numberOfBounces;
+        bulletScript.henchmenList = henchmenList;
+        
+        foreach(var henchman in henchmenList) {
+            henchman.lights.Add(bullet.GetComponent<LightDetection>());
         }
     }
 }

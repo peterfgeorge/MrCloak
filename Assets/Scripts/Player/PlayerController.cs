@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using DefaultNamespace;
 using DefaultNamespace.Elements;
 using MoreMountains.Feedbacks;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utilities;
@@ -26,19 +29,16 @@ public class PlayerController : MonoBehaviour
     public MMF_Player rollUseFeedback;
     public MMF_Player rollRegenFeedback;
     
-    public Transform feetPos;
     public CapsuleCollider2D playerCollider;
-    public LayerMask whatIsLight;
     public LayerMask whatIsDeathLight;
-    private bool inLight;
+    
     private bool inDeathLight;
-    public float checkRadius;
     private float _footstepTimer = 0;
-    private float lightTimer = 0;
+    public float lightTimer = 0;
     private float deathLightTimer = 0;
-    private Collider2D currentLightCollider;
-    private GameObject currentLight;
     private bool _dead;
+    [SerializeField, ReadOnly]
+    private List<LightDetection> _lights = new();
     public bool foundKey = false;
 
     void Start()
@@ -57,13 +57,13 @@ public class PlayerController : MonoBehaviour
         //todo: move to dead light script
         inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
 
-        if(inLight) {
+        if(_lights.Any()) {
             lightTimer += Time.deltaTime;
             if(lightTimer > 1.5f) {
                 //todo: add timer
-                HenchmenChase(currentLight);
+                LargeHenchman.AlertAllHenchmen(_lights);
             }
-        } else if(inDeathLight) {
+        } else if(_lights.Any(light => light.lightSourceType == LightSourceType.Flashlight)) {
             deathLightTimer += Time.deltaTime;
             if(deathLightTimer > 0.1f) {
                 GameOver().DontAwait();
@@ -148,20 +148,6 @@ public class PlayerController : MonoBehaviour
             note.ShowNote();
         }
     }
-
-    private void HenchmenChase(GameObject currentLight) {
-        foreach (var henchman in LargeHenchman.Henchmen)
-        {
-            if (henchman.lights != null)
-            {
-                // Check if the list of lights contains the currentLight
-                if (henchman.lights.Contains(currentLight))
-                {
-                    henchman.OnTriggerEnter2D(playerCollider);
-                }
-            }
-        }
-    }
     
     private async Awaitable GameOver()
     {
@@ -172,16 +158,13 @@ public class PlayerController : MonoBehaviour
         await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);
     }
 
-    public void OnRaycastHit(GameObject raySource)
+    public void OnLightEnter(LightDetection light)
     {
-        Debug.Log("Raycast hit");
-        currentLight = raySource;
-        inLight = true;
+        _lights.Add(light);
     }
 
-    public void OnRaycastExit()
+    public void OnLightExit(LightDetection light)
     {
-        if (inLight) 
-            inLight = false;
+        _lights.Remove(light);
     }
 }

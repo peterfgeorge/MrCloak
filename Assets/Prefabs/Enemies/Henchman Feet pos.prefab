@@ -159,6 +159,10 @@ PrefabInstance:
       propertyPath: lights.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: combineLightsAndProximityDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3404887624593766411, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_BodyType
       value: 0

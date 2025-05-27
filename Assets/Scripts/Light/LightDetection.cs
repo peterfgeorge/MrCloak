@@ -1,9 +1,12 @@
+using System;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 public class LightDetection : MonoBehaviour
 {
-    private GameObject player;
+    [Required]
+    private PlayerController player;
     private GameObject lightSource;
     private GameObject parentGameObject;
     private bool hasLineOfSight = false;
@@ -12,70 +15,74 @@ public class LightDetection : MonoBehaviour
     public LayerMask targetLayer;
     private Vector2 lightPosition;
     private float lightAngleX;
-    private bool wasPlayerHit = false;
-    public bool isTopTorch = false;
-    public bool isFlashlight = false;
-    public bool isLighthouse = false;
-    public bool isLightBullet = false;
+    private bool hadLineOfSight = false;
+    public LightSourceAngleType angleType;
+    public LightSourceType lightSourceType;
     private float lightAngle;
     private Vector2 lightDirection;
-    
+
+    private bool _isRotated;
     private float a;
     private float b;
+
+    private void OnValidate()
+    {
+        if (gameObject.name.Contains("Flashlight"))
+            lightSourceType = LightSourceType.Flashlight;
+        if (gameObject.name.Contains("Lighthouse"))
+            lightSourceType = LightSourceType.Lighthouse;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         lightSource = transform.Find("InnerLight 2D")?.gameObject;
         parentGameObject = gameObject;
-        player = GameObject.Find("Player");
+        player = GameObject.Find("Player").GetComponent<PlayerController>();
         light2D = GetComponentInChildren<Light2D>();
-        if(isLighthouse) {
-            lightAngle = light2D.pointLightOuterAngle;
-        } else {
-            lightAngle = light2D.pointLightInnerAngle;
-        }
-        if (light2D != null)
-        {
-            if(isFlashlight || isTopTorch) {
-                lightRadius = light2D.pointLightInnerRadius;
-            } else {
-                lightRadius = light2D.pointLightOuterRadius;
-            }
-            lightPosition = light2D.transform.position;
-            lightAngleX = light2D.transform.eulerAngles.x;
-            a = lightRadius; // Semi-major axis
-            b = lightRadius * Mathf.Cos(lightAngleX * Mathf.Deg2Rad); // Semi-minor axis
-        }
+        if (light2D == null) throw new Exception("Light Detection should always have light 2D");
+        
+        lightAngle = angleType == LightSourceAngleType.Inner ? light2D.pointLightInnerAngle : light2D.pointLightOuterAngle;
+        lightRadius = angleType == LightSourceAngleType.Inner ? light2D.pointLightInnerRadius : light2D.pointLightOuterRadius;
+
+        var lightTransform = light2D.transform;
+        lightPosition = lightTransform.position;
+        lightDirection = lightTransform.up;
+        lightAngleX = lightTransform.eulerAngles.x;
+        _isRotated = lightTransform.rotation != Quaternion.identity;
+        a = lightRadius; // Semi-major axis
+        b = lightRadius * Mathf.Cos(lightAngleX * Mathf.Deg2Rad); // Semi-minor axis
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (isFlashlight || isLighthouse || isLightBullet)
+        if (lightSourceType != LightSourceType.Normal)
         {
-            // Update light position
             lightPosition = light2D.transform.position;
             lightDirection = light2D.transform.up;
-            // Debugging
-            Debug.DrawRay(lightPosition, lightDirection, Color.yellow); // Visualize the light direction
         }
     }
 
 
     private void FixedUpdate()
     {
+        hasLineOfSight = false;
         // Calculate the player's relative position
         Vector2 playerPosition = player.transform.position;
-        Vector2 relativePlayerPosition = playerPosition - lightPosition;
+        var relativePlayerPosition = playerPosition - lightPosition;
 
-        if(!isFlashlight && !isLighthouse) {
+        if(lightSourceType == LightSourceType.Normal || lightSourceType == LightSourceType.LightBullet) {
             lightDirection = transform.up;
         }
 
-        float angleToPlayer = Vector2.Angle(lightDirection, relativePlayerPosition);
-        float angleThreshold = lightAngle / 2f;
-        bool isWithinAngle = angleToPlayer <= angleThreshold;
-
+        var angleToPlayer = Vector2.Angle(lightDirection, relativePlayerPosition);
+        var angleThreshold = lightAngle / 2f;
+        var isWithinAngle = angleToPlayer <= angleThreshold + 8;
+        
+        Debug.DrawRay(lightPosition, Quaternion.Euler(0, 0, angleThreshold) * lightDirection * lightRadius, Color.yellow);
+        Debug.DrawRay(lightPosition, Quaternion.Euler(0, 0, -angleThreshold) * lightDirection * lightRadius, Color.yellow);
+        
         // Old code, keeping until we know we don't need it
         // // Check if the player is within the ellipse
         // float dx = relativePlayerPosition.x;
@@ -89,106 +96,61 @@ public class LightDetection : MonoBehaviour
         //     isWithinEllipse = (dx * dx) / (a * a) + (dy * dy) / (b * b) <= 1f;
         // }
 
-        Vector2 directionToPlayer = relativePlayerPosition.normalized;
-        float angleDeg = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x) * Mathf.Rad2Deg;
-        float angleRad = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x);
+        var directionToPlayer = relativePlayerPosition.normalized;
+        var angleRad = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x);
 
-        // Offsets in degrees
-        float leftAngleDeg = angleDeg - 8f;
-        float rightAngleDeg = angleDeg + 8f;
+        var leftRad = angleRad - 8f * Mathf.Deg2Rad;
+        var rightRad = angleRad + 8f * Mathf.Deg2Rad;
 
-        // Convert to radians
-        float leftRad = leftAngleDeg * Mathf.Deg2Rad;
-        float rightRad = rightAngleDeg * Mathf.Deg2Rad;
-
-        // Directions for side rays
-        Vector2 leftDir = new Vector2(Mathf.Cos(leftRad), Mathf.Sin(leftRad));
-        Vector2 rightDir = new Vector2(Mathf.Cos(rightRad), Mathf.Sin(rightRad));
-
-        // Get ellipse radius in those directions
-        float leftRadius = GetEllipseRadiusAtAngle(leftRad, a, b);
-        float rightRadius = GetEllipseRadiusAtAngle(rightRad, a, b);
-
-        // Ellipse semi-axes
-        float ellipseRadius = GetEllipseRadiusAtAngle(angleRad, a, b);
-
-        // Optional: Add `dy < 0` check if top torch
-        if (isTopTorch && relativePlayerPosition.y >= 0)
+        var leftDir = new Vector2(Mathf.Cos(leftRad), Mathf.Sin(leftRad));
+        var rightDir = new Vector2(Mathf.Cos(rightRad), Mathf.Sin(rightRad));
+        var forwardRadius = lightRadius;
+        var leftRadius = forwardRadius;
+        var rightRadius = forwardRadius;
+        
+        if (_isRotated)
         {
-            // Player is above, skip
-            return;
+            forwardRadius = GetEllipseRadiusAtAngle(angleRad, a, b);
+            leftRadius = GetEllipseRadiusAtAngle(leftRad, a, b);
+            rightRadius = GetEllipseRadiusAtAngle(rightRad, a, b);
         }
-            // Perform the raycast
-            RaycastHit2D ray = Physics2D.Raycast(lightPosition, directionToPlayer, ellipseRadius, targetLayer);
-            RaycastHit2D leftRay = Physics2D.Raycast(lightPosition, leftDir, leftRadius, targetLayer);
-            RaycastHit2D rightRay = Physics2D.Raycast(lightPosition, rightDir, rightRadius, targetLayer);
 
-            if (ray.collider != null || leftRay.collider != null || rightRay.collider != null)
+        if (isWithinAngle)
+        {
+            PlayerRaycast forwardRay = Physics2D.Raycast(lightPosition, directionToPlayer, forwardRadius, targetLayer);
+            PlayerRaycast leftRay = Physics2D.Raycast(lightPosition, leftDir, leftRadius, targetLayer);
+            PlayerRaycast rightRay = Physics2D.Raycast(lightPosition, rightDir, rightRadius, targetLayer);
+
+            DrawDebugRay(lightPosition, directionToPlayer * forwardRadius, forwardRay);
+            DrawDebugRay(lightPosition, leftDir * leftRadius, leftRay);
+            DrawDebugRay(lightPosition, rightDir * rightRadius, rightRay);
+
+            if (forwardRay || leftRay || rightRay)
             {
-                // Check which (if any) of the rays hit the player and are within the cone
                 RaycastHit2D hitRay = default;
-                bool rayValid = ray.collider != null && ray.collider.CompareTag("Player") && IsDirectionWithinAngle(directionToPlayer, angleThreshold);
-                bool leftValid = leftRay.collider != null && leftRay.collider.CompareTag("Player") && IsDirectionWithinAngle(leftDir, angleThreshold);
-                bool rightValid = rightRay.collider != null && rightRay.collider.CompareTag("Player") && IsDirectionWithinAngle(rightDir, angleThreshold);
+                var rayValid = forwardRay.hitPlayer;
+                var leftValid = leftRay.hitPlayer;
+                var rightValid = rightRay.hitPlayer;
 
-                if (rayValid) hitRay = ray;
+                if (rayValid) hitRay = forwardRay;
                 else if (rightValid) hitRay = rightRay;
                 else if (leftValid) hitRay = leftRay;
 
-                hasLineOfSight = hitRay.collider != null;
-
-                if (hasLineOfSight)
+                hasLineOfSight = hitRay;
+                if (hasLineOfSight && !hadLineOfSight)
                 {
-                    Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.green); // center
-                    Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.green); // left
-                    Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.green); // right
-                    Debug.Log("Collided with: " + hitRay.collider.name);
-
-                    PlayerController playerScript = hitRay.collider.GetComponent<PlayerController>();
-                    if (playerScript != null)
-                    {
-                        playerScript.OnRaycastHit(gameObject); // Pass the source GameObject
-                        wasPlayerHit = true;
-                        //Debug.Log("Player is within ellipse and ray hit the player!");
-                    }
-                }
-                else if (wasPlayerHit) {
-                    // Ray no longer hitting the player
-                    PlayerController playerScript = player.GetComponent<PlayerController>();
-                    if (playerScript != null)
-                    {
-                        playerScript.OnRaycastExit();
-                        wasPlayerHit = false; // Reset the flag
-                    }
-                }
-                else
-                {
-                    Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.red); // center
-                    Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.red); // left
-                    Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.red); // right
-                    //Debug.Log("Player is within ellipse, but ray hit another object.");
-                    if(isTopTorch) {
-                        
-                    }
-                }
-            } else {
-                // Player is outside the ellipse
-                hasLineOfSight = false;
-                Debug.DrawRay(lightPosition, directionToPlayer * ellipseRadius, Color.blue); // center
-                Debug.DrawRay(lightPosition, leftDir * leftRadius, Color.blue); // left
-                Debug.DrawRay(lightPosition, rightDir * rightRadius, Color.blue);
-                //Debug.Log("Player is outside the ellipse.");
-
-                if (wasPlayerHit) {
-                        // Ray no longer hitting the player
-                        PlayerController playerScript = player.GetComponent<PlayerController>();
-                        if (playerScript != null)
-                        {
-                            playerScript.OnRaycastExit();
-                            wasPlayerHit = false; // Reset the flag
-                        }
+                    player.OnLightEnter(this);
                 }
             }
+        }
+
+        if (hadLineOfSight && !hasLineOfSight) 
+            player.OnLightExit(this);
+        hadLineOfSight = hasLineOfSight;
+    }
+    
+    void DrawDebugRay(Vector3 origin, Vector3 direction, PlayerRaycast result) {
+        Debug.DrawRay(origin, direction, result.hitPlayer ? Color.green : result.hitOther ? Color.red : Color.blue);
     }
 
     float GetEllipseRadiusAtAngle(float angleRad, float a, float b)
@@ -201,6 +163,39 @@ public class LightDetection : MonoBehaviour
     bool IsDirectionWithinAngle(Vector2 direction, float angleThreshold)
     {
         float angleToPlayer = Vector2.Angle(lightDirection, direction);
-        return angleToPlayer <= angleThreshold;
+        return angleToPlayer <= angleThreshold + 8;
     }
+}
+
+public enum LightSourceAngleType
+{
+    Inner,
+    Outer
+}
+
+[Serializable]
+public struct PlayerRaycast
+{
+    public bool hitPlayer;
+    public bool hitOther;
+    public PlayerController player;
+    public RaycastHit2D Hit;
+    public static implicit operator PlayerRaycast(RaycastHit2D hit)
+    {
+        PlayerController playerComponent = null;
+        bool hitResult = hit;
+        if(hitResult && hit.transform.gameObject.CompareTag("Player"))
+            playerComponent = hit.transform.GetComponent<PlayerController>();
+        return new PlayerRaycast()
+        {
+            Hit = hit,
+            player = playerComponent,
+            hitPlayer = hitResult && playerComponent != null,
+            hitOther = hitResult
+        };
+    }
+
+    public static implicit operator RaycastHit2D(PlayerRaycast raycast) => raycast.Hit;
+
+    public static implicit operator bool(PlayerRaycast raycast) => raycast.hitPlayer;
 }
