@@ -5,6 +5,7 @@ using DefaultNamespace;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Utilities;
 
 namespace Overworld
 {
@@ -29,6 +30,8 @@ namespace Overworld
         {
             _animator = GetComponent<Animator>();
             _rigidbody2D = GetComponent<Rigidbody2D>();
+            focusCamera.gameObject.SetActive(true);
+            zoomedCamera.gameObject.SetActive(true);
             camera.Prioritize();
         }
 
@@ -47,7 +50,8 @@ namespace Overworld
             yield return new WaitForSeconds(0.5f);
             zoomedCamera.Follow = _node.transform;
             zoomedCamera.Prioritize();
-            TransitionController.LoadWithTransition(gameObject.scene, _node.scene, "Overworld Transition");
+            TransitionController.levelName = _node.node.title;
+            TransitionController.LoadWithTransition(gameObject.scene, _node.scene, "Overworld Transition").DontAwait();
         }
 
         private void FixedUpdate()

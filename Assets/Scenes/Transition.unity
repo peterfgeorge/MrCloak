@@ -150,9 +150,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   feedback: {fileID: 1184360276}
   camera: {fileID: 522881546}
+  targetForMaterial: {fileID: 1434042289}
   targetMaterial: {fileID: 2100000, guid: 42c08f992a1631a4c8d7f9c3f7f3c804, type: 2}
   progressBar: {fileID: 1713336062}
   group: {fileID: 1904719203}
+  levelNameTypewriter: {fileID: 0}
   duration: 1
   speed: 4
   progress: 0

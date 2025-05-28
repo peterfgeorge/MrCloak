@@ -46,9 +46,16 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         playerSprite = GameObject.Find("PlayerSprite");
         animator = playerSprite.GetComponent<Animator>();
+    }
 
+    private void OnEnable()
+    {
+        rollInput.action.performed += StartRoll;
+    }
 
-        rollInput.action.performed += context => StartRoll();
+    private void OnDisable()
+    {
+        rollInput.action.performed -= StartRoll;
     }
 
     void Update()
@@ -119,13 +126,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void StartRoll()
+    private void StartRoll(InputAction.CallbackContext callbackContext)
     {
         if (!isRolling && rollCooldown >= 1.5f && (Math.Abs(movement.x) > .1f || Math.Abs(movement.y) > .1))
         {
             isRolling = true;
             animator.SetBool("IsRolling", true);
-            rollUseFeedback.PlayFeedbacks();
+            if(rollUseFeedback)
+                rollUseFeedback.PlayFeedbacks();
         }
     }
 

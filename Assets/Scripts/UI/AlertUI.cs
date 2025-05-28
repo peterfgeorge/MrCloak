@@ -12,6 +12,11 @@ namespace UI
         public Image fill;
         public Animator alert;
 
+        private void OnValidate()
+        {
+            player ??= FindFirstObjectByType<PlayerController>();
+        }
+
         private void Update()
         {
             var lightTimer = player.lightTimer;
