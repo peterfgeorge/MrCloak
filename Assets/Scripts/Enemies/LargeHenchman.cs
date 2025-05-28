@@ -69,13 +69,18 @@ public class LargeHenchman : MonoBehaviour
         if (target && chasing) {
             animator.SetBool("IsChasing", true);
             _parentAi.canMove = true;
-        }            
+        }
 
-        if (velocityX < -0.4f) {
+        if (velocityX < -0.4f)
+        {
             transform.eulerAngles = new Vector3(0, 180, 0);
-            
-        } else if (velocityX > 0.4f) {
-                transform.eulerAngles = Vector3.zero;
+            // transform.position = new Vector3(transform.position.x - 0.01f, transform.position.y, transform.position.z);
+
+        }
+        else if (velocityX > 0.4f)
+        {
+            transform.eulerAngles = Vector3.zero;
+            // transform.position = new Vector3(transform.position.x + .01f, transform.position.y, transform.position.z);
         }
         if(waiting) {
             waitTimer += Time.deltaTime;
