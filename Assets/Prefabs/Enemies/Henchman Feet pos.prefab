@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3768908050343905307}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.538907, y: 14.90213, z: 0}
   m_LocalScale: {x: 7.5200005, y: 7.5200005, z: 7.5200005}
   m_ConstrainProportionsScale: 0
@@ -157,7 +157,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: lights.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: combineLightsAndProximityDetection
@@ -167,21 +167,29 @@ PrefabInstance:
       propertyPath: m_BodyType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4392531519576086335, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.026
+      objectReference: {fileID: 0}
+    - target: {fileID: 4392531519576086335, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.248
+      objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_Size.x
-      value: 0.19657429
+      value: 0.19460501
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_Size.y
-      value: 0.3390619
+      value: 0.35302517
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_Offset.x
-      value: 0.048922572
+      value: -0.023968216
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_Offset.y
-      value: 0.006154148
+      value: 0.3305201
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
@@ -201,11 +209,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7135026826102374031, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.050000053
+      value: 0.018
       objectReference: {fileID: 0}
     - target: {fileID: 7135026826102374031, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.15000004
+      value: -0.212
       objectReference: {fileID: 0}
     - target: {fileID: 7135026826102374031, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_LocalPosition.z
@@ -291,15 +299,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.06454271, y: -0.144481}
+  m_Offset: {x: -0.010181397, y: 0.17537367}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.56, y: 0.15}
+    pivot: {x: 0.5586815, y: -0.1}
     oldSize: {x: 0.64, y: 0.64}
     newSize: {x: 0.36, y: 0.4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.09444456, y: 0.03344339}
+  m_Size: {x: 0.14824614, y: 0.037071288}
   m_EdgeRadius: 0
