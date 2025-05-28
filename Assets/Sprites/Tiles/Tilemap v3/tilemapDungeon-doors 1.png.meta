@@ -1,0 +1,552 @@
+fileFormatVersion: 2
+guid: 68e5b69bce22072418193a03f227cbc5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2395754551293711461
+    second: tilemapDungeon-doors_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9bec19cde190ced0800000000000000
+      internalID: -2395754551293711461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: -48}
+        - {x: -3, y: -6}
+        - {x: -3, y: 9}
+        - {x: -48, y: 48}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8af3e36d8fcb66841a8ff4f0b3a1e9d3
+      internalID: -1137732506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc97a6acbc86ce44e8feaaa6e5b41b61
+      internalID: 81071404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_3
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 678bcedc4344ffe4ab125265709ca6c5
+      internalID: 582638495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 464f9241374b9224b9e8aa3d1a049f5c
+      internalID: 1917079809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14c76433ea510b4ca16d0ffe2cae5a9
+      internalID: -1629995725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70c7f23a717d66a43bd077a811f2ee47
+      internalID: 569231794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64dbb9452c0bf9d44bb8e107635e79a0
+      internalID: -641822850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_8
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68bab85b80e9c6b4981177fddc1d1fba
+      internalID: -1034077546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_9
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a79467d36392d24582d4e439a85eac9
+      internalID: -689665825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 42, y: -48}
+        - {x: 48, y: -48}
+        - {x: 48, y: 48}
+        - {x: -48, y: 48}
+        - {x: -48, y: 25}
+        - {x: -39, y: 27}
+        - {x: -26, y: 31}
+        - {x: -16, y: 31}
+        - {x: -11, y: 34}
+        - {x: 14, y: 34}
+        - {x: 19, y: 31}
+        - {x: 39, y: 28}
+        - {x: 42, y: 24}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96858bc52325e6b49938a80800311a31
+      internalID: -1407142086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 42, y: -38}
+        - {x: 35, y: -42}
+        - {x: -48, y: -42}
+        - {x: -48, y: -48}
+        - {x: 42, y: -48}
+        - {x: 48, y: -48}
+        - {x: 48, y: 48}
+        - {x: -48, y: 48}
+        - {x: -48, y: 25}
+        - {x: -39, y: 27}
+        - {x: -26, y: 31}
+        - {x: -16, y: 31}
+        - {x: -11, y: 34}
+        - {x: 14, y: 34}
+        - {x: 19, y: 31}
+        - {x: 39, y: 28}
+        - {x: 42, y: 24}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22c14864e37b0b045bbad3f1fcfe6284
+      internalID: -475938238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_12
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: 25}
+        - {x: -43, y: 27}
+        - {x: -37, y: 27}
+        - {x: -25, y: 31}
+        - {x: -15, y: 31}
+        - {x: -11, y: 34}
+        - {x: 14, y: 34}
+        - {x: 20, y: 30}
+        - {x: 34, y: 29}
+        - {x: 37, y: 27}
+        - {x: 43, y: 27}
+        - {x: 45, y: 24}
+        - {x: 48, y: 24}
+        - {x: 48, y: 48}
+        - {x: -48, y: 48}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b319d6db39989e43b3e4988049427f8
+      internalID: 763114724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_13
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: -48}
+        - {x: 48, y: -48}
+        - {x: 48, y: -42}
+        - {x: -34, y: -42}
+        - {x: -38, y: -41}
+        - {x: -42, y: -37}
+        - {x: -42, y: 24}
+        - {x: -39, y: 28}
+        - {x: -34, y: 28}
+        - {x: -25, y: 31}
+        - {x: -15, y: 31}
+        - {x: -11, y: 34}
+        - {x: 14, y: 34}
+        - {x: 20, y: 30}
+        - {x: 34, y: 29}
+        - {x: 37, y: 27}
+        - {x: 43, y: 27}
+        - {x: 45, y: 24}
+        - {x: 48, y: 24}
+        - {x: 48, y: 48}
+        - {x: -48, y: 48}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26feec0698ea6c943a3529c791415855
+      internalID: -768077955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilemapDungeon-doors_14
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: -48}
+        - {x: -42, y: -48}
+        - {x: -42, y: 24}
+        - {x: -39, y: 28}
+        - {x: -34, y: 28}
+        - {x: -25, y: 31}
+        - {x: -15, y: 31}
+        - {x: -11, y: 34}
+        - {x: 14, y: 34}
+        - {x: 20, y: 30}
+        - {x: 34, y: 29}
+        - {x: 37, y: 27}
+        - {x: 43, y: 27}
+        - {x: 45, y: 24}
+        - {x: 48, y: 24}
+        - {x: 48, y: 48}
+        - {x: -48, y: 48}
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff098a4c47c350941b76c748cc4c1e7a
+      internalID: 72194734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2e08fc23be08dbe43b2826499f53f777
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tilemapDungeon-doors_0: -2395754551293711461
+      tilemapDungeon-doors_1: -1137732506
+      tilemapDungeon-doors_10: -1407142086
+      tilemapDungeon-doors_11: -475938238
+      tilemapDungeon-doors_12: 763114724
+      tilemapDungeon-doors_13: -768077955
+      tilemapDungeon-doors_14: 72194734
+      tilemapDungeon-doors_2: 81071404
+      tilemapDungeon-doors_3: 582638495
+      tilemapDungeon-doors_4: 1917079809
+      tilemapDungeon-doors_5: -1629995725
+      tilemapDungeon-doors_6: 569231794
+      tilemapDungeon-doors_7: -641822850
+      tilemapDungeon-doors_8: -1034077546
+      tilemapDungeon-doors_9: -689665825
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
