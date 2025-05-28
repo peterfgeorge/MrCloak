@@ -106,11 +106,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.36
+      value: -10.56
       objectReference: {fileID: 0}
     - target: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 20.25
+      value: 44.35
       objectReference: {fileID: 0}
     - target: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -188,3 +188,5 @@ MonoBehaviour:
     m_Bits: 1152
   isTopTorch: 0
   isFlashlight: 0
+  isLighthouse: 0
+  isLightBullet: 0

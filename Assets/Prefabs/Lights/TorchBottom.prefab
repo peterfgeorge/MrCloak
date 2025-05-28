@@ -26,11 +26,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.29
+      value: 0.051083565
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 24.487566
+      value: 31.297348
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -42,15 +42,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -78,11 +78,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4068743297599074197, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_PointLightInnerRadius
-      value: 2
+      value: 1.91
       objectReference: {fileID: 0}
     - target: {fileID: 4068743297599074197, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_PointLightOuterRadius
-      value: 3
+      value: 3.52
       objectReference: {fileID: 0}
     - target: {fileID: 6769623607773589490, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_Name
@@ -165,3 +165,5 @@ MonoBehaviour:
     m_Bits: 1152
   isTopTorch: 0
   isFlashlight: 0
+  isLighthouse: 0
+  isLightBullet: 0

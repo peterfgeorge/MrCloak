@@ -73,7 +73,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 1.9
-  m_PointLightOuterRadius: 2.42
+  m_PointLightOuterRadius: 3.52
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -106,11 +106,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.421
+      value: 3.016245
       objectReference: {fileID: 0}
     - target: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.391
+      value: 39.470528
       objectReference: {fileID: 0}
     - target: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -186,6 +186,8 @@ MonoBehaviour:
     m_Bits: 1152
   isTopTorch: 0
   isFlashlight: 0
+  isLighthouse: 0
+  isLightBullet: 0
 --- !u!114 &5601320450233542024
 MonoBehaviour:
   m_ObjectHideFlags: 0

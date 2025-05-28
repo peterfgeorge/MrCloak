@@ -72,8 +72,8 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 166.07779
   m_PointLightOuterAngle: 205.05502
-  m_PointLightInnerRadius: 2
-  m_PointLightOuterRadius: 3
+  m_PointLightInnerRadius: 1.91
+  m_PointLightOuterRadius: 3.52
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -98,11 +98,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4716035569253412420, guid: 28f3d9a05cda8ea458af59c2714377f0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.326558
+      value: 0.19
       objectReference: {fileID: 0}
     - target: {fileID: 4716035569253412420, guid: 28f3d9a05cda8ea458af59c2714377f0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 23.217949
+      value: 35.47
       objectReference: {fileID: 0}
     - target: {fileID: 4716035569253412420, guid: 28f3d9a05cda8ea458af59c2714377f0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -114,11 +114,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4716035569253412420, guid: 28f3d9a05cda8ea458af59c2714377f0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4716035569253412420, guid: 28f3d9a05cda8ea458af59c2714377f0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 4716035569253412420, guid: 28f3d9a05cda8ea458af59c2714377f0, type: 3}
       propertyPath: m_LocalRotation.z
@@ -179,3 +179,5 @@ MonoBehaviour:
     m_Bits: 128
   isTopTorch: 1
   isFlashlight: 0
+  isLighthouse: 0
+  isLightBullet: 0
