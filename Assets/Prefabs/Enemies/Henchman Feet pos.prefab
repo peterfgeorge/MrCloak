@@ -80,7 +80,7 @@ MonoBehaviour:
   radius: 0.55
   height: 0.01
   canMove: 0
-  maxSpeed: 7
+  maxSpeed: 7.5
   gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
@@ -294,8 +294,8 @@ BoxCollider2D:
   m_Offset: {x: 0.06454271, y: -0.144481}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.17, y: 0.18}
+    pivot: {x: 0.56, y: 0.15}
+    oldSize: {x: 0.64, y: 0.64}
     newSize: {x: 0.36, y: 0.4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

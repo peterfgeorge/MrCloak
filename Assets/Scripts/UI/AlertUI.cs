@@ -15,8 +15,8 @@ namespace UI
         private void Update()
         {
             var lightTimer = player.lightTimer;
-            fill.fillAmount = lightTimer / 1.5f;
-            alert.Play(lightTimer > 1.5f ? "Alert Appear" : "Alert Disappear");
+            fill.fillAmount = lightTimer / .75f;
+            alert.Play(lightTimer > .75f ? "Alert Appear" : "Alert Disappear");
         }
     }
 }

@@ -59,7 +59,7 @@ public class PlayerController : MonoBehaviour
 
         if(_lights.Any()) {
             lightTimer += Time.deltaTime;
-            if(lightTimer > 1.5f) {
+            if(lightTimer > .75f) {
                 //todo: add timer
                 LargeHenchman.AlertAllHenchmen(_lights);
             }
