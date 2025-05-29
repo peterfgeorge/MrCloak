@@ -184,10 +184,8 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 1152
-  isTopTorch: 0
-  isFlashlight: 0
-  isLighthouse: 0
-  isLightBullet: 0
+  angleType: 1
+  lightSourceType: 0
 --- !u!114 &5601320450233542024
 MonoBehaviour:
   m_ObjectHideFlags: 0

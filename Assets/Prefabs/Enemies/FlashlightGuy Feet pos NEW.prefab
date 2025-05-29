@@ -473,6 +473,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 218980632327755898}
     m_Modifications:
+    - target: {fileID: 1064165641911833448, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 2811150893626931257, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: m_Name
       value: FlashlightGuy
@@ -495,11 +499,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7997208055486252621, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.017
       objectReference: {fileID: 0}
     - target: {fileID: 7997208055486252621, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.102
       objectReference: {fileID: 0}
     - target: {fileID: 7997208055486252621, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: m_LocalPosition.z
@@ -641,10 +645,8 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 1152
-  isTopTorch: 0
-  isFlashlight: 1
-  isLighthouse: 0
-  isLightBullet: 0
+  angleType: 0
+  lightSourceType: 1
 --- !u!4 &5411793258874579727 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7997208055486252621, guid: 21a13c8027329f04881a37e7e783d500, type: 3}

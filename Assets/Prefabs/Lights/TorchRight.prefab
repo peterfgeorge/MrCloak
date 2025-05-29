@@ -181,8 +181,8 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 1152
-  isTopTorch: 0
-  isFlashlight: 0
+  angleType: 1
+  lightSourceType: 0
 --- !u!4 &8573778278176845598 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}

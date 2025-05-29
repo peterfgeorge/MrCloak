@@ -223,10 +223,8 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 1152
-  isTopTorch: 0
-  isFlashlight: 0
-  isLighthouse: 0
-  isLightBullet: 1
+  angleType: 1
+  lightSourceType: 0
 --- !u!212 &7552946639026024957
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -299,6 +297,7 @@ MonoBehaviour:
   flipped: 0
   numberOfBounces: 0
   henchmenList: []
+  alertRange: 15
 --- !u!50 &8435822206392011572
 Rigidbody2D:
   serializedVersion: 5
