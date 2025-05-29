@@ -16,7 +16,7 @@ public class Wizard : MonoBehaviour
     public bool shootingDown = false;
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        
         FreezeCharacter();
         StartCoroutine(UnfreezeAfterDelay());
     }
@@ -80,26 +80,69 @@ public class Wizard : MonoBehaviour
         }
     }
 
-    private void ShootRight() {
+    IEnumerator UnfreezeAfterShootDelay()
+    {
+        yield return new WaitForSeconds(shootDelay);
+        
+        if (rb != null)
+        {
+            rb.simulated = true;
+        }
+
+        if (animator != null)
+        {
+            animator.speed = 1;
+        }
+    }
+
+    private void ShootRight()
+    {
         // Debug.Log("Shooting Right!");
+        if (shootDelay > 0)
+        {
+            rb = GetComponent<Rigidbody2D>();
+            FreezeCharacter();
+            StartCoroutine(UnfreezeAfterShootDelay());
+        }
+        
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation);
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.right = true;
     }
     private void ShootLeft() {
         // Debug.Log("Shooting Left!");
+        if (shootDelay > 0)
+        {
+            rb = GetComponent<Rigidbody2D>();
+            FreezeCharacter();
+            StartCoroutine(UnfreezeAfterShootDelay());
+        }
+
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 0));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.left = true;
     }
     private void ShootUp() {
         // Debug.Log("Shooting Up!");
+        if (shootDelay > 0)
+        {
+            Debug.Log("We in here");
+            rb = GetComponent<Rigidbody2D>();
+            FreezeCharacter();
+            StartCoroutine(UnfreezeAfterShootDelay());
+        }
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 270));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.up = true;
     }
     private void ShootDown() {
         // Debug.Log("Shooting Down!");
+        if (shootDelay > 0)
+        {
+            rb = GetComponent<Rigidbody2D>();
+            FreezeCharacter();
+            StartCoroutine(UnfreezeAfterShootDelay());
+        }
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 90));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.down = true;
