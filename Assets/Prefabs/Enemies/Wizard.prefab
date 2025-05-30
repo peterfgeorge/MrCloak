@@ -214,8 +214,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.010578556, y: -0.04150028}
-  m_Size: {x: 0.1404893, y: 0.396999}
+  m_Offset: {x: -0.010578554, y: -0.14969443}
+  m_Size: {x: 0.1404893, y: 0.18061066}
   m_Direction: 0
 --- !u!114 &3407327267208991261
 MonoBehaviour:
@@ -231,6 +231,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 1971387770557432014}
   fireballPrefab: {fileID: 7975110125775845656, guid: 86a1730cf6d46ec4fa74560ead43ad27, type: 3}
+  initialFreezeDuration: 0
+  shootDelay: 0
   shootPoint: {fileID: 7804110310356458377}
   shootingConstant: 0
   shootingRight: 0

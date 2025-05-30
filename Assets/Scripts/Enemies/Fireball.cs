@@ -34,10 +34,13 @@ public class Fireball : MonoBehaviour
 
     void OnTriggerEnter2D (Collider2D hitInfo) {
         //Instantiate(impactEffect, transform.position, transform.rotation);
+        // Debug.Log(hitInfo.name);
         Destroy(gameObject);
-        //Debug.Log(hitInfo.name);
     }
-    void OnCollisionEnter2D(Collision2D collision) {
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        // Debug.Log(collision.gameObject.name);
         Destroy(gameObject);
+        
     }
 }
