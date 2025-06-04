@@ -59,7 +59,7 @@ public class LightRotation : MonoBehaviour
         isWaiting = false;
         currentAngle = 0f;
 
-        Debug.Log($"[Start] From {startAngle} to {goalAngle}, totalRotationDistance: {totalRotationDistance}, decelDistance: {decelDistance}");
+        // Debug.Log($"[Start] From {startAngle} to {goalAngle}, totalRotationDistance: {totalRotationDistance}, decelDistance: {decelDistance}");
     }
 
     void Update()
@@ -89,8 +89,8 @@ public class LightRotation : MonoBehaviour
                 clockwise = !clockwise;
                 startAngle = goalAngle;
                 goalAngle = clockwise ? rotationEndAngle : rotationStartAngle;
-                Debug.Log("Running");
-                //Debug.Log($"[Switching Direction] New start: {startAngle}, goal: {goalAngle}, totalDistance: {totalRotationDistance}");
+                // Debug.Log("Running");
+                // Debug.Log($"[Switching Direction] New start: {startAngle}, goal: {goalAngle}, totalDistance: {totalRotationDistance}");
             }
             return;
         }

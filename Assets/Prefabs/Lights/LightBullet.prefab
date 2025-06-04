@@ -183,7 +183,7 @@ GameObject:
   - component: {fileID: 8435822206392011572}
   - component: {fileID: 3168047468658809384}
   - component: {fileID: 1992429108464297132}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: LightBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -224,7 +224,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1152
   angleType: 1
-  lightSourceType: 0
+  lightSourceType: 3
 --- !u!212 &7552946639026024957
 SpriteRenderer:
   m_ObjectHideFlags: 0

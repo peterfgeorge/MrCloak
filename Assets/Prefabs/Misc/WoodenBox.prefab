@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 8709740443091788145}
   - component: {fileID: 493559325999375117}
   - component: {fileID: 3447011069768699262}
-  - component: {fileID: 7075027044561629645}
   - component: {fileID: 544431664274985890}
   m_Layer: 10
   m_Name: WoodenBox
@@ -89,7 +88,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!61 &3447011069768699262
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -124,63 +123,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.09888449}
+  m_Offset: {x: 0, y: 0.05651752}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5055125, y: 0.0047372943}
     oldSize: {x: 0.25, y: 0.32}
     newSize: {x: 0.25, y: 0.32}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.25, y: 0.12223101}
-  m_EdgeRadius: 0
---- !u!61 &7075027044561629645
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7124994348451931679}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.09888449}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.25, y: 0.32}
-    newSize: {x: 0.25, y: 0.32}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.25, y: 0.12223101}
+  m_Size: {x: 0.25, y: 0.11677836}
   m_EdgeRadius: 0
 --- !u!114 &544431664274985890
 MonoBehaviour:
@@ -204,11 +157,11 @@ MonoBehaviour:
   m_AlphaCutoff: 0.1
   m_ApplyToSortingLayers: 000000007373f3c431440f9fc97efa5b339fb5d2bda108541346bda8
   m_ShapePath:
-  - {x: -0.125, y: -0.15999985, z: 0}
-  - {x: -0.125, y: -0.040545464, z: 0}
-  - {x: 0.125, y: -0.040545464, z: 0}
-  - {x: 0.125, y: -0.15999985, z: 0}
-  m_ShapePathHash: 1407210773
+  - {x: -0.125, y: -0.0025823116, z: 0}
+  - {x: -0.12400997, y: 0.11489189, z: 0}
+  - {x: 0.12400997, y: 0.11588192, z: 0}
+  - {x: 0.123019904, y: -0.0015923977, z: 0}
+  m_ShapePathHash: -1960649783
   m_InstanceId: 0
   m_ShadowShape2DComponent: {fileID: 0}
   m_ShadowShape2DProvider:
@@ -217,8 +170,8 @@ MonoBehaviour:
   m_ShadowMesh:
     m_Mesh: {fileID: 0}
     m_LocalBounds:
-      m_Center: {x: 0, y: -0.100272655, z: 0}
-      m_Extent: {x: 0.125, y: 0.059727192, z: 0}
+      m_Center: {x: -0.0004950166, y: 0.056649804, z: 0}
+      m_Extent: {x: 0.12450498, y: 0.059232116, z: 0}
     m_EdgeProcessing: 1
     m_TrimEdge: 0.05
     m_FlipX: 0
@@ -228,7 +181,7 @@ MonoBehaviour:
   m_PreviousTrimEdge: 0.05
   m_PreviousEdgeProcessing: 1
   m_PreviousShadowCastingSource: 1
-  m_PreviousShadowShape2DSource: {fileID: 7075027044561629645}
+  m_PreviousShadowShape2DSource: {fileID: 3447011069768699262}
   references:
     version: 2
     RefIds:

@@ -49,7 +49,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 3
+  m_Intensity: 6.82
   m_LightVolumeIntensity: 0
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 0000000031440f9fc97efa5bbda108547373f3c4339fb5d2
@@ -71,9 +71,9 @@ MonoBehaviour:
     m_Center: {x: 0, y: -0.00000011920929, z: 0}
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 22.348991
-  m_PointLightOuterAngle: 35.43927
-  m_PointLightInnerRadius: 4.41
-  m_PointLightOuterRadius: 12.73
+  m_PointLightOuterAngle: 41.222404
+  m_PointLightInnerRadius: 17.1
+  m_PointLightOuterRadius: 22.92
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -131,10 +131,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbff6fe2467e68041a27d723745402f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotationStartAngle: 0
-  rotationEndAngle: 180
-  waitTime: 1
-  maxSpeed: 90
+  rotationStartAngle: 270
+  rotationEndAngle: 90
+  waitTime: 0
+  maxSpeed: 70
   accelTime: 2
   accelerationCurve:
     serializedVersion: 2
@@ -160,8 +160,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  circular: 1
-  clockwise: 1
+  circular: 0
+  clockwise: 0
   lighthouseGraphicAnimator: {fileID: 1668658311014216472}
 --- !u!70 &8572984374174295056
 CapsuleCollider2D:
@@ -209,6 +209,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7447496993362937272}
+  - component: {fileID: 4854618397804520084}
   m_Layer: 0
   m_Name: RotationPoint
   m_TagString: Untagged
@@ -232,6 +233,24 @@ Transform:
   - {fileID: 4881871402277038934}
   m_Father: {fileID: 6690362273528159983}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4854618397804520084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6136488471002875824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2b84649b90e61046a3f572946ead242, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lightRadius: 1
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 1152
+  angleType: 1
+  lightSourceType: 2
 --- !u!1001 &518523342994292432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -254,6 +273,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7044817151043559455, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7044817151043559455, guid: b978f19486314114bb0321255cc60292, type: 3}
+      propertyPath: m_SpriteSortPoint
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7044817151043559455, guid: b978f19486314114bb0321255cc60292, type: 3}
@@ -323,6 +346,10 @@ PrefabInstance:
     - target: {fileID: 8379354106044050950, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SortingLayerID
       value: -1463990765
+      objectReference: {fileID: 0}
+    - target: {fileID: 8379354106044050950, guid: b978f19486314114bb0321255cc60292, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8379354106044050950, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

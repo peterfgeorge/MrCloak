@@ -71,7 +71,7 @@ public class LightBullet : MonoBehaviour
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
             // Do something else if it's the player
-            Debug.Log("Hit the player!");
+            // Debug.Log("Hit the player!");
             // e.g. destroy ball, deal damage, trigger explosion, etc.
             _animator.SetBool("isDead", true);
             // foreach(LargeHenchman henchman in henchmenList) {
@@ -99,7 +99,7 @@ public class LightBullet : MonoBehaviour
             // Ignore bad normals (e.g., contact.normal facing same direction as velocity)
             if (Vector2.Dot(incidentDirection, normal) >= 0)
             {
-                Debug.Log("Ignored invalid contact normal (dot product >= 0)");
+                // Debug.Log("Ignored invalid contact normal (dot product >= 0)");
                 continue;
             }
 
@@ -109,7 +109,7 @@ public class LightBullet : MonoBehaviour
             _rb.linearVelocity = newVelocity;
 
             // Debug info
-            Debug.Log($"Bounce! In: {_previousVelocity}, Out: {newVelocity}, Normal: {normal}");
+            // Debug.Log($"Bounce! In: {_previousVelocity}, Out: {newVelocity}, Normal: {normal}");
             Debug.DrawRay(contact.point, normal, Color.green, 1f);
             Debug.DrawRay(contact.point, incidentDirection, Color.blue, 1f);
             Debug.DrawRay(contact.point, reflectedDirection, Color.red, 1f);
