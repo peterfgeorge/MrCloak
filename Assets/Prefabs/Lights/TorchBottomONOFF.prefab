@@ -26,11 +26,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.26
+      value: 2.4368405
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 43.76
+      value: 0.67
       objectReference: {fileID: 0}
     - target: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -67,6 +67,10 @@ PrefabInstance:
     - target: {fileID: 3513636196458321368, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068743297599074197, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
+      propertyPath: m_PointLightOuterRadius
+      value: 3.52
       objectReference: {fileID: 0}
     - target: {fileID: 4068743297599074197, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
       propertyPath: m_ApplyToSortingLayers.Array.size
