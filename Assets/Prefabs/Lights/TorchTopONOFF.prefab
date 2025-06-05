@@ -237,7 +237,7 @@ MonoBehaviour:
   lightRadius: 1
   targetLayer:
     serializedVersion: 2
-    m_Bits: 1152
+    m_Bits: 128
   angleType: 1
   lightSourceType: 0
 --- !u!114 &5984590011443030498
@@ -253,8 +253,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   initDelay: 0
-  onDuration: 4.77
-  offDuration: 4.15
+  onDuration: 5
+  offDuration: 2.5
 --- !u!4 &4716035569253412420 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
