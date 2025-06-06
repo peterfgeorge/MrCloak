@@ -49,7 +49,7 @@ MonoBehaviour:
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 6.82
+  m_Intensity: 10
   m_LightVolumeIntensity: 0
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 0000000031440f9fc97efa5bbda108547373f3c4339fb5d2
@@ -72,8 +72,8 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 22.348991
   m_PointLightOuterAngle: 41.222404
-  m_PointLightInnerRadius: 17.1
-  m_PointLightOuterRadius: 22.92
+  m_PointLightInnerRadius: 22.2
+  m_PointLightOuterRadius: 30
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -131,10 +131,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbff6fe2467e68041a27d723745402f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotationStartAngle: 270
-  rotationEndAngle: 90
+  rotationStartAngle: 0
+  rotationEndAngle: 70
   waitTime: 0
-  maxSpeed: 70
+  maxSpeed: 45
   accelTime: 2
   accelerationCurve:
     serializedVersion: 2
@@ -148,6 +148,24 @@ MonoBehaviour:
       weightedMode: 0
       inWeight: 0
       outWeight: 0
+    - serializedVersion: 3
+      time: 0.25203797
+      value: 0.10251905
+      inSlope: 1.2187395
+      outSlope: 1.2187395
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.08375034
+    - serializedVersion: 3
+      time: 0.7485692
+      value: 0.92036873
+      inSlope: 1.0627601
+      outSlope: 1.0627601
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.20070189
     - serializedVersion: 3
       time: 1
       value: 1
