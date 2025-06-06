@@ -70,6 +70,7 @@ public class LightDetection : MonoBehaviour
         hasLineOfSight = false;
         // Calculate the player's relative position
         Vector2 playerPosition = player.transform.position;
+        playerPosition.y -= 0.54f; // moves the light target slightly down to target the light detection hitbox
         var relativePlayerPosition = playerPosition - lightPosition;
 
         if(lightSourceType == LightSourceType.Normal || lightSourceType == LightSourceType.LightBullet) {
@@ -78,7 +79,7 @@ public class LightDetection : MonoBehaviour
 
         var angleToPlayer = Vector2.Angle(lightDirection, relativePlayerPosition);
         var angleThreshold = lightAngle / 2f;
-        var isWithinAngle = angleToPlayer <= angleThreshold + 8;
+        var isWithinAngle = angleToPlayer <= angleThreshold + 1;
         
         Debug.DrawRay(lightPosition, Quaternion.Euler(0, 0, angleThreshold) * lightDirection * lightRadius, Color.yellow);
         Debug.DrawRay(lightPosition, Quaternion.Euler(0, 0, -angleThreshold) * lightDirection * lightRadius, Color.yellow);
