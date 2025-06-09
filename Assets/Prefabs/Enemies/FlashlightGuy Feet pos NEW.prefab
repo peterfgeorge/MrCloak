@@ -450,6 +450,26 @@ PrefabInstance:
       value: FlashlightGuy
       objectReference: {fileID: 0}
     - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Size.x
+      value: 0.23818515
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Size.y
+      value: 0.2355353
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.0013255801
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.009170369
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Direction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
       value: 1856
       objectReference: {fileID: 0}
