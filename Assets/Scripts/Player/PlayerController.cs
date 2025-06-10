@@ -67,8 +67,15 @@ public class PlayerController : MonoBehaviour
         inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
 
         if(_lights.Any()) {
-            lightTimer += Time.deltaTime;
-            if(lightTimer > .75f) {
+            
+            // Check if any light is named "FlashlightGuy"
+            bool hasFlashlightGuy = _lights.Any(light => light.name == "FlashlightGuy");
+
+            // Increase timer with multiplier if FlashlightGuy is present
+            lightTimer += Time.deltaTime * (hasFlashlightGuy ? 2f : 1f);
+            
+            if (lightTimer > .75f)
+            {
                 //todo: add timer
                 LargeHenchman.AlertAllHenchmen(_lights);
             }
