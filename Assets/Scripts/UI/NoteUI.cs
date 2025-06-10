@@ -28,6 +28,7 @@ public class NoteUI : MonoBehaviour
         _group.SetLayoutHorizontal();
         gameObject.SetActive(false);
         NoteGroupUI.HideNote(_note);
+        Time.timeScale = 1f;
     }
 
     public void EvaluateVisibility()

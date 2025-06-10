@@ -11,10 +11,11 @@ namespace DefaultNamespace.Elements
 
         public void ShowNote()
         {
-            if(!forceOneNoteInstanceOnScreen || !NoteGroupUI.IsNoteOnScreen(note))
+            if (!forceOneNoteInstanceOnScreen || !NoteGroupUI.IsNoteOnScreen(note))
                 NoteGroupUI.ShowNote(note);
-            if(destroyOnPickup)
+            if (destroyOnPickup)
                 Destroy(gameObject);
+            Time.timeScale = 0f;
         }
     }
 }
