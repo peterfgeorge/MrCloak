@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f;
     public float rollSpeed = 8f;
+    private float acceleration = 35f;
+    private float deceleration = 85f;
     public InputActionReference movementInput;
     public InputActionReference rollInput;
 
@@ -118,12 +120,14 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         if (_dead) return;
-        if (!isRolling)
-        {
-            rb.linearVelocity = movement * moveSpeed;
-        } else {
-            rb.linearVelocity = movement * rollSpeed;
-        }
+
+        float targetSpeed = isRolling ? rollSpeed : moveSpeed;
+        Vector2 targetVelocity = movement.normalized * targetSpeed;
+
+        // Determine if we're accelerating or decelerating
+        float rate = (movement.sqrMagnitude > 0.01f) ? acceleration : deceleration;
+
+        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, rate * Time.fixedDeltaTime);
     }
 
     private void StartRoll(InputAction.CallbackContext callbackContext)
