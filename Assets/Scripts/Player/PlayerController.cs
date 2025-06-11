@@ -45,6 +45,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
         rb = GetComponent<Rigidbody2D>();
         playerSprite = GameObject.Find("PlayerSprite");
         animator = playerSprite.GetComponent<Animator>();
@@ -156,13 +157,18 @@ public class PlayerController : MonoBehaviour
     }
 
     void OnCollisionEnter2D(Collision2D collision) {
-        if(collision.gameObject.tag.Equals("Enemy")) {
-            GameOver().DontAwait();
-        } else if(collision.gameObject.tag.Equals("Key")) {
+        if (collision.gameObject.tag.Equals("Enemy"))
+        {
+            // GameOver().DontAwait();
+            FindFirstObjectByType<CutsceneManager>().TriggerCutscene(() => GameOver().DontAwait());
+        }
+        else if (collision.gameObject.tag.Equals("Key"))
+        {
             Destroy(collision.gameObject);
             foundKey = true;
             Debug.Log("Found Key!");
-        } else if (collision.gameObject.TryGetComponent(out NoteTrigger note))
+        }
+        else if (collision.gameObject.TryGetComponent(out NoteTrigger note))
         {
             note.ShowNote();
         }
@@ -172,8 +178,10 @@ public class PlayerController : MonoBehaviour
     {
         if (_dead) return;
         _dead = true;
-        deathFeedback.PlayFeedbacks();
+        
+        // deathFeedback.PlayFeedbacks();
         await AwaitableExtensions.Delay(1000);
+        Debug.Log("Game Over!");
         await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);
     }
 
