@@ -28,13 +28,13 @@ public class CutsceneManager : MonoBehaviour
         SetAlpha(cutsceneImage, 0f);
         SetAlpha(whiteFlashImage, 0f);
 
-        yield return WaitRealtime(0.5f); // Hold black screen
+        // yield return WaitRealtime(0.5f); // Hold black screen
 
         // Fade in first frame over 1 second
         cutsceneImage.sprite = frame1;
-        yield return FadeImage(cutsceneImage, 0f, 1f, 4f);
+        yield return FadeImage(cutsceneImage, 0f, 1f, 1f);
 
-        yield return WaitRealtime(1f); // Hold frame
+        // yield return WaitRealtime(.25f); // Hold frame
 
         // Flash white
         yield return FadeImage(whiteFlashImage, 0f, 1f, 0.25f);
@@ -42,9 +42,9 @@ public class CutsceneManager : MonoBehaviour
         yield return FadeImage(whiteFlashImage, 1f, 0f, 0.25f);
 
         // Fade to black
-        yield return FadeImage(cutsceneImage, 1f, 0f, 1f);
+        yield return FadeOutImage(cutsceneImage, 1f, 0f, .75f);
 
-        yield return WaitRealtime(0.5f); // Hold black
+        // yield return WaitRealtime(0.5f); // Hold black
 
         // Clean up
         // blackFadeImage.gameObject.SetActive(false);
@@ -64,6 +64,24 @@ public class CutsceneManager : MonoBehaviour
             // Easing function: ease-in (slow start, fast end)
             float easedT = t * t; // Quadratic ease-in
             // Optional: float easedT = t * t * t; // Cubic for even slower start
+
+            SetAlpha(img, Mathf.Lerp(startAlpha, endAlpha, easedT));
+            yield return null;
+            elapsed += Time.unscaledDeltaTime;
+        }
+        SetAlpha(img, endAlpha);
+    }
+
+    private IEnumerator FadeOutImage(Image img, float startAlpha, float endAlpha, float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            float t = elapsed / duration;
+
+            // Easing function: ease-out (fast start, slow end)
+            float easedT = 1f - (1f - t) * (1f - t); // Quadratic
+            // Optional: float easedT = 1f - Mathf.Pow(1f - t, 3); // Cubic
 
             SetAlpha(img, Mathf.Lerp(startAlpha, endAlpha, easedT));
             yield return null;
