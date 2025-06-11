@@ -25,16 +25,16 @@ public class CutsceneManager : MonoBehaviour
 
         // Set everything to black first
         SetAlpha(blackFadeImage, 1f);
-        SetAlpha(cutsceneImage, 0f);
+        SetAlpha(cutsceneImage, 1f);
         SetAlpha(whiteFlashImage, 0f);
 
         // yield return WaitRealtime(0.5f); // Hold black screen
 
         // Fade in first frame over 1 second
         cutsceneImage.sprite = frame1;
-        yield return FadeImage(cutsceneImage, 0f, 1f, 1f);
+        // yield return FadeImage(cutsceneImage, 0f, 1f, 1f);
 
-        // yield return WaitRealtime(.25f); // Hold frame
+        yield return WaitRealtime(.75f); // Hold frame
 
         // Flash white
         yield return FadeImage(whiteFlashImage, 0f, 1f, 0.25f);
@@ -42,7 +42,7 @@ public class CutsceneManager : MonoBehaviour
         yield return FadeImage(whiteFlashImage, 1f, 0f, 0.25f);
 
         // Fade to black
-        yield return FadeOutImage(cutsceneImage, 1f, 0f, .75f);
+        yield return FadeOutImage(cutsceneImage, 1f, 0f, .5f);
 
         // yield return WaitRealtime(0.5f); // Hold black
 
