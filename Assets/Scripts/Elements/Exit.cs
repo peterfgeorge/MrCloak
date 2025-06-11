@@ -20,7 +20,11 @@ namespace DefaultNamespace.Elements
                 data.animate.Add(node);
                 return data;
             });
-            TransitionController.LoadWithTransition(gameObject.scene, "Overworld");
+            Time.timeScale = 0f;
+            FindFirstObjectByType<CutsceneManager>().TriggerExitCutscene(() =>
+            {
+                TransitionController.LoadWithTransition(gameObject.scene, "Overworld");
+            });
         }
     }
 }

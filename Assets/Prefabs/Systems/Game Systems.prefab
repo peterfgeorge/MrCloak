@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6462145707440820068}
   - component: {fileID: 5840456006628561666}
   m_Layer: 5
-  m_Name: GameOverCutscene
+  m_Name: CutsceneManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29,6 +29,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 133552853738796418}
   - {fileID: 4292474592948016853}
   - {fileID: 3315658295394451623}
   - {fileID: 6552133496539600865}
@@ -53,9 +54,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blackFadeImage: {fileID: 154026594593239088}
   whiteFlashImage: {fileID: 4323748855409329043}
-  cutsceneImage: {fileID: 6251918538330190286}
+  gameOverCutsceneImage: {fileID: 6251918538330190286}
+  exitCutsceneImage: {fileID: 5770563304996105317}
   frame1: {fileID: 1347889817820745983, guid: 320013216f612ee42b21ed17e7241d19, type: 3}
   frame2: {fileID: -5371494394680665194, guid: 320013216f612ee42b21ed17e7241d19, type: 3}
+  cutsceneFrames6:
+  - {fileID: -1947712169199571311, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
+  - {fileID: 1183140508, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
+  - {fileID: 728382915, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
+  - {fileID: 712653508, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
+  - {fileID: 594046551, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
+  - {fileID: -804008008, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
+  - {fileID: -22486516, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
 --- !u!1 &600064760306057588
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,7 +289,7 @@ GameObject:
   - component: {fileID: 2254565989064591704}
   - component: {fileID: 6251918538330190286}
   m_Layer: 5
-  m_Name: CutsceneImage
+  m_Name: GameOverCutsceneImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -559,6 +569,81 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   menuPlaylist: {fileID: 11400000, guid: 5ae6005bf76707e4ca6a158241d848fa, type: 2}
   gamePlaylist: {fileID: 11400000, guid: d7ef7b1db30c6c749ac444d5b6768e5a, type: 2}
+--- !u!1 &1651819371814917428
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 133552853738796418}
+  - component: {fileID: 1173620942762522511}
+  - component: {fileID: 5770563304996105317}
+  m_Layer: 5
+  m_Name: ExitCutsceneImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &133552853738796418
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651819371814917428}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 6.75, y: 6.75, z: 6.75}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 6462145707440820068}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1173620942762522511
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651819371814917428}
+  m_CullTransparentMesh: 1
+--- !u!114 &5770563304996105317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651819371814917428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1947712169199571311, guid: f221d59838cf1744c84375f1ce36cf4f, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2002809063809118773
 GameObject:
   m_ObjectHideFlags: 0
@@ -1917,6 +2002,18 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: NoteUI, SimplicityJam.Main
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

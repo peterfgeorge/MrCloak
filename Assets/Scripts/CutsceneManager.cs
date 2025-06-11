@@ -6,52 +6,104 @@ public class CutsceneManager : MonoBehaviour
 {
     public Image blackFadeImage;
     public Image whiteFlashImage;
-    public Image cutsceneImage;
+    public Image gameOverCutsceneImage;
+    public Image exitCutsceneImage;
 
     public Sprite frame1;
     public Sprite frame2;
 
-    public void TriggerCutscene(System.Action gameOverCallback)
+    public Sprite[] cutsceneFrames6;
+
+    public void TriggerGameOverCutscene(System.Action gameOverCallback)
     {
-        StartCoroutine(PlayCutscene(gameOverCallback));
+        StartCoroutine(PlayGameOverCutscene(gameOverCallback));
+    }
+    
+    public void TriggerExitCutscene(System.Action onComplete)
+    {
+        StartCoroutine(PlayExitCutscene(onComplete));
     }
 
-    private IEnumerator PlayCutscene(System.Action gameOverCallback)
+    private IEnumerator PlayGameOverCutscene(System.Action gameOverCallback)
     {
         Time.timeScale = 0f; // Pause game time
-        cutsceneImage.gameObject.SetActive(true);
+        gameOverCutsceneImage.gameObject.SetActive(true);
         blackFadeImage.gameObject.SetActive(true);
         whiteFlashImage.gameObject.SetActive(true);
 
         // Set everything to black first
         SetAlpha(blackFadeImage, 1f);
-        SetAlpha(cutsceneImage, 1f);
+        SetAlpha(gameOverCutsceneImage, 1f);
         SetAlpha(whiteFlashImage, 0f);
 
         // yield return WaitRealtime(0.5f); // Hold black screen
 
         // Fade in first frame over 1 second
-        cutsceneImage.sprite = frame1;
+        gameOverCutsceneImage.sprite = frame1;
         // yield return FadeImage(cutsceneImage, 0f, 1f, 1f);
 
         yield return WaitRealtime(.75f); // Hold frame
 
         // Flash white
         yield return FadeImage(whiteFlashImage, 0f, 1f, 0.25f);
-        cutsceneImage.sprite = frame2;
+        gameOverCutsceneImage.sprite = frame2;
         yield return FadeImage(whiteFlashImage, 1f, 0f, 0.25f);
 
         // Fade to black
-        yield return FadeOutImage(cutsceneImage, 1f, 0f, .5f);
+        yield return FadeOutImage(gameOverCutsceneImage, 1f, 0f, .5f);
 
         // yield return WaitRealtime(0.5f); // Hold black
 
         // Clean up
         // blackFadeImage.gameObject.SetActive(false);
         whiteFlashImage.gameObject.SetActive(false);
-        cutsceneImage.gameObject.SetActive(false);
-        
+        gameOverCutsceneImage.gameObject.SetActive(false);
+
         gameOverCallback?.Invoke(); // Call the game over callback
+    }
+
+    private IEnumerator PlayExitCutscene(System.Action onComplete)
+    {
+        Time.timeScale = 0f;
+
+        blackFadeImage.gameObject.SetActive(true);
+        SetAlpha(blackFadeImage, 0f); // Start transparent
+        
+
+        // Fade screen to black over 1.5 seconds
+        yield return FadeImage(blackFadeImage, 0f, 1f, 1.5f);
+
+        // Immediately show the first cutscene frame after fade is complete
+        exitCutsceneImage.sprite = cutsceneFrames6[0];
+        exitCutsceneImage.gameObject.SetActive(true);
+        SetAlpha(exitCutsceneImage, 1f); // Fully visible, no fade-in
+
+       // Start fading black to transparent over 1.75s — but don't wait
+        StartCoroutine(FadeImage(blackFadeImage, 1f, 0f, 1.75f));
+
+        // Immediately begin playing cutscene frames
+        for (int i = 1; i < 7; i++)
+        {
+            yield return WaitRealtime(0.5f);
+            exitCutsceneImage.sprite = cutsceneFrames6[i];
+
+            // Start fading back to black when 6th frame starts (i == 5)
+            if (i == 5)
+            {
+                StartCoroutine(FadeOutImage(blackFadeImage, 0f, 1f, 1f));
+            }
+        }
+
+
+        // Wait 1 second to let final fade complete
+        yield return WaitRealtime(.5f);
+
+        // Clean up
+        // exitCutsceneImage.gameObject.SetActive(false);
+        // blackFadeImage.gameObject.SetActive(false);
+
+        Time.timeScale = 1f;
+        onComplete?.Invoke();
     }
 
     private IEnumerator FadeImage(Image img, float startAlpha, float endAlpha, float duration)

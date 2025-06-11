@@ -157,10 +157,11 @@ public class PlayerController : MonoBehaviour
     }
 
     void OnCollisionEnter2D(Collision2D collision) {
+        Debug.Log($"Collision with {collision.gameObject.name} ({collision.gameObject.tag})");
         if (collision.gameObject.tag.Equals("Enemy"))
         {
             // GameOver().DontAwait();
-            FindFirstObjectByType<CutsceneManager>().TriggerCutscene(() => GameOver().DontAwait());
+            FindFirstObjectByType<CutsceneManager>().TriggerGameOverCutscene(() => GameOver().DontAwait());
         }
         else if (collision.gameObject.tag.Equals("Key"))
         {
