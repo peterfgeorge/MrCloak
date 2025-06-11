@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float rollSpeed = 8f;
     private float acceleration = 35f;
-    private float deceleration = 85f;
+    private float deceleration = 95f;
     public InputActionReference movementInput;
     public InputActionReference rollInput;
 
