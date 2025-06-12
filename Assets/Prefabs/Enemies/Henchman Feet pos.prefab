@@ -157,7 +157,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: lights.Array.size
-      value: 3
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: combineLightsAndProximityDetection
@@ -181,7 +181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_Size.y
-      value: 0.35302517
+      value: 0.3368819
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_Offset.x
@@ -189,11 +189,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_Offset.y
-      value: 0.3305201
+      value: 0.17176487
       objectReference: {fileID: 0}
     - target: {fileID: 6149393465494764231, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
       value: 1856
+      objectReference: {fileID: 0}
+    - target: {fileID: 6658160079139183814, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: m_SpriteSortPoint
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7135026826102374031, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_LocalScale.x
@@ -213,7 +217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7135026826102374031, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.212
+      value: -0.008
       objectReference: {fileID: 0}
     - target: {fileID: 7135026826102374031, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: m_LocalPosition.z
@@ -299,15 +303,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0053420924, y: 0.17537367}
+  m_Offset: {x: -0.0062731523, y: 0.01429569}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5586815, y: -0.1}
+    pivot: {x: 0.5586815, y: 0.145}
     oldSize: {x: 0.64, y: 0.64}
     newSize: {x: 0.36, y: 0.4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.09598174, y: 0.037071288}
+  m_Size: {x: 0.039185427, y: 0.028691389}
   m_EdgeRadius: 0
