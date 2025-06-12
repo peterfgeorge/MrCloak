@@ -131,10 +131,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbff6fe2467e68041a27d723745402f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotationStartAngle: 0
-  rotationEndAngle: 70
+  rotationStartAngle: 270
+  rotationEndAngle: 90
   waitTime: 0
-  maxSpeed: 45
+  maxSpeed: 70
   accelTime: 2
   accelerationCurve:
     serializedVersion: 2
@@ -290,8 +290,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7044817151043559455, guid: b978f19486314114bb0321255cc60292, type: 3}
+      propertyPath: m_SortingLayer
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -7044817151043559455, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7044817151043559455, guid: b978f19486314114bb0321255cc60292, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -759849165
       objectReference: {fileID: 0}
     - target: {fileID: -7044817151043559455, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SpriteSortPoint
@@ -355,15 +363,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8379354106044050950, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SortingLayer
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8379354106044050950, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SortingOrder
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8379354106044050950, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SortingLayerID
-      value: -1463990765
+      value: -759849165
       objectReference: {fileID: 0}
     - target: {fileID: 8379354106044050950, guid: b978f19486314114bb0321255cc60292, type: 3}
       propertyPath: m_SpriteSortPoint
@@ -373,6 +381,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c412d39e69ba7654389aca7986d97282, type: 2}
+    - target: {fileID: 8960670866713797105, guid: b978f19486314114bb0321255cc60292, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.589
+      objectReference: {fileID: 0}
+    - target: {fileID: 8960670866713797105, guid: b978f19486314114bb0321255cc60292, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.278
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

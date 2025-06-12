@@ -58,7 +58,7 @@ public class Wizard : MonoBehaviour
         if (rb != null)
         {
             rb.linearVelocity = Vector2.zero;
-            rb.simulated = false; // Disables physics
+            rb.simulated = true; // Disables physics
         }
 
         if (animator != null)
