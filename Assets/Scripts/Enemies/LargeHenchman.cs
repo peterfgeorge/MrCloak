@@ -14,6 +14,7 @@ using Random = UnityEngine.Random;
 public class LargeHenchman : MonoBehaviour
 {
     public static List<LargeHenchman> Henchmen = new();
+    public static List<LargeHenchman> ChasingHenchmen = new();
     private Transform target;
     public bool chasing = false;
     public Animator animator;
@@ -58,6 +59,13 @@ public class LargeHenchman : MonoBehaviour
 
     private void OnDisable()
     {
+        ChasingHenchmen.Remove(this);
+        Henchmen.Remove(this);
+    }
+
+    private void OnDestroy()
+    {
+        ChasingHenchmen.Remove(this);
         Henchmen.Remove(this);
     }
 
@@ -86,6 +94,7 @@ public class LargeHenchman : MonoBehaviour
             waitTimer += Time.deltaTime;
             if(waitTimer > 3) {
                 ReturnToOriginalPosition();
+                ChasingHenchmen.Remove(this);
             }
         }
         if(Vector3.Distance(transform.parent.position, startingPosition) > .3f && !chasing && !waiting) {
@@ -102,6 +111,7 @@ public class LargeHenchman : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log($"Chase area? {collision.gameObject.name}");
         if (!collision.gameObject.CompareTag("Player")) return;
         Chase();
     }
@@ -113,11 +123,12 @@ public class LargeHenchman : MonoBehaviour
         chasing = true;
         animator.SetBool("IsChasing", true);
         parentTarget.target = target;
+        ChasingHenchmen.Add(this);
     }
 
     void OnTriggerExit2D(Collider2D collision)
     {
-        Debug.Log("No longer chasing");
+        Debug.Log($"No longer chasing {collision.gameObject.name}");
         if (chaseArea != null && collision.gameObject == chaseArea.gameObject) {
             HenchmanWait();
         }

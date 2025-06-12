@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="MixerVCA" id="{21af39e9-711c-405c-bc4f-69c79c6c7797}">
+		<property name="name">
+			<value>Music</value>
+		</property>
+		<relationship name="mixer">
+			<destination>{7c0270cf-c91f-438e-a20c-88c77249d52a}</destination>
+		</relationship>
+	</object>
+</objects>

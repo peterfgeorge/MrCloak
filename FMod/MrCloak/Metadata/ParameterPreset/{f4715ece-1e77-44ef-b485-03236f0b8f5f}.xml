@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{f4715ece-1e77-44ef-b485-03236f0b8f5f}">
+		<property name="name">
+			<value>Level</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2425f2d0-68ab-4ac6-8faf-0a5a46c2bb31}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{41d025f5-c6c5-4f63-bba8-54ab2bba28c0}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{41d025f5-c6c5-4f63-bba8-54ab2bba28c0}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>4</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Main Menu</value>
+			<value>Pause Menu</value>
+			<value>Default</value>
+			<value>Default - Chase</value>
+		</property>
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>2</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

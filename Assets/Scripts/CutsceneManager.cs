@@ -13,18 +13,7 @@ public class CutsceneManager : MonoBehaviour
     public Sprite frame2;
 
     public Sprite[] cutsceneFrames6;
-
-    public void TriggerGameOverCutscene(System.Action gameOverCallback)
-    {
-        StartCoroutine(PlayGameOverCutscene(gameOverCallback));
-    }
-    
-    public void TriggerExitCutscene(System.Action onComplete)
-    {
-        StartCoroutine(PlayExitCutscene(onComplete));
-    }
-
-    private IEnumerator PlayGameOverCutscene(System.Action gameOverCallback)
+    public async Awaitable PlayGameOverCutscene()
     {
         Time.timeScale = 0f; // Pause game time
         gameOverCutsceneImage.gameObject.SetActive(true);
@@ -42,15 +31,15 @@ public class CutsceneManager : MonoBehaviour
         gameOverCutsceneImage.sprite = frame1;
         // yield return FadeImage(cutsceneImage, 0f, 1f, 1f);
 
-        yield return WaitRealtime(.75f); // Hold frame
+        await WaitRealtime(.75f); // Hold frame
 
         // Flash white
-        yield return FadeImage(whiteFlashImage, 0f, 1f, 0.25f);
+        await FadeImage(whiteFlashImage, 0f, 1f, 0.25f);
         gameOverCutsceneImage.sprite = frame2;
-        yield return FadeImage(whiteFlashImage, 1f, 0f, 0.25f);
+        await FadeImage(whiteFlashImage, 1f, 0f, 0.25f);
 
         // Fade to black
-        yield return FadeOutImage(gameOverCutsceneImage, 1f, 0f, .5f);
+        await FadeOutImage(gameOverCutsceneImage, 1f, 0f, .5f);
 
         // yield return WaitRealtime(0.5f); // Hold black
 
@@ -58,11 +47,9 @@ public class CutsceneManager : MonoBehaviour
         // blackFadeImage.gameObject.SetActive(false);
         whiteFlashImage.gameObject.SetActive(false);
         gameOverCutsceneImage.gameObject.SetActive(false);
-
-        gameOverCallback?.Invoke(); // Call the game over callback
     }
 
-    private IEnumerator PlayExitCutscene(System.Action onComplete)
+    public async Awaitable PlayExitCutscene()
     {
         Time.timeScale = 0f;
 
@@ -71,7 +58,7 @@ public class CutsceneManager : MonoBehaviour
         
 
         // Fade screen to black over 1.5 seconds
-        yield return FadeImage(blackFadeImage, 0f, 1f, 1.5f);
+        await FadeImage(blackFadeImage, 0f, 1f, 1.5f);
 
         // Immediately show the first cutscene frame after fade is complete
         exitCutsceneImage.sprite = cutsceneFrames6[0];
@@ -84,7 +71,7 @@ public class CutsceneManager : MonoBehaviour
         // Immediately begin playing cutscene frames
         for (int i = 1; i < 7; i++)
         {
-            yield return WaitRealtime(0.5f);
+            await WaitRealtime(0.5f);
             exitCutsceneImage.sprite = cutsceneFrames6[i];
 
             // Start fading back to black when 6th frame starts (i == 5)
@@ -96,17 +83,16 @@ public class CutsceneManager : MonoBehaviour
 
 
         // Wait 1 second to let final fade complete
-        yield return WaitRealtime(.5f);
+        await WaitRealtime(.5f);
 
         // Clean up
         // exitCutsceneImage.gameObject.SetActive(false);
         // blackFadeImage.gameObject.SetActive(false);
 
         Time.timeScale = 1f;
-        onComplete?.Invoke();
     }
 
-    private IEnumerator FadeImage(Image img, float startAlpha, float endAlpha, float duration)
+    private async Awaitable FadeImage(Image img, float startAlpha, float endAlpha, float duration)
     {
         float elapsed = 0f;
         while (elapsed < duration)
@@ -118,13 +104,13 @@ public class CutsceneManager : MonoBehaviour
             // Optional: float easedT = t * t * t; // Cubic for even slower start
 
             SetAlpha(img, Mathf.Lerp(startAlpha, endAlpha, easedT));
-            yield return null;
+            await Awaitable.NextFrameAsync();
             elapsed += Time.unscaledDeltaTime;
         }
         SetAlpha(img, endAlpha);
     }
 
-    private IEnumerator FadeOutImage(Image img, float startAlpha, float endAlpha, float duration)
+    private async Awaitable FadeOutImage(Image img, float startAlpha, float endAlpha, float duration)
     {
         float elapsed = 0f;
         while (elapsed < duration)
@@ -136,7 +122,7 @@ public class CutsceneManager : MonoBehaviour
             // Optional: float easedT = 1f - Mathf.Pow(1f - t, 3); // Cubic
 
             SetAlpha(img, Mathf.Lerp(startAlpha, endAlpha, easedT));
-            yield return null;
+            await Awaitable.NextFrameAsync();
             elapsed += Time.unscaledDeltaTime;
         }
         SetAlpha(img, endAlpha);
@@ -149,12 +135,12 @@ public class CutsceneManager : MonoBehaviour
         img.color = color;
     }
 
-    private IEnumerator WaitRealtime(float seconds)
+    private async Awaitable WaitRealtime(float seconds)
     {
         float endTime = Time.realtimeSinceStartup + seconds;
         while (Time.realtimeSinceStartup < endTime)
         {
-            yield return null;
+            await Awaitable.NextFrameAsync();
         }
     }
 }

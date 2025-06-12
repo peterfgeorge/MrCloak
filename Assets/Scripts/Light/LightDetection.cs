@@ -32,6 +32,7 @@ public class LightDetection : MonoBehaviour
             lightSourceType = LightSourceType.Flashlight;
         if (gameObject.name.Contains("Lighthouse"))
             lightSourceType = LightSourceType.Lighthouse;
+        light2D ??= GetComponentInChildren<Light2D>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

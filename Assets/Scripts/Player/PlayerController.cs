@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DefaultNamespace;
 using DefaultNamespace.Elements;
+using FMODUnity;
 using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -27,7 +28,8 @@ public class PlayerController : MonoBehaviour
     private Animator animator;
     public float footstepTime = 0.6f;
     public MMF_Player deathFeedback;
-    public MMF_Player footstepFeedback;
+    public EventReference footstepEvent;
+    public MMF_Player lightFeedback;
     public MMF_Player rollUseFeedback;
     public MMF_Player rollRegenFeedback;
     
@@ -43,6 +45,8 @@ public class PlayerController : MonoBehaviour
     private List<LightDetection> _lights = new();
     public bool foundKey = false;
 
+    private bool _wasInLight;
+    
     void Start()
     {
         Time.timeScale = 1f;
@@ -67,7 +71,15 @@ public class PlayerController : MonoBehaviour
         //todo: move to dead light script
         inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
 
-        if(_lights.Any()) {
+        var inLight = _lights.Any();
+        if (_wasInLight != inLight)
+        {
+            lightFeedback.SetDirection(inLight ? MMFeedbacks.Directions.TopToBottom : MMFeedbacks.Directions.BottomToTop);
+            lightFeedback.PlayFeedbacks();
+        }
+        _wasInLight = inLight;
+        
+        if(inLight) {
             
             // Check if any light is named "FlashlightGuy"
             bool hasFlashlightGuy = _lights.Any(light => light.name == "FlashlightGuy");
@@ -115,7 +127,7 @@ public class PlayerController : MonoBehaviour
                 if (_footstepTimer <= 0)
                 {
                     _footstepTimer = footstepTime;
-                    footstepFeedback.PlayFeedbacks();
+                    RuntimeManager.PlayOneShot(footstepEvent);
                 }
             }
             else
@@ -161,7 +173,8 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.tag.Equals("Enemy"))
         {
             // GameOver().DontAwait();
-            FindFirstObjectByType<CutsceneManager>().TriggerGameOverCutscene(() => GameOver().DontAwait());
+            LargeHenchman.ChasingHenchmen.Clear();
+            GameOver().DontAwait();
         }
         else if (collision.gameObject.tag.Equals("Key"))
         {
@@ -179,8 +192,8 @@ public class PlayerController : MonoBehaviour
     {
         if (_dead) return;
         _dead = true;
-        
-        // deathFeedback.PlayFeedbacks();
+        deathFeedback.PlayFeedbacks();
+        await FindFirstObjectByType<CutsceneManager>().PlayGameOverCutscene();
         await AwaitableExtensions.Delay(1000);
         Debug.Log("Game Over!");
         await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);

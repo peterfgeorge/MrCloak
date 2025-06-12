@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="MixerReturn" id="{83330995-c2da-425d-a5c3-82eea81c4c0e}">
+		<property name="name">
+			<value>Stinger</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{0d67f5b7-f30e-445a-b4dd-3fc05a629f01}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{07f9e0ea-d152-4abe-aa2a-3ce32ec3a80f}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{803c68c1-49bb-4c01-9d33-a3645468d976}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{0d67f5b7-f30e-445a-b4dd-3fc05a629f01}">
+		<relationship name="effects">
+			<destination>{37fbf48c-a32c-4479-84ce-3327ac78dfb5}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{07f9e0ea-d152-4abe-aa2a-3ce32ec3a80f}" />
+	<object class="MixerBusFader" id="{37fbf48c-a32c-4479-84ce-3327ac78dfb5}" />
+</objects>

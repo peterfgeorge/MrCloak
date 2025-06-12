@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="MixerReturn" id="{ea555832-d974-4093-a2b5-604c164cf122}">
+		<property name="overridingInputFormat">
+			<value>2</value>
+		</property>
+		<property name="name">
+			<value>Reverb</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{82889fd4-9409-49d0-8cb6-f1ec369c870d}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{32e4a11b-edb8-4f19-978c-3390c327853e}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{40bb23d1-5008-40a1-bda2-7f35347087b4}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{82889fd4-9409-49d0-8cb6-f1ec369c870d}">
+		<relationship name="effects">
+			<destination>{edc88a1a-a820-4327-932a-49048da10968}</destination>
+			<destination>{0c6418b7-9304-4862-b4c9-07843a4eaf97}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{32e4a11b-edb8-4f19-978c-3390c327853e}" />
+	<object class="SFXReverbEffect" id="{edc88a1a-a820-4327-932a-49048da10968}">
+		<property name="decayTime">
+			<value>2700</value>
+		</property>
+		<property name="HFDecayRatio">
+			<value>35</value>
+		</property>
+		<property name="wetLevel">
+			<value>0</value>
+		</property>
+		<property name="dryLevel">
+			<value>-80</value>
+		</property>
+	</object>
+	<object class="MixerBusFader" id="{0c6418b7-9304-4862-b4c9-07843a4eaf97}" />
+</objects>
