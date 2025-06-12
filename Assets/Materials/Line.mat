@@ -31,6 +31,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _LUT:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 50d970a82b5d6c44b9f855283fc05e86, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -57,14 +61,23 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ApplyLightAfterLUT: 0
+    - _DitherStrength: 0
+    - _Edge: 0.1
     - _EnableExternalAlpha: 0
+    - _LightOffset: 0
+    - _LightStepSize: 0
+    - _PPU: 96
     - _RingThreshold: 0.1
     - _Threshold: 0
+    - _UseLUT: 0
+    - _UseLightSteps: 0
     - _UseRing: 1
     - _UseThreshold: 1
+    - _Width: 1
     - _ZWrite: 0
     m_Colors:
-    - _Color: {r: 1, g: 0, b: 0, a: 1}
+    - _Color: {r: 0.11764706, g: 0.10980392, b: 0.19607843, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
