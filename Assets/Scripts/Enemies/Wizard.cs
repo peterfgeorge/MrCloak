@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class Wizard : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class Wizard : MonoBehaviour
     public bool shootingLeft = false;
     public bool shootingUp = false;
     public bool shootingDown = false;
+    
     void Start()
     {
         
@@ -104,12 +106,14 @@ public class Wizard : MonoBehaviour
             FreezeCharacter();
             StartCoroutine(UnfreezeAfterShootDelay());
         }
-        
+
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation);
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.right = true;
+        SceneManager.MoveGameObjectToScene(fireballInstance, gameObject.scene);
     }
-    private void ShootLeft() {
+    private void ShootLeft()
+    {
         // Debug.Log("Shooting Left!");
         if (shootDelay > 0)
         {
@@ -121,8 +125,10 @@ public class Wizard : MonoBehaviour
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 0));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.left = true;
+        SceneManager.MoveGameObjectToScene(fireballInstance, gameObject.scene);
     }
-    private void ShootUp() {
+    private void ShootUp()
+    {
         // Debug.Log("Shooting Up!");
         if (shootDelay > 0)
         {
@@ -134,8 +140,10 @@ public class Wizard : MonoBehaviour
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 270));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.up = true;
+        SceneManager.MoveGameObjectToScene(fireballInstance, gameObject.scene);
     }
-    private void ShootDown() {
+    private void ShootDown()
+    {
         // Debug.Log("Shooting Down!");
         if (shootDelay > 0)
         {
@@ -146,5 +154,6 @@ public class Wizard : MonoBehaviour
         GameObject fireballInstance = Instantiate(fireballPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 90));
         Fireball fireballScript = fireballInstance.GetComponent<Fireball>();
         fireballScript.down = true;
+        SceneManager.MoveGameObjectToScene(fireballInstance, gameObject.scene);
     }
 }
