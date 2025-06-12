@@ -26,9 +26,16 @@ public class FlashlightGuy : MonoBehaviour
     public float timer = 0;
     private bool yFlip = false;
 
+    public Transform flashlight;
+    public float flashlightFollowTime = 0.5f;
+    private float _flashlightRotation;
+    private float _flashlightVelocity;
+    private Vector3 _flashlightOffset;
 
     private void Awake() {
         tempTarget = new GameObject("TempTarget");
+        _flashlightRotation = flashlight.eulerAngles.z;
+        _flashlightOffset = flashlight.position - transform.position;
     }
     
     void Start()
@@ -162,5 +169,10 @@ public class FlashlightGuy : MonoBehaviour
             transform.eulerAngles = Vector3.zero;
             yFlip = false;
         }
+
+        if(parentAi.velocity.sqrMagnitude > 0.05f)
+            _flashlightRotation = Mathf.SmoothDampAngle(_flashlightRotation, Vector3.SignedAngle(Vector3.up, parentAi.velocity, Vector3.forward), ref _flashlightVelocity, flashlightFollowTime);
+        flashlight.rotation = Quaternion.Euler(0, 0, _flashlightRotation); 
+        flashlight.position = transform.position + flashlight.rotation * _flashlightOffset;
     }
 }

@@ -33,6 +33,7 @@ Transform:
   m_LocalScale: {x: 7.5200005, y: 7.5200005, z: 7.5200005}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 186897657637978182}
   - {fileID: 5411793258874579727}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -256,12 +257,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4805587801731927980}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 0.089, y: -0.0199, z: 0}
-  m_LocalScale: {x: 2.2105742, y: -3.1473975, z: 0.48672032}
+  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.096354395, y: 0.08425662, z: 0}
+  m_LocalScale: {x: 1.9709973, y: -2.80629, z: 0.4339707}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5411793258874579727}
+  m_Father: {fileID: 218980632327755898}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
 --- !u!114 &2967063673518524886
 MonoBehaviour:
@@ -538,6 +539,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: flashlight
+      value: 
+      objectReference: {fileID: 186897657637978182}
+    - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: startWaitTime
       value: 1.46
       objectReference: {fileID: 0}
@@ -549,9 +554,6 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 2797431049664422102, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7997208055486252621, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 186897657637978182}
     - targetCorrespondingSourceObject: {fileID: 7997208055486252621, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5888239583047238165}
@@ -630,6 +632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lightRadius: 1
+  light2D: {fileID: 2967063673518524886}
   targetLayer:
     serializedVersion: 2
     m_Bits: 1152

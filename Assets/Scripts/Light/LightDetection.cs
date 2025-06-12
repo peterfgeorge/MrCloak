@@ -11,7 +11,8 @@ public class LightDetection : MonoBehaviour
     private GameObject parentGameObject;
     private bool hasLineOfSight = false;
     public float lightRadius = 1f;
-    private Light2D light2D;
+    [Required]
+    public Light2D light2D;
     public LayerMask targetLayer;
     private Vector2 lightPosition;
     private float lightAngleX;
@@ -39,7 +40,7 @@ public class LightDetection : MonoBehaviour
         lightSource = transform.Find("InnerLight 2D")?.gameObject;
         parentGameObject = gameObject;
         player = GameObject.Find("Player").GetComponent<PlayerController>();
-        light2D = GetComponentInChildren<Light2D>();
+        light2D ??= GetComponentInChildren<Light2D>();
         if (light2D == null) throw new Exception("Light Detection should always have light 2D");
         
         lightAngle = angleType == LightSourceAngleType.Inner ? light2D.pointLightInnerAngle : light2D.pointLightOuterAngle;
