@@ -1,6 +1,7 @@
 using UnityEngine;
 using Pathfinding;
 using System.Collections.Generic;
+using FMODUnity;
 
 public class FlashlightGuy : MonoBehaviour
 {
@@ -24,7 +25,10 @@ public class FlashlightGuy : MonoBehaviour
     private bool reachedSpot = true;
     
     public float timer = 0;
+    public EventReference footsteps;
+    public float footstepTimer = 0.3f;
     private bool yFlip = false;
+    private float _footstepTimer;
 
 
     private void Awake() {
@@ -132,11 +136,14 @@ public class FlashlightGuy : MonoBehaviour
         
         animator.SetFloat("XSpeed", Mathf.Abs(parentVelocity.x)); 
         animator.SetFloat("YSpeed", parentVelocity.y);
-
-
-
-
-
+        
+        if (_footstepTimer > 0f)
+            _footstepTimer -= Time.deltaTime;
+        if (parentVelocity.sqrMagnitude > 0.1f && _footstepTimer <= 0f)
+        {
+            _footstepTimer = footstepTimer;
+            RuntimeManager.PlayOneShot(footsteps, transform.position);
+        }
 
         float velocityX = parentAi.velocity.x;
         if (velocityX < -0.6  && transform.eulerAngles.y != 180f && yFlip == false)

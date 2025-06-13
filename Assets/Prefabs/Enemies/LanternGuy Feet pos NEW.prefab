@@ -957,8 +957,32 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: footstepTimer
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: startWaitTime
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: footsteps.Path
+      value: event:/Enemies/Light Footsteps
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: footsteps.Guid.Data1
+      value: -1847687971
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: footsteps.Guid.Data2
+      value: 1247593051
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: footsteps.Guid.Data3
+      value: -989940833
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: footsteps.Guid.Data4
+      value: -1998769142
       objectReference: {fileID: 0}
     - target: {fileID: 8602766835673559227, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: moveSpots.Array.size

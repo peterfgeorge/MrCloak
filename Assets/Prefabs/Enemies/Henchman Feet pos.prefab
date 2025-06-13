@@ -156,8 +156,28 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: footsteps.Path
+      value: event:/Enemies/Heavy Footsteps
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: lights.Array.size
       value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: footsteps.Guid.Data1
+      value: -1484217691
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: footsteps.Guid.Data2
+      value: 1133670747
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: footsteps.Guid.Data3
+      value: 995536819
+      objectReference: {fileID: 0}
+    - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
+      propertyPath: footsteps.Guid.Data4
+      value: 437050010
       objectReference: {fileID: 0}
     - target: {fileID: 3166644168584229576, guid: fad099f0a081f2e4eaa0b2747b2c4106, type: 3}
       propertyPath: combineLightsAndProximityDetection

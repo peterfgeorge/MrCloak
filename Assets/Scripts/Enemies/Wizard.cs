@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using FMODUnity;
 using UnityEngine.SceneManagement;
 
 public class Wizard : MonoBehaviour

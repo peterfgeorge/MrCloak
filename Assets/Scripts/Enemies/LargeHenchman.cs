@@ -5,6 +5,7 @@ using System.Collections;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using FMODUnity;
 using UnityEngine.AI;
 using Pathfinding;
 using Sirenix.OdinInspector;
@@ -20,6 +21,8 @@ public class LargeHenchman : MonoBehaviour
     public Animator animator;
     public bool combineLightsAndProximityDetection;
     public List<LightDetection> lights = new ();
+    public EventReference footsteps;
+    public float footstepTimer = 0.3f;
     [HideIf("@(lights.Count != 0 && !combineLightsAndProximityDetection)")]
     public float detectionRange = 15;
     private bool hasFlipped = false;
@@ -33,7 +36,8 @@ public class LargeHenchman : MonoBehaviour
     private float waitTimer = 0;
     private bool waiting = false;
     private GameObject tempTarget;
-
+    private float _footstepTimer;
+    
     private void Awake() {
         target = GameObject.FindWithTag("Player").transform;
         startingPosition = transform.parent.position;
@@ -79,6 +83,14 @@ public class LargeHenchman : MonoBehaviour
             _parentAi.canMove = true;
         }
 
+        if (_footstepTimer > 0f)
+            _footstepTimer -= Time.deltaTime;
+        if (_parentAi.velocity.sqrMagnitude > 0.1f && _footstepTimer <= 0f)
+        {
+            _footstepTimer = footstepTimer;
+            RuntimeManager.PlayOneShot(footsteps, transform.position);
+        }
+        
         if (velocityX < -0.4f)
         {
             transform.eulerAngles = new Vector3(0, 180, 0);

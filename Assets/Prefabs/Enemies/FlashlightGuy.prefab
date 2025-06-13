@@ -75,7 +75,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -759849165
-  m_SortingLayer: 1
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -6889631060972264288, guid: d9494e61b1513e7459c06f9f72e62255, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -204,7 +204,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -759849165
-  m_SortingLayer: 1
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: -789294967222987436, guid: 512b1e8106849ec42bf5a166fa4c854a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -281,11 +281,16 @@ MonoBehaviour:
   animator: {fileID: 3861589762788418428}
   speed: 1
   startWaitTime: 2
-  moveSpots:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  doLoop: 1
+  timer: 0
+  footsteps:
+    Guid:
+      Data1: -1847687971
+      Data2: 1247593051
+      Data3: -989940833
+      Data4: -1998769142
+    Path: event:/Enemies/Light Footsteps
+  footstepTimer: 0.3
 --- !u!70 &4326059345080289101
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

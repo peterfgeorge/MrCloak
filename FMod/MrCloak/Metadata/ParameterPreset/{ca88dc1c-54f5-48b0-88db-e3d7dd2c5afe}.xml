@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ParameterPreset" id="{ca88dc1c-54f5-48b0-88db-e3d7dd2c5afe}">
+		<property name="name">
+			<value>Distance</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2425f2d0-68ab-4ac6-8faf-0a5a46c2bb31}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{0007430b-4b00-4a4c-b70e-7e6c55653b83}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{0007430b-4b00-4a4c-b70e-7e6c55653b83}">
+		<property name="parameterType">
+			<value>10</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

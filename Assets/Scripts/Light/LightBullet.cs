@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
+using FMOD;
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine;
 using Utilities;
+using Debug = UnityEngine.Debug;
 
 [RequireComponent(typeof(Animator))]
 public class LightBullet : MonoBehaviour
@@ -15,16 +19,38 @@ public class LightBullet : MonoBehaviour
     private Animator _animator;
     public List<LargeHenchman> henchmenList;
     [SerializeField] private float alertRange = 15;
-
+    
+    public EventReference bulletSfx;
+    public EventReference deathSfx;
+    private ATTRIBUTES_3D _sfxAttributes = new();
+    private EventInstance _sfxInstance;
+    
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
     }
+    
+    void OnEnable()
+    {
+        _sfxInstance = RuntimeManager.CreateInstance(bulletSfx);
+        _sfxInstance.start();
+        _sfxAttributes.up = (-transform.forward).ToFMODVector();
+        _sfxAttributes.forward = transform.up.ToFMODVector();
+    }
+
+    private void OnDisable() { _sfxInstance.release(); }
 
     void FixedUpdate()
     {
         _previousVelocity = _rb.linearVelocity;
+    }
+
+    private void Update()
+    {
+        _sfxAttributes.position = transform.position.ToFMODVector();
+        _sfxAttributes.velocity = ((Vector3)_rb.linearVelocity).ToFMODVector();
+        _sfxInstance.set3DAttributes(_sfxAttributes);
     }
 
     public void InitVelocity(Turret.FrameOption frame)
@@ -118,7 +144,10 @@ public class LightBullet : MonoBehaviour
         }
     }
     
-    public void DestroyLightBullet() {
+    public void DestroyLightBullet()
+    {
+        _sfxInstance.release();
+        RuntimeManager.PlayOneShot(deathSfx, transform.position);
         Destroy(gameObject);
     }
 }

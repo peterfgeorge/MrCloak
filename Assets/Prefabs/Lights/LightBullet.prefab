@@ -298,6 +298,20 @@ MonoBehaviour:
   numberOfBounces: 0
   henchmenList: []
   alertRange: 15
+  bulletSfx:
+    Guid:
+      Data1: 1898318662
+      Data2: 1335839744
+      Data3: -1429961312
+      Data4: 1720295483
+    Path: event:/Enemies/Turret Shoot
+  deathSfx:
+    Guid:
+      Data1: -1484217691
+      Data2: 1133670747
+      Data3: 995536819
+      Data4: 437050010
+    Path: event:/Enemies/Heavy Footsteps
 --- !u!50 &8435822206392011572
 Rigidbody2D:
   serializedVersion: 5

@@ -1,22 +1,44 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using FMOD;
+using FMOD.Studio;
+using FMODUnity;
 using UnityEngine;
 
 public class Fireball : MonoBehaviour
 {
     public float speed = 20f;
     public Rigidbody2D rb;
+    public EventReference fireballSfx;
+    public EventReference deathSfx;
+
     //public GameObject impactEffect;
 
     public bool right = false;
     public bool left = false;
     public bool up = false;
     public bool down = false;
-    void Start()
+
+    private ATTRIBUTES_3D _sfxAttributes = new();
+    private EventInstance _sfxInstance;
+    void OnEnable()
     {
+        _sfxInstance = RuntimeManager.CreateInstance(fireballSfx);
+        _sfxInstance.start();
+        _sfxAttributes.up = (transform.up).ToFMODVector();
+        _sfxAttributes.forward = transform.forward.ToFMODVector();
+    }
+
+    private void OnDisable()
+    {
+        _sfxInstance.release();
     }
 
     void Update() {
+        _sfxAttributes.position = transform.position.ToFMODVector();
+        _sfxAttributes.velocity = ((Vector3)rb.linearVelocity).ToFMODVector();
+        _sfxInstance.set3DAttributes(_sfxAttributes);
         if(right) {
             // Debug.Log("Shooting Right!");
             rb.linearVelocity = Vector2.right * speed;
@@ -35,11 +57,13 @@ public class Fireball : MonoBehaviour
     void OnTriggerEnter2D (Collider2D hitInfo) {
         //Instantiate(impactEffect, transform.position, transform.rotation);
         // Debug.Log(hitInfo.name);
+        RuntimeManager.PlayOneShot(deathSfx, transform.position);
         Destroy(gameObject);
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
         // Debug.Log(collision.gameObject.name);
+        RuntimeManager.PlayOneShot(deathSfx, transform.position);
         Destroy(gameObject);
         
     }

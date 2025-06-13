@@ -116,6 +116,7 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{201211ce-ef53-467b-9579-7e9e1ff21fc3}">
 		<relationship name="effects">
+			<destination>{3eac0a6f-9426-4ab8-a531-b1e7a7c40b2b}</destination>
 			<destination>{7467bae0-1418-4d8a-bd77-37db95c38247}</destination>
 		</relationship>
 	</object>
@@ -135,6 +136,11 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{68459667-9d2c-4f23-b5c0-33f2e4cd2199}" />
+	<object class="ThreeEQEffect" id="{3eac0a6f-9426-4ab8-a531-b1e7a7c40b2b}">
+		<property name="lowGain">
+			<value>-11.5</value>
+		</property>
+	</object>
 	<object class="MixerBusFader" id="{7467bae0-1418-4d8a-bd77-37db95c38247}" />
 	<object class="SingleSound" id="{55e51bcb-fe41-4ee7-9150-46465c7993e2}">
 		<relationship name="audioFile">
