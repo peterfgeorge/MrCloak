@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using FMOD.Studio;
 using FMODUnity;
@@ -15,7 +16,8 @@ namespace DefaultNamespace
         public string levelPath = "Level";
         private EventInstance _instance;
         public static MusicWrapper instance;
-        
+        private List<Scene> loadedLevels = new ();
+
         private void Start()
         {
             if (instance != null)
@@ -36,7 +38,13 @@ namespace DefaultNamespace
 
         private void Update()
         {
-            if (gameObject.scene.buildIndex is > 1 or < 0)
+            loadedLevels.Clear();
+            for (int i = 0; i < SceneManager.loadedSceneCount; i++)
+            {
+                loadedLevels.Add(SceneManager.GetSceneAt(i));
+            }
+            var maxLevelIndex = loadedLevels.Max(scene => scene.buildIndex);
+            if (maxLevelIndex is > 4 or < 0)
             {
                 RuntimeManager.StudioSystem.setParameterByNameWithLabel(levelPath, (LargeHenchman.ChasingHenchmen.Any() ? LevelMusic.DefaultChase : LevelMusic.Default).ToName());
             }
