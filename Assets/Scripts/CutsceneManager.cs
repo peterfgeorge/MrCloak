@@ -89,7 +89,7 @@ public class CutsceneManager : MonoBehaviour
         // exitCutsceneImage.gameObject.SetActive(false);
         // blackFadeImage.gameObject.SetActive(false);
 
-        Time.timeScale = 1f;
+        // Time.timeScale = 1f;
     }
 
     private async Awaitable FadeImage(Image img, float startAlpha, float endAlpha, float duration)
