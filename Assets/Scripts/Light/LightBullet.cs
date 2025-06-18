@@ -7,17 +7,17 @@ using UnityEngine;
 using Utilities;
 using Debug = UnityEngine.Debug;
 
-[RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
-public class LightProjectile : Projectile
+public class LightBullet : MonoBehaviour
 {
-    public PoolItem<LightProjectile> poolEntry;
-    
     public float speed = 5f;
-    private Rigidbody2D _rigidbody;
+    private Rigidbody2D _rb;
     private Vector2 _previousVelocity;
+    public Turret.FrameOption frame;
+    public bool flipped;
     public int numberOfBounces;
     private Animator _animator;
+    public List<LargeHenchman> henchmenList;
     [SerializeField] private float alertRange = 15;
     
     public EventReference bulletSfx;
@@ -27,7 +27,7 @@ public class LightProjectile : Projectile
     
     void Awake()
     {
-        _rigidbody = GetComponent<Rigidbody2D>();
+        _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
     }
     
@@ -39,72 +39,115 @@ public class LightProjectile : Projectile
         _sfxAttributes.forward = transform.up.ToFMODVector();
     }
 
-    private void OnDisable()
-    {
-        _sfxInstance.release();
-    }
+    private void OnDisable() { _sfxInstance.release(); }
 
     void FixedUpdate()
     {
-        _previousVelocity = _rigidbody.linearVelocity;
+        _previousVelocity = _rb.linearVelocity;
     }
 
     private void Update()
     {
         _sfxAttributes.position = transform.position.ToFMODVector();
-        _sfxAttributes.velocity = ((Vector3)_rigidbody.linearVelocity).ToFMODVector();
+        _sfxAttributes.velocity = ((Vector3)_rb.linearVelocity).ToFMODVector();
         _sfxInstance.set3DAttributes(_sfxAttributes);
     }
 
-    public void SetVelocity(Vector2 velocity)
+    public void InitVelocity(Turret.FrameOption frame)
     {
-        _rigidbody.linearVelocity = velocity;
+        if(flipped) {
+            speed *= -1;
+        }
+
+        switch (frame)
+        {
+            case Turret.FrameOption.Up:
+                _rb.linearVelocity = -Vector2.down * speed;
+                break;
+            case Turret.FrameOption.Down:
+                _rb.linearVelocity = Vector2.down * speed;
+                break;
+            case Turret.FrameOption.Right:
+                _rb.linearVelocity = Vector2.right * speed;
+                break;
+            case Turret.FrameOption.UpRight when !flipped:
+            case Turret.FrameOption.DownRight when flipped:
+            {
+                float angleInDegrees = 30f;
+                Vector2 direction = Quaternion.Euler(0, 0, angleInDegrees) * Vector2.right;
+                _rb.linearVelocity = direction * speed;
+                break;
+            }
+            case Turret.FrameOption.DownRight when !flipped:
+            case Turret.FrameOption.UpRight when flipped:
+            {
+                float angleInDegrees = -30f;
+                Vector2 direction = Quaternion.Euler(0, 0, angleInDegrees) * Vector2.right;
+                _rb.linearVelocity = direction * speed;
+                break;
+            }
+            default:
+                throw new ArgumentOutOfRangeException(nameof(frame), frame, null);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        // Check if the object we hit is on the Player layer
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
+            // Do something else if it's the player
+            // Debug.Log("Hit the player!");
+            // e.g. destroy ball, deal damage, trigger explosion, etc.
+            _animator.SetBool("isDead", true);
+            // foreach(LargeHenchman henchman in henchmenList) {
+            //     henchman.chasing = true;
+            // }
+            
             LargeHenchman.AlertAllHenchmen(GetComponent<LightDetection>(), alertRange);
-            DeathSequence().DontAwait();
             return;
         }
 
         if (numberOfBounces < 1) {
-            DeathSequence().DontAwait();
+            _animator.SetBool("isDead", true);
             return;
         }
 
         numberOfBounces--;
 
-        var incidentDirection = _previousVelocity.normalized;
-        var speed = _previousVelocity.magnitude;
+        Vector2 incidentDirection = _previousVelocity.normalized;
+        float speed = _previousVelocity.magnitude;
 
-        foreach (var contact in collision.contacts)
+        foreach (ContactPoint2D contact in collision.contacts)
         {
-            var normal = contact.normal;
+            Vector2 normal = contact.normal;
 
+            // Ignore bad normals (e.g., contact.normal facing same direction as velocity)
             if (Vector2.Dot(incidentDirection, normal) >= 0)
+            {
+                // Debug.Log("Ignored invalid contact normal (dot product >= 0)");
                 continue;
+            }
 
-            var reflectedDirection = Vector2.Reflect(incidentDirection, normal);
-            var newVelocity = reflectedDirection * speed;
-            _rigidbody.linearVelocity = newVelocity;
+            // Calculate correct reflected direction and apply it
+            Vector2 reflectedDirection = Vector2.Reflect(incidentDirection, normal);
+            Vector2 newVelocity = reflectedDirection * speed;
+            _rb.linearVelocity = newVelocity;
 
+            // Debug info
+            // Debug.Log($"Bounce! In: {_previousVelocity}, Out: {newVelocity}, Normal: {normal}");
             Debug.DrawRay(contact.point, normal, Color.green, 1f);
             Debug.DrawRay(contact.point, incidentDirection, Color.blue, 1f);
             Debug.DrawRay(contact.point, reflectedDirection, Color.red, 1f);
 
-            break;
+            break; // We handle only the first contact point
         }
     }
-
-    public async Awaitable DeathSequence()
+    
+    public void DestroyLightBullet()
     {
-        _animator.SetBool("isDead", true);
-        await AwaitableExtensions.DelayTimeScaled(1500);
         _sfxInstance.release();
         RuntimeManager.PlayOneShot(deathSfx, transform.position);
-        poolEntry.Pool.Return(poolEntry);
+        Destroy(gameObject);
     }
 }
