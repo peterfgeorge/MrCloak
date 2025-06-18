@@ -17,6 +17,7 @@ namespace Overworld
 
         private async Awaitable Start()
         {
+            Time.timeScale = 1f;
             nodes = GetComponentsInChildren<OverworldUINode>().ToList();
             await Awaitable.NextFrameAsync();
 
