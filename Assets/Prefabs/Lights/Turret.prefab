@@ -379,15 +379,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af7f33cf49845db419b04b46e9181aaf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet:
-    prefab: {fileID: 3801784389884586099, guid: 9db72d679ce528d499b7963443885313, type: 3}
+  LightBullet: {fileID: 5466563842768390718, guid: 9db72d679ce528d499b7963443885313, type: 3}
   spriteFrames:
   - {fileID: -5457111709289692277, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
   - {fileID: 5144581523707476605, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
   - {fileID: -4563467909183604436, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
   - {fileID: 6944465581484222218, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
   - {fileID: -7164478751510998243, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
-  selectedFrame: 90
+  selectedFrame: 1
+  flipped: 0
   shootDelay: 0
   startDelay: 0
   numberOfBounces: 3

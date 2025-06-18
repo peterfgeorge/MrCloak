@@ -27,9 +27,8 @@ public class PlayerController : MonoBehaviour
     private GameObject playerSprite;
     private Animator animator;
     public float footstepTime = 0.6f;
-    public EventReference footstepEvent;
-    
     public MMF_Player deathFeedback;
+    public EventReference footstepEvent;
     public MMF_Player lightFeedback;
     public MMF_Player rollUseFeedback;
     public MMF_Player rollRegenFeedback;
