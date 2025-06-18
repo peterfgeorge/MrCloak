@@ -6,13 +6,14 @@ namespace Utilities
 {
     [AddComponentMenu("")]
     [FeedbackPath("FMOD/Event")]
-    public class MMFFmod : MMF_Feedback
+    // ReSharper disable once RequiredBaseTypesIsNotInherited
+    public class FModPlayOneShot : MMF_Feedback
     {
         [MMFInspectorGroup("Event Play One Shot", true, 41)]
-        public EventReference evt;
+        public EventReference Event;
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
-            RuntimeManager.PlayOneShot(evt, position);
+            RuntimeManager.PlayOneShot(Event, position);
         }
     }
 }
