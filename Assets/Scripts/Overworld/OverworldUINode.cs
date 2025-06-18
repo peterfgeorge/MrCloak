@@ -27,24 +27,6 @@ namespace Overworld
             allNodes.Remove(this);
         }
 
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (!Application.isPlaying) return;
-            if (other.gameObject.TryGetComponent(out OverworldPlayer overworldPlayer))
-            {
-                overworldPlayer.SetNode(this);
-            }
-        }
-
-        private void OnTriggerExit2D(Collider2D other)
-        {
-            if (!Application.isPlaying) return;
-            if (other.gameObject.TryGetComponent(out OverworldPlayer overworldPlayer))
-            {
-                overworldPlayer.SetNode(null);
-            }
-        }
-
         public void Select()
         {
             if (!Application.isPlaying) return;

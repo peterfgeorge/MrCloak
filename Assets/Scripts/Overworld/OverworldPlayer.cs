@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DefaultNamespace;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -13,14 +14,17 @@ namespace Overworld
     [RequireComponent(typeof(Rigidbody2D))]
     public class OverworldPlayer : MonoBehaviour
     {
+        public float radius = 3;
+        public ContactFilter2D mask;
         public float speed = 0.5f;
         public InputActionReference move;
         public InputActionReference confirm;
 
-        public CinemachineVirtualCameraBase camera;
+        public new CinemachineVirtualCameraBase camera;
         public CinemachineVirtualCameraBase focusCamera;
         public CinemachineVirtualCameraBase zoomedCamera;
-        
+
+        private readonly List<Collider2D> _results = new ();
         private Rigidbody2D _rigidbody2D;
 
         private OverworldUINode _node;
@@ -65,7 +69,10 @@ namespace Overworld
                 _animator.Play("Run");
             else
                 _animator.Play("Idle");
-            
+
+            var count = Physics2D.OverlapCircle(transform.position, radius, mask, _results);
+            var closestNode = _results.Take(count).OrderBy(e => (e.transform.position - transform.position).sqrMagnitude).FirstOrDefault();
+            SetNode(closestNode != null ? closestNode.gameObject.GetComponent<OverworldUINode>() : null);
         }
 
         public void SetNode(OverworldUINode node)
