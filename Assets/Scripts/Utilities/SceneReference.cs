@@ -59,7 +59,7 @@ namespace Utilities
                             addressableScenesReloading.TryAdd(loadedScene, reloadFunc);
                         };
                     } else {
-                        var handleScene = SceneManager.LoadSceneAsync(_scene.path);
+                        var handleScene = SceneManager.LoadSceneAsync(_path);
                         IsDone = () => handleScene.isDone;
                         GetProgress = () => handleScene.progress;
                         handleScene.completed += _ => loadedScene = SceneManager.GetSceneAt(SceneManager.sceneCount - 1);
@@ -83,7 +83,7 @@ namespace Utilities
         }
         public static implicit operator SceneReference(Scene scene)
         {
-            return new SceneReference() { _mode = SceneReferenceMode.Scene, _scene = scene};
+            return new SceneReference() { _mode = SceneReferenceMode.Scene, _scene = scene, _path = scene.path};
         }
         public static implicit operator SceneReference(string path)
         {

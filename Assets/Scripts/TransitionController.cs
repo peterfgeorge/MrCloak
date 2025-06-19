@@ -117,14 +117,16 @@ namespace DefaultNamespace
             //Wait for any existing transitions
             await Awaitable.BackgroundThreadAsync();
             await _semaphore.WaitAsync();
-            
             await Awaitable.MainThreadAsync();
+            
             await instance.ShowTransition();
             await currentScene.Unload();
             instance.camera.gameObject.SetActive(true);
             await AwaitableExtensions.Delay(50);
             var loadOperation = nextScene.Load();
+            
             Awaitable.BackgroundThreadAsync().OnCompleted(WatchProgress(instance, nextScene.GetProgress, nextScene.IsDone).AsAction());
+            
             await Awaitable.MainThreadAsync();
             await loadOperation;
 

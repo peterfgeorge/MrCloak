@@ -143,7 +143,7 @@ PlayerSettings:
   bundleVersion: 1.0
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  - {fileID: 11400000, guid: 9c95d3f27dad3f345a5855e8537dddc5, type: 2}
+  - {fileID: 11400000, guid: de3af9d9c5b2f02478ddb97edf7297fd, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -601,7 +601,7 @@ PlayerSettings:
     GameCoreScarlett: DOTWEEN
     GameCoreXboxOne: DOTWEEN
     LinuxHeadlessSimulation: DOTWEEN
-    Nintendo Switch: DOTWEEN
+    Nintendo Switch: DOTWEEN;UNITY_SWITCH_FIXED_MAX_QUEUED_FRAMES
     PS4: DOTWEEN
     PS5: DOTWEEN
     QNX: DOTWEEN
