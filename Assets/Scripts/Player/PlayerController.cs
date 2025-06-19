@@ -57,11 +57,15 @@ public class PlayerController : MonoBehaviour
 
     private void OnEnable()
     {
+        movementInput.action.Enable();
+        rollInput.action.Enable();
         rollInput.action.performed += StartRoll;
     }
 
     private void OnDisable()
     {
+        movementInput.action.Disable();
+        rollInput.action.Disable();
         rollInput.action.performed -= StartRoll;
     }
 

@@ -39,6 +39,12 @@ namespace Overworld
             camera.Prioritize();
         }
 
+        private void OnEnable()
+        {
+            move.action.Enable();
+            confirm.action.Enable();
+        }
+
         private void Update()
         {
             if (confirm.action.WasPerformedThisFrame() && _node != null)
