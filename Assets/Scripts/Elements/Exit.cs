@@ -32,6 +32,7 @@ namespace DefaultNamespace.Elements
             RuntimeManager.PlayOneShot(soundEffect);
             await FindFirstObjectByType<CutsceneManager>().PlayExitCutscene();
             await TransitionController.LoadWithTransition(gameObject.scene, "Overworld");
+            SaveSystem.instance.Save();
         }
     }
 }

@@ -39,15 +39,15 @@ namespace MrCloakEditor
             
                 GUILayout.BeginArea(new Rect(point, new Vector2(200, 60)));
                 GUILayout.Label(targetNode.node?.title ?? "(Unassigned node)");
-                if (GUILayout.Button(targetNode.scene?.editorAsset?.name ?? "(None)"))
+                if (GUILayout.Button(string.IsNullOrWhiteSpace(targetNode.node?.path) ? "(None)" : targetNode.node?.path))
                 {
-                    var path = AssetDatabase.GetAssetPath(targetNode.scene.editorAsset);
-                    if (!string.IsNullOrWhiteSpace(path))
+                    // var path = AssetDatabase.GetAssetPath(targetNode.scene);
+                    if (!string.IsNullOrWhiteSpace(targetNode.node?.path))
                     {
-                        if (EditorUtility.DisplayDialog("Load level", $"Are you sure you want to open {path}?", "Yes", "No"))
+                        if (EditorUtility.DisplayDialog("Load level", $"Are you sure you want to open {targetNode.node.path}?", "Yes", "No"))
                         {
                             EditorSceneManager.SaveOpenScenes();
-                            EditorSceneManager.OpenScene(path);
+                            EditorSceneManager.OpenScene(targetNode.node.path);
                         }
                     }
                 }

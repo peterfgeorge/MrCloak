@@ -5,11 +5,11 @@ namespace UI
 {
     public class NewGameButton : ButtonBehaviour
     {
-        public AssetReferenceScene level1;
+        public string overworld = "Scenes/Overworld";
         
         public override void ClickHandler()
         {
-            TransitionController.LoadWithTransition(gameObject.scene, level1).DontAwait();
+            TransitionController.LoadWithTransition(gameObject.scene, overworld).DontAwait();
         }
     }
 }

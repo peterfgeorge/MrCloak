@@ -12,7 +12,6 @@ namespace Overworld
         [Required]
         public OverworldNode node;
 
-        public AssetReferenceScene scene;
         public GameObject selectedGraphic;
 
         public static List<OverworldUINode> allNodes = new ();

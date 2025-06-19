@@ -61,7 +61,7 @@ namespace Overworld
             zoomedCamera.Follow = _node.transform;
             zoomedCamera.Prioritize();
             TransitionController.levelName = _node.node.title;
-            TransitionController.LoadWithTransition(gameObject.scene, _node.scene, "Overworld Transition").DontAwait();
+            TransitionController.LoadWithTransition(gameObject.scene, _node.node.path, "Overworld Transition").DontAwait();
         }
 
         private void FixedUpdate()

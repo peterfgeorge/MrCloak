@@ -14,11 +14,11 @@ namespace Saving
         
         //This is actually saved
         [Serializable, GeneratePropertyBag]
-        public struct Data
+        public class Data
         {
             public OverworldNode lastVisitedNode;
-            public List<OverworldNode> revealedNodes;
-            public List<OverworldNode> animate;
+            public List<OverworldNode> revealedNodes = new ();
+            public List<OverworldNode> animate = new ();
         }
 
         public void Modify(Func<Data, Data> process) => data = process(data);
