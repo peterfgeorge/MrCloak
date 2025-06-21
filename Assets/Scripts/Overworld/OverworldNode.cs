@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Sirenix.OdinInspector;
 using Unity.Properties;
@@ -7,7 +8,7 @@ using UnityEngine;
 namespace Overworld
 {
     [CreateAssetMenu, GeneratePropertyBag]
-    public class OverworldNode : ScriptableObject, ISelfValidator
+    public class OverworldNode : ScriptableObject, ISelfValidator, IEquatable<OverworldNode>
     {
         public string title = "Unnamed level";
         
@@ -29,6 +30,29 @@ namespace Overworld
         {
             JsonSerialization.AddGlobalAdapter(new Adapter());
         }
+
+        public bool Equals(OverworldNode other)
+        {
+            if (ReferenceEquals(null, other)) return false;
+            if (ReferenceEquals(this, other)) return true;
+            return base.Equals(other) && title == other.title && path == other.path;
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (ReferenceEquals(null, obj)) return false;
+            if (ReferenceEquals(this, obj)) return true;
+            if (obj.GetType() != this.GetType()) return false;
+            return Equals((OverworldNode)obj);
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(base.GetHashCode(), title, path);
+        }
+
+        public static bool operator ==(OverworldNode left, OverworldNode right) { return Equals(left, right); }
+        public static bool operator !=(OverworldNode left, OverworldNode right) { return !Equals(left, right); }
 
         public class Adapter : IJsonAdapter<OverworldNode>
         {
