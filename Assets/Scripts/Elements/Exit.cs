@@ -23,6 +23,8 @@ namespace DefaultNamespace.Elements
                 data.animate.Add(node);
                 return data;
             });
+            SaveSystem.instance.Save();
+
             Time.timeScale = 0f;
             CompleteLevel().DontAwait();
         }
@@ -32,7 +34,6 @@ namespace DefaultNamespace.Elements
             RuntimeManager.PlayOneShot(soundEffect);
             await FindFirstObjectByType<CutsceneManager>().PlayExitCutscene();
             await TransitionController.LoadWithTransition(gameObject.scene, "Overworld");
-            SaveSystem.instance.Save();
         }
     }
 }

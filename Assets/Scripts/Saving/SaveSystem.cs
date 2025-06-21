@@ -41,7 +41,7 @@ namespace Saving
         {
             _eventRegistered = false;
             Application.wantsToQuit -= SaveOnQuit;
-            Save();
+            // Save();
             return true;
         }
 
@@ -69,6 +69,14 @@ namespace Saving
                     Debug.LogException(e);
                 }
             }
+
+            EnsureTheresDefaultSave();
+        }
+
+        private void EnsureTheresDefaultSave()
+        {
+            if(SaveData.Active == null)
+                SaveData.Active = defaultModel != null ? Instantiate(defaultModel) : ScriptableObject.CreateInstance<SaveData>();
             
             SaveData.Active.Modify(data =>
             {
@@ -84,6 +92,8 @@ namespace Saving
 
         public void Save()
         {
+            EnsureTheresDefaultSave();
+
             // unsafe
             // {
             //     using var stream = new UnsafeAppendBuffer(UnsafeUtility.SizeOf<SaveData.Data>(), UnsafeUtility.AlignOf<SaveData.Data>(), Allocator.Temp);
@@ -91,11 +101,10 @@ namespace Saving
             //     var array = (&stream)->ToBytesNBC();
             //     File.WriteAllBytes(SaveFilePath, array);
             // }
-            
-            File.WriteAllBytes(SaveFilePath, Encoding.UTF8.GetBytes(JsonSerialization.ToJson(SaveData.Active.data, new JsonSerializationParameters()
-            {
 
-            })));
+            var json = JsonSerialization.ToJson(SaveData.Active.data, new JsonSerializationParameters() { });
+            Debug.Log(json);
+            File.WriteAllBytes(SaveFilePath, Encoding.UTF8.GetBytes(json));
         }
     }
 }
