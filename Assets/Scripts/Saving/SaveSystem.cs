@@ -82,16 +82,12 @@ namespace Saving
             if(SaveData.Active == null)
                 SaveData.Active = defaultModel != null ? Instantiate(defaultModel) : ScriptableObject.CreateInstance<SaveData>();
             
-            SaveData.Active.Modify(data =>
+            //Add all default nodes
+            foreach (var node in defaultModel.data.revealedNodes)
             {
-                foreach (var node in defaultModel.data.revealedNodes)
-                {
-                    if(!data.revealedNodes.Contains(node))
-                        data.revealedNodes.Add(node);
-                }
-
-                return data;
-            });
+                if(!SaveData.Active.data.revealedNodes.Contains(node))
+                    SaveData.Active.data.revealedNodes.Add(node);
+            }
         }
 
         public void Save()

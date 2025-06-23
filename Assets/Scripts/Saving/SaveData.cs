@@ -4,6 +4,7 @@ using Overworld;
 using Unity.Properties;
 using UnityEngine;
 
+[assembly: GeneratePropertyBagsForAssembly]
 namespace Saving
 {
     [CreateAssetMenu]
@@ -16,9 +17,9 @@ namespace Saving
         [Serializable, GeneratePropertyBag]
         public class Data
         {
-            public OverworldNode lastVisitedNode;
-            public List<OverworldNode> revealedNodes = new ();
-            public List<OverworldNode> animate = new ();
+            public string lastVisitedNode;
+            public List<string> revealedNodes = new ();
+            public List<string> animate = new ();
         }
 
         public void Modify(Func<Data, Data> process) => data = process(data);

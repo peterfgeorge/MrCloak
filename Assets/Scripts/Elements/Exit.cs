@@ -16,13 +16,9 @@ namespace DefaultNamespace.Elements
         {
             if (!other.gameObject.TryGetComponent(out PlayerController player)) return;
             if (!player.foundKey) return;
-            SaveData.Active.Modify(data =>
-            {
-                data.revealedNodes.Add(node);
-                data.animate.Clear();
-                data.animate.Add(node);
-                return data;
-            });
+            SaveData.Active.data.revealedNodes.Add(node);
+            SaveData.Active.data.animate.Clear();
+            SaveData.Active.data.animate.Add(node);
             SaveSystem.instance.Save();
 
             Time.timeScale = 0f;
