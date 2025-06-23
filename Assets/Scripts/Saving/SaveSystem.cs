@@ -51,24 +51,28 @@ namespace Saving
                 Destroy(SaveData.Active);
             
             SaveData.Active = defaultModel != null ? Instantiate(defaultModel) : ScriptableObject.CreateInstance<SaveData>();
-            
-            // unsafe
+
+            if (PlayerPrefs.HasKey("mrcloak"))
             {
-                if (!File.Exists(SaveFilePath)) return;
-                var array = File.ReadAllBytes(SaveFilePath);
-                if (array.Length == 0) return;
-                try
-                {
-                    // var reader = new UnsafeAppendBuffer.Reader(UnsafeUtility.PinGCArrayAndGetDataAddress(array, out var gcHandle), array.Length);
-                    // SaveData.Active.data = BinarySerialization.FromBinary<SaveData.Data>(&reader);
-                    // UnsafeUtility.ReleaseGCObject(gcHandle);
-                    JsonSerialization.FromJsonOverride(new FileInfo(SaveFilePath), ref SaveData.Active.data);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogException(e);
-                }
+                JsonSerialization.FromJsonOverride(Encoding.UTF8.GetString(Convert.FromBase64String(PlayerPrefs.GetString("mrcloak"))), ref SaveData.Active.data);
             }
+            // unsafe
+            // {
+            //     if (!File.Exists(SaveFilePath)) return;
+            //     var array = File.ReadAllBytes(SaveFilePath);
+            //     if (array.Length == 0) return;
+            //     try
+            //     {
+            //         // var reader = new UnsafeAppendBuffer.Reader(UnsafeUtility.PinGCArrayAndGetDataAddress(array, out var gcHandle), array.Length);
+            //         // SaveData.Active.data = BinarySerialization.FromBinary<SaveData.Data>(&reader);
+            //         // UnsafeUtility.ReleaseGCObject(gcHandle);
+            //         JsonSerialization.FromJsonOverride(new FileInfo(SaveFilePath), ref SaveData.Active.data);
+            //     }
+            //     catch (Exception e)
+            //     {
+            //         Debug.LogException(e);
+            //     }
+            // }
 
             EnsureTheresDefaultSave();
         }
@@ -103,8 +107,10 @@ namespace Saving
             // }
 
             var json = JsonSerialization.ToJson(SaveData.Active.data, new JsonSerializationParameters() { });
-            Debug.Log(json);
-            File.WriteAllBytes(SaveFilePath, Encoding.UTF8.GetBytes(json));
+            // Debug.Log(json);
+            // File.WriteAllBytes(SaveFilePath, Encoding.UTF8.GetBytes(json));
+            PlayerPrefs.SetString("mrcloak", Convert.ToBase64String(Encoding.UTF8.GetBytes(json)));
+            PlayerPrefs.Save();
         }
     }
 }
