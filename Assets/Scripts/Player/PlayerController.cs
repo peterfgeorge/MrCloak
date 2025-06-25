@@ -46,6 +46,7 @@ public class PlayerController : MonoBehaviour
     public bool foundKey = false;
 
     private bool _wasInLight;
+    private bool guardsHaveBeenAlerted = false;
     
     void Start()
     {
@@ -82,26 +83,41 @@ public class PlayerController : MonoBehaviour
             lightFeedback.PlayFeedbacks();
         }
         _wasInLight = inLight;
-        
-        if(inLight) {
-            
-            // Check if any light is named "FlashlightGuy"
-            bool hasFlashlightGuy = _lights.Any(light => light.name == "FlashlightGuy");
 
-            // Increase timer with multiplier if FlashlightGuy is present
-            lightTimer += Time.deltaTime * (hasFlashlightGuy ? 2f : 1f);
-            
-            if (lightTimer > .75f)
+        if (inLight)
+        {
+
+            if ((lightTimer > .75f) && !guardsHaveBeenAlerted)
             {
                 //todo: add timer
                 LargeHenchman.AlertAllHenchmen(_lights);
+                guardsHaveBeenAlerted = true;
             }
-        } else if(_lights.Any(light => light.lightSourceType == LightSourceType.Flashlight)) {
+            else if(!guardsHaveBeenAlerted)
+            {
+                // Check if any light is named "FlashlightGuy"
+                bool hasFlashlightGuy = _lights.Any(light => light.name == "FlashlightGuy");
+
+                // Increase timer with multiplier if FlashlightGuy is present
+                lightTimer += Time.deltaTime * (hasFlashlightGuy ? 2f : 1f);
+            }
+            
+            if (lightTimer <= 0.75f && guardsHaveBeenAlerted)
+            {
+                // Reset the alert state if the light timer goes below threshold
+                guardsHaveBeenAlerted = false;
+            }
+        }
+        else if (_lights.Any(light => light.lightSourceType == LightSourceType.Flashlight))
+        {
             deathLightTimer += Time.deltaTime;
-            if(deathLightTimer > 0.1f) {
+            if (deathLightTimer > 0.1f)
+            {
                 GameOver().DontAwait();
             }
-        } else if (lightTimer > 0) {
+        }
+        else if (lightTimer > 0)
+        {
             lightTimer -= Time.deltaTime;
         }
 
