@@ -120,11 +120,6 @@ public class PlayerController : MonoBehaviour
             animator.SetFloat("XSpeed", Mathf.Abs(movement.x * moveSpeed));
             animator.SetFloat("YSpeed", Mathf.Abs(movement.y * moveSpeed));
 
-            if (movement.x < -0.1)
-                transform.eulerAngles = new Vector3(0, 180, 0);
-            else if (movement.x > 0.1)
-                transform.eulerAngles = Vector3.zero;
-
             if (movement.sqrMagnitude != 0)
             {
                 _footstepTimer -= Time.deltaTime;
@@ -152,6 +147,11 @@ public class PlayerController : MonoBehaviour
         float rate = (movement.sqrMagnitude > 0.01f) ? acceleration : deceleration;
 
         rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, rate * Time.fixedDeltaTime);
+
+        if (movement.x < -0.1)
+                transform.eulerAngles = new Vector3(0, 180, 0);
+        else if (movement.x > 0.1)
+            transform.eulerAngles = Vector3.zero;
     }
 
     private void StartRoll(InputAction.CallbackContext callbackContext)
