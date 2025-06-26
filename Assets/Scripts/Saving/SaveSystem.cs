@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using DefaultNamespace;
 using Unity.Collections;
@@ -12,10 +13,11 @@ using UnityEngine;
 
 namespace Saving
 {
+    [DefaultExecutionOrder(-1000)]
     public class SaveSystem : MonoBehaviour
     {
         public SaveData defaultModel;
-        private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "save.json");
+        private static string SaveFilePath => Path.Combine(Application.persistentDataPath, "save.bin");
         private static bool _eventRegistered;
 
         public static SaveSystem instance;
@@ -41,7 +43,7 @@ namespace Saving
         {
             _eventRegistered = false;
             Application.wantsToQuit -= SaveOnQuit;
-            // Save();
+            Save();
             return true;
         }
 
@@ -52,27 +54,30 @@ namespace Saving
             
             SaveData.Active = defaultModel != null ? Instantiate(defaultModel) : ScriptableObject.CreateInstance<SaveData>();
 
-            if (PlayerPrefs.HasKey("mrcloak"))
-            {
-                JsonSerialization.FromJsonOverride(Encoding.UTF8.GetString(Convert.FromBase64String(PlayerPrefs.GetString("mrcloak"))), ref SaveData.Active.data);
-            }
-            // unsafe
+            // if (PlayerPrefs.HasKey("mrcloak"))
             // {
-            //     if (!File.Exists(SaveFilePath)) return;
-            //     var array = File.ReadAllBytes(SaveFilePath);
-            //     if (array.Length == 0) return;
-            //     try
-            //     {
-            //         // var reader = new UnsafeAppendBuffer.Reader(UnsafeUtility.PinGCArrayAndGetDataAddress(array, out var gcHandle), array.Length);
-            //         // SaveData.Active.data = BinarySerialization.FromBinary<SaveData.Data>(&reader);
-            //         // UnsafeUtility.ReleaseGCObject(gcHandle);
-            //         JsonSerialization.FromJsonOverride(new FileInfo(SaveFilePath), ref SaveData.Active.data);
-            //     }
-            //     catch (Exception e)
-            //     {
-            //         Debug.LogException(e);
-            //     }
+            //     JsonSerialization.FromJsonOverride(Encoding.UTF8.GetString(Convert.FromBase64String(PlayerPrefs.GetString("mrcloak"))), ref SaveData.Active.data);
             // }
+            unsafe
+            {
+                if (File.Exists(SaveFilePath))
+                {
+                    var array = File.ReadAllBytes(SaveFilePath);
+                    if (array.Length == 0) return;
+                    try
+                    {
+                        var reader = new UnsafeAppendBuffer.Reader(UnsafeUtility.PinGCArrayAndGetDataAddress(array, out var gcHandle), array.Length);
+                        var wrapper = BinarySerialization.FromBinary<DataWrapper>(&reader);
+                        SaveData.Active.data = wrapper.data;
+                        SaveData.Active.settings = wrapper.settings;
+                        UnsafeUtility.ReleaseGCObject(gcHandle);
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogException(e);
+                    }
+                }
+            }
 
             EnsureTheresDefaultSave();
         }
@@ -90,23 +95,31 @@ namespace Saving
             }
         }
 
-        public void Save()
+        public void Save(bool auto = true)
         {
+            SaveData.Active.data.isPlayerSavedData |= !auto;
             EnsureTheresDefaultSave();
 
-            // unsafe
-            // {
-            //     using var stream = new UnsafeAppendBuffer(UnsafeUtility.SizeOf<SaveData.Data>(), UnsafeUtility.AlignOf<SaveData.Data>(), Allocator.Temp);
-            //     BinarySerialization.ToBinary(&stream, SaveData.Active.data);
-            //     var array = (&stream)->ToBytesNBC();
-            //     File.WriteAllBytes(SaveFilePath, array);
-            // }
+            unsafe
+            {
+                using var stream = new UnsafeAppendBuffer(Marshal.SizeOf<DataWrapper>(), UnsafeUtility.AlignOf<DataWrapper>(), Allocator.Temp);
+                BinarySerialization.ToBinary(&stream, new DataWrapper(SaveData.Active.data, SaveData.Active.settings));
+                var array = (&stream)->ToBytesNBC();
+                File.WriteAllBytes(SaveFilePath, array);
+            }
 
-            var json = JsonSerialization.ToJson(SaveData.Active.data, new JsonSerializationParameters() { });
+            // var json = JsonSerialization.ToJson(SaveData.Active.data, new JsonSerializationParameters() { });
             // Debug.Log(json);
             // File.WriteAllBytes(SaveFilePath, Encoding.UTF8.GetBytes(json));
-            PlayerPrefs.SetString("mrcloak", Convert.ToBase64String(Encoding.UTF8.GetBytes(json)));
-            PlayerPrefs.Save();
+            // PlayerPrefs.SetString("mrcloak", Convert.ToBase64String(Encoding.UTF8.GetBytes(json)));
+            // PlayerPrefs.Save();
+        }
+
+        public static void NewGame()
+        {
+            if (instance == null) throw new Exception("SaveSystem is not present");
+            Destroy(SaveData.Active);
+            SaveData.Active = instance.defaultModel != null ? Instantiate(instance.defaultModel) : ScriptableObject.CreateInstance<SaveData>();
         }
     }
 }

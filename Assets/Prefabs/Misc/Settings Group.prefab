@@ -289,14 +289,14 @@ PrefabInstance:
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 8289399889135054106}
+      objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: UpdateVolume
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -336,7 +336,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8289399889135054106}
+      addedObject: {fileID: 590667886760519594}
   m_SourcePrefab: {fileID: 100100000, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
 --- !u!224 &2673746925282046982 stripped
 RectTransform:
@@ -348,7 +348,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
   m_PrefabInstance: {fileID: 937862970642777668}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8289399889135054106
+--- !u!114 &590667886760519594
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -357,18 +357,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6585054138396629905}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 487bb7f14f728c74ca3bfc0020509b6b, type: 3}
+  m_Script: {fileID: 11500000, guid: 607bff83a98b4a80a25cfec1f46c2c00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Track: 3
-  MinVolume: 0
-  MaxVolume: 1
-  Mode: 1
-  ChangeModeOnTrackFade: 1
-  ChangeModeOnMute: 1
-  ChangeModeOnUnmute: 1
-  ChangeModeOnTrackVolumeChange: 0
-  ModeSwitchBufferTime: 0.1
+  vcaPath: vca:/Master
 --- !u!1001 &1184874846673663177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -472,14 +464,14 @@ PrefabInstance:
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 267403802667696773}
+      objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: UpdateVolume
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -519,7 +511,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 267403802667696773}
+      addedObject: {fileID: 1161572004299355147}
   m_SourcePrefab: {fileID: 100100000, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
 --- !u!224 &4064919414717941387 stripped
 RectTransform:
@@ -531,7 +523,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
   m_PrefabInstance: {fileID: 1184874846673663177}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &267403802667696773
+--- !u!114 &1161572004299355147
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -540,18 +532,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5048746132414949660}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 487bb7f14f728c74ca3bfc0020509b6b, type: 3}
+  m_Script: {fileID: 11500000, guid: 607bff83a98b4a80a25cfec1f46c2c00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Track: 0
-  MinVolume: 0
-  MaxVolume: 1
-  Mode: 1
-  ChangeModeOnTrackFade: 1
-  ChangeModeOnMute: 1
-  ChangeModeOnUnmute: 1
-  ChangeModeOnTrackVolumeChange: 0
-  ModeSwitchBufferTime: 0.1
+  vcaPath: vca:/SFX
 --- !u!1001 &1442936621702518502
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -678,6 +662,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8714e62e003f4802994ad59b738777d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  clickSfx:
+    Guid:
+      Data1: 1619130720
+      Data2: 1167797858
+      Data3: -2075861596
+      Data4: 379971495
+    Path: event:/UI/UI Click Sad
   isSettings: 1
   mainMenu: {fileID: 0}
   settingsMenu: {fileID: 2706561125293043067}
@@ -784,14 +775,14 @@ PrefabInstance:
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1697585834703361345}
+      objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: UpdateVolume
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -831,7 +822,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1697585834703361345}
+      addedObject: {fileID: 9216461763241683779}
   m_SourcePrefab: {fileID: 100100000, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
 --- !u!224 &1415932378455900868 stripped
 RectTransform:
@@ -843,7 +834,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
   m_PrefabInstance: {fileID: 4305051129777746054}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1697585834703361345
+--- !u!114 &9216461763241683779
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -852,18 +843,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 7917230902943739219}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 487bb7f14f728c74ca3bfc0020509b6b, type: 3}
+  m_Script: {fileID: 11500000, guid: 607bff83a98b4a80a25cfec1f46c2c00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Track: 1
-  MinVolume: 0
-  MaxVolume: 1
-  Mode: 1
-  ChangeModeOnTrackFade: 1
-  ChangeModeOnMute: 1
-  ChangeModeOnUnmute: 1
-  ChangeModeOnTrackVolumeChange: 0
-  ModeSwitchBufferTime: 0.1
+  vcaPath: vca:/Music
 --- !u!1001 &8997963928865415256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -967,14 +950,14 @@ PrefabInstance:
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 388174726635663864}
+      objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: UpdateVolume
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6686278830224036050, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1014,14 +997,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 388174726635663864}
+      addedObject: {fileID: 3276109610510320907}
   m_SourcePrefab: {fileID: 100100000, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
 --- !u!1 &3079910446727314829 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6224320750220680661, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}
   m_PrefabInstance: {fileID: 8997963928865415256}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &388174726635663864
+--- !u!114 &3276109610510320907
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1030,18 +1013,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3079910446727314829}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 487bb7f14f728c74ca3bfc0020509b6b, type: 3}
+  m_Script: {fileID: 11500000, guid: 607bff83a98b4a80a25cfec1f46c2c00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Track: 2
-  MinVolume: 0
-  MaxVolume: 1
-  Mode: 1
-  ChangeModeOnTrackFade: 1
-  ChangeModeOnMute: 1
-  ChangeModeOnUnmute: 1
-  ChangeModeOnTrackVolumeChange: 0
-  ModeSwitchBufferTime: 0.1
+  vcaPath: vca:/UI
 --- !u!224 &6109074945358189082 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2889336025448804930, guid: 3faf8e3fd5d1a054e831a35150dab58e, type: 3}

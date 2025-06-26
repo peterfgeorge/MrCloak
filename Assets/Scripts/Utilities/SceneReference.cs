@@ -59,7 +59,7 @@ namespace Utilities
                             addressableScenesReloading.TryAdd(loadedScene, reloadFunc);
                         };
                     } else {
-                        var handleScene = SceneManager.LoadSceneAsync(_path);
+                        var handleScene = SceneManager.LoadSceneAsync(_path, LoadSceneMode.Additive);
                         IsDone = () => handleScene.isDone;
                         GetProgress = () => handleScene.progress;
                         handleScene.completed += _ => loadedScene = SceneManager.GetSceneAt(SceneManager.sceneCount - 1);
@@ -67,7 +67,7 @@ namespace Utilities
 
                     break;
                 case SceneReferenceMode.Path:
-                    var handlePath = SceneManager.LoadSceneAsync(_path);
+                    var handlePath = SceneManager.LoadSceneAsync(_path, LoadSceneMode.Additive);
                     IsDone = () => handlePath.isDone;
                     GetProgress = () => handlePath.progress;
                     handlePath.completed += _ => loadedScene = SceneManager.GetSceneAt(SceneManager.sceneCount - 1);

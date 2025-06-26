@@ -31,6 +31,7 @@ namespace DefaultNamespace
         public float progress;
         public float fadeProgress;
         private float _animatedProgress;
+        private static bool _disable;
         private static SemaphoreSlim _semaphore;
         private Material _materialCopy;
         
@@ -108,6 +109,8 @@ namespace DefaultNamespace
 
         public static async Awaitable LoadWithTransition(LoadedScene currentScene, SceneReference nextScene, string transitionKey = "Transition")
         {
+            if(_disable) return;
+            _disable = true;
             //Load transition scene if not loaded
             if(!Instances.ContainsKey(transitionKey))
                 await SceneManager.LoadSceneAsync(transitionKey, LoadSceneMode.Additive);
@@ -115,9 +118,6 @@ namespace DefaultNamespace
             //Wait for Transition Controller to be valid
             await AwaitableExtensions.WaitUntil(() => instance != null, cancellationToken: new CancellationTokenSource(1000).Token);
             //Wait for any existing transitions
-            await Awaitable.BackgroundThreadAsync();
-            await _semaphore.WaitAsync();
-            await Awaitable.MainThreadAsync();
             
             await instance.ShowTransition();
             await currentScene.Unload();
@@ -145,7 +145,7 @@ namespace DefaultNamespace
 
             instance.camera.gameObject.SetActive(false);
             await instance.HideTransition();
-            _semaphore.Release();
+            _disable = false;
         }
 
         private static async Awaitable WatchProgress(TransitionController instance, Func<float> progressGetter, Func<bool> doneGetter)

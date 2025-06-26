@@ -185,7 +185,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4834748118129515427}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 65a7e65836ac4da9bf0e373fa4e627f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -220,6 +220,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  selectSfx:
+    Guid:
+      Data1: -1242925840
+      Data2: 1274566416
+      Data3: -1218672976
+      Data4: -1902777458
+    Path: event:/UI/UI Select
 --- !u!1 &7094505129317038220
 GameObject:
   m_ObjectHideFlags: 0

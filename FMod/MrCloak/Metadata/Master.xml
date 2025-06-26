@@ -1,9 +1,12 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.02.00">
 	<object class="MixerMaster" id="{40bb23d1-5008-40a1-bda2-7f35347087b4}">
 		<property name="name">
 			<value>Master Bus</value>
 		</property>
+		<relationship name="masters">
+			<destination>{bc800c56-996a-44ed-81d2-864d5be83574}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{f9394299-6bd7-43c8-b473-850889c1c854}</destination>
 		</relationship>

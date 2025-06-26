@@ -1,4 +1,5 @@
 ﻿using DefaultNamespace;
+using Saving;
 using Utilities;
 
 namespace UI
@@ -9,6 +10,7 @@ namespace UI
         
         public override void ClickHandler()
         {
+            SaveSystem.NewGame();
             TransitionController.LoadWithTransition(gameObject.scene, overworld).DontAwait();
         }
     }

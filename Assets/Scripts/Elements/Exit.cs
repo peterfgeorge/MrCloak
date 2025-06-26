@@ -19,10 +19,12 @@ namespace DefaultNamespace.Elements
             SaveData.Active.data.revealedNodes.Add(node);
             SaveData.Active.data.animate.Clear();
             SaveData.Active.data.animate.Add(node);
-            SaveSystem.instance.Save();
+            SaveSystem.instance.Save(false);
 
             Time.timeScale = 0f;
             CompleteLevel().DontAwait();
+            if(SteamIntegration.Instance != null)
+                SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");
         }
 
         public async Awaitable CompleteLevel()
