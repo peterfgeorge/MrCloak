@@ -95,10 +95,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 0.5, y: 0.5, z: 0.5}
-    AngularDampingMode: 0
-    RotationDamping: {x: 1, y: 1, z: 1}
-    QuaternionDamping: 1
+    PositionDamping: {x: 0.5, y: 0.5, z: 0}
+    AngularDampingMode: 1
+    RotationDamping: {x: 0, y: 0, z: 0}
+    QuaternionDamping: 0
   FollowOffset: {x: 0, y: 0, z: -10}
 --- !u!114 &5426155605443729451
 MonoBehaviour:
