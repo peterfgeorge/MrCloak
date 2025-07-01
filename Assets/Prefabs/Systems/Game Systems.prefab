@@ -133,8 +133,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Close
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3519c245dc3127a4ca89c4a8aa4cf94f, type: 2}
-  m_sharedMaterial: {fileID: 8426220287316878878, guid: 3519c245dc3127a4ca89c4a8aa4cf94f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3f3a8f08958695f4fb2e345edb7a32e2, type: 2}
+  m_sharedMaterial: {fileID: -3093785034206541417, guid: 3f3a8f08958695f4fb2e345edb7a32e2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1686,7 +1686,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &6675572305966924614
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2112,8 +2112,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 16}
-  m_SizeDelta: {x: -64, y: -96}
+  m_AnchoredPosition: {x: 8, y: 8}
+  m_SizeDelta: {x: -80, y: -112}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1041132571061788734
 CanvasRenderer:
@@ -2143,20 +2143,21 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ' Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam sed accumsan
-    ante, ut varius libero. Nulla ac commodo enim, at dapibus diam. Praesent lacinia
-    lobortis placerat. Interdum et malesuada fames ac ante ipsum primis in faucibus.
-    Maecenas non diam et nunc ultrices vehicula et non ligula. In hac habitasse platea
-    dictumst. Etiam orci leo, sollicitudin id imperdiet hendrerit, consequat at ipsum.'
+  m_text: 'I''ve counted at least two doors to the left, could there be more on the
+    right?
+
+
+    I''ll need to come back here at some point to map out where the
+    rest of these paths lead...'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3519c245dc3127a4ca89c4a8aa4cf94f, type: 2}
-  m_sharedMaterial: {fileID: 8426220287316878878, guid: 3519c245dc3127a4ca89c4a8aa4cf94f, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
+  m_sharedMaterial: {fileID: -3136661198727226977, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4279972428
   m_fontColor: {r: 0.29803923, g: 0.19607843, b: 0.105882354, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2181,7 +2182,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 8
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -2215,7 +2216,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &8810820319557257
@@ -2438,18 +2439,6 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: NoteUI, SimplicityJam.Main
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
