@@ -1006,6 +1006,26 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9100000, guid: 92cd5dffa6aef1f40a6f0256b78b4689, type: 2}
     - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Size.x
+      value: 0.19882655
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Size.y
+      value: 0.118468605
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.014923719
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.09473518
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
+      propertyPath: m_Direction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4326059345080289101, guid: 21a13c8027329f04881a37e7e783d500, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
       value: 1856
       objectReference: {fileID: 0}

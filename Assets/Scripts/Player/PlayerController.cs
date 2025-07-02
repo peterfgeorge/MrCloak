@@ -202,10 +202,6 @@ public class PlayerController : MonoBehaviour
             foundKey = true;
             Debug.Log("Found Key!");
         }
-        else if (collision.gameObject.TryGetComponent(out NoteTrigger note))
-        {
-            note.ShowNote();
-        }
     }
     
     private async Awaitable GameOver()
