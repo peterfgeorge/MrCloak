@@ -147,9 +147,50 @@ public class LightRotation : MonoBehaviour
 
     private void LateUpdate()
     {
-        while (currentAngle < 0)
-            currentAngle += 360;
-        currentAngle %= 360;
-        lighthouseGraphicAnimator.Play("Rotation", 0, Mathf.Clamp01(Mathf.Repeat((450 - currentAngle) / 180f, 2f)));
+        Transform rotationPoint = transform.Find("RotationPoint");
+        if (rotationPoint == null)
+        {
+            Debug.LogWarning("Rotation Point not found");
+            return;
+        }
+
+        float angle = rotationPoint.eulerAngles.z;
+        Debug.Log($"Current Angle: {angle}");
+    
+        float normalizedTime;
+
+        if (65f <= angle && angle < 100f)
+        {
+            Debug.Log("Angle in range 65-100");
+            normalizedTime = FrameToNormalizedTime(2);
+        }
+        else if (45f <= angle && angle < 65f)
+        {
+            normalizedTime = FrameToNormalizedTime(4);
+        }
+        else if ((-1f <= angle && angle < 45f) || (316f <= angle && angle <= 360f))
+        {
+            normalizedTime = FrameToNormalizedTime(5);
+        }
+        else if (295f <= angle && angle < 316f)
+        {
+            normalizedTime = FrameToNormalizedTime(6);
+        }
+        else if (265f <= angle && angle < 295f)
+        {
+            normalizedTime = FrameToNormalizedTime(8);
+        }
+        else
+        {
+            normalizedTime = FrameToNormalizedTime(1);
+        }
+        Debug.Log($"Normalized Time: {normalizedTime}");
+        lighthouseGraphicAnimator.Play("Rotation", 0, normalizedTime);
+    }
+
+    // Converts a frame number to a normalized time value for the animation (0.0 to 1.0)
+    private float FrameToNormalizedTime(int logicalFrame)
+    {
+        return logicalFrame / 10f;
     }
 }
