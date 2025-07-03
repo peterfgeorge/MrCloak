@@ -133,7 +133,6 @@ public class Wizard : MonoBehaviour
         // Debug.Log("Shooting Up!");
         if (shootDelay > 0)
         {
-            Debug.Log("We in here");
             rb = GetComponent<Rigidbody2D>();
             FreezeCharacter();
             StartCoroutine(UnfreezeAfterShootDelay());
