@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Utilities;
 
@@ -7,50 +9,57 @@ public class Turret : MonoBehaviour
 {
     public enum FrameOption
     {
-        Up = 0,
-        UpRight = 60,
-        Right = 90,
-        DownRight = 120,
-        Down = 180,
-        DownLeft = 240,
-        Left = 270,
-        UpLeft = 300,
+        Up,
+        UpRight,
+        Right,
+        DownRight,
+        Down,
+        DownLeft,
+        Left,
+        UpLeft,
     }
 
     public PrefabPool<LightProjectile> bullet;
-    private Transform shootPoint;
-    public Sprite[] spriteFrames;
+    public Transform shootPoint;
     public FrameOption selectedFrame;
+    public Vector2 shootingPointOffset = new Vector2(0, 0);
+    public Vector2 shootingPointAnchorOffset = new Vector2(0, 0);
+    [Range(0, 360), Unit(Units.Degree)]
+    public float shootingAngle = 0;
+    public float testRadius = .5f;
     private SpriteRenderer spriteRenderer;
     public float shootDelay;
     public float startDelay;
     public int numberOfBounces;
     public float bulletSpeed;
+    private ContactFilter2D _filter;
     private Animator _animator;
     
+    [RequiredListLength(MinLength = 1)]
     public List<LargeHenchman> henchmenList = new ();
+    private RaycastHit2D[] _debugHitResults = new RaycastHit2D[1];
+
+    private void OnValidate()
+    {
+        henchmenList.RemoveAll(henchmen => henchmen == null);
+        shootPoint.localPosition = shootingPointOffset + 
+                                   (Vector2)(Quaternion.Euler(0, 0, -shootingAngle) * shootingPointAnchorOffset);
+    }
+
     private void Start()
     {
         spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
-        shootPoint = transform.Find("ShootPoint");
-        ApplyFrame();
         _animator = GetComponent<Animator>();
-        _animator.SetInteger("animationNum", ToIndex(selectedFrame));
-        // transform.eulerAngles = new Vector3(0, 0, (int)selectedFrame > 180 ? 180 : 0);
-        spriteRenderer.flipX = (int)selectedFrame > 180;
-        var shootPointPosition = shootPoint.localPosition;
-        if ((int)selectedFrame > 180)
-            shootPointPosition.x = -shootPointPosition.x;
-        shootPoint.localPosition = shootPointPosition;
+        ApplyFrame();
     }
     
     private void ApplyFrame()
     {
-        int index = ToIndex(selectedFrame);
-        if (spriteFrames != null && spriteFrames.Length > index)
-        {
-            spriteRenderer.sprite = spriteFrames[index];
-        }
+        var normalizedTime = (((360f + shootingAngle + 22.5f) % 360f) / 360f);
+        Debug.Log(normalizedTime);
+        _animator.Play("Turret", 0, normalizedTime);
+        shootPoint.localPosition = shootingPointOffset + 
+                                   (Vector2)(Quaternion.Euler(0, 0, -shootingAngle) * shootingPointAnchorOffset);
     }
 
     private int ToIndex(FrameOption frame)
@@ -69,19 +78,51 @@ public class Turret : MonoBehaviour
         };
     }
     
-    public void ShootBullet() {
+    public void ShootBullet()
+    {
+        ApplyFrame();
         var bullet = this.bullet.Get();
         bullet.Item.transform.SetPositionAndRotation(shootPoint.position, shootPoint.rotation);
         var bulletScript = bullet.Item;
         bulletScript.speed = bulletSpeed;
         bulletScript.numberOfBounces = numberOfBounces;
         bullet.Item.poolEntry = bullet;
-        var rad = (int)selectedFrame * Mathf.Deg2Rad;
+        var rad = shootingAngle * Mathf.Deg2Rad;
         var velocity = new Vector2(Mathf.Sin(rad) * bulletSpeed, Mathf.Cos(rad) * bulletSpeed);
         bulletScript.SetVelocity(velocity);
-        
-        foreach(var henchman in henchmenList) {
+     
+        foreach(var henchman in henchmenList) { 
             henchman.lights.Add(bullet.Item.GetComponent<LightDetection>());
         }
+    }
+
+    public void OnDrawGizmosSelected()
+    {
+        if(!_filter.useLayerMask){
+            _filter = new()
+            {
+                useLayerMask = true,
+                layerMask = LayerMask.GetMask("Walls")
+            };
+        }
+        if (shootPoint == null) return;
+        var bounces = 0;
+        var point = shootPoint.position;
+        var rad = shootingAngle * Mathf.Deg2Rad;
+        var direction = new Vector2(Mathf.Sin(rad), Mathf.Cos(rad));
+        RaycastHit2D hit;
+        do
+        {
+            if (Physics2D.CircleCast(point, testRadius, direction, _filter, _debugHitResults, 30f) > 0)
+            {
+                var origin = point;
+                hit = _debugHitResults.First();
+                point = (Vector2)point + direction * (hit.distance - testRadius);
+                Gizmos.DrawLine(origin, point);
+                direction = Vector2.Reflect(direction, hit.normal);
+            }
+            else break;
+            bounces++;
+        } while (bounces < numberOfBounces && hit.collider != null);
     }
 }

@@ -5,6 +5,8 @@ using System.Collections;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using DefaultNamespace.EventBus;
+using Events;
 using FMODUnity;
 using UnityEngine.AI;
 using Pathfinding;
@@ -42,6 +44,7 @@ public class LargeHenchman : MonoBehaviour
         target = GameObject.FindWithTag("Player").transform;
         startingPosition = transform.parent.position;
         tempTarget = new GameObject("TempTarget");
+        EventBinding<ProjectileHitEvent>.Create(AlertAllHenchmen).Bind(this);
     }
 
     void Start() {
@@ -189,6 +192,7 @@ public class LargeHenchman : MonoBehaviour
             Debug.Log($"{gameObject.name} decided not to chase, as the target was too far ({distance} / {range})");
     }
 
+    public static void AlertAllHenchmen(ProjectileHitEvent @event) => AlertAllHenchmen(null, @event._alertRange);
     public static void AlertAllHenchmen(LightDetection light, float range)
     {
         foreach (var henchman in Henchmen)

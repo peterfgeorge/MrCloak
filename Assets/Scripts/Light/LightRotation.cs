@@ -1,4 +1,5 @@
 using System;
+using Saving;
 using UnityEngine;
 
 public class LightRotation : MonoBehaviour
@@ -156,34 +157,17 @@ public class LightRotation : MonoBehaviour
 
         float angle = rotationPoint.eulerAngles.z;
         // Debug.Log($"Current Angle: {angle}");
-    
-        float normalizedTime;
 
-        if (65f <= angle && angle < 100f)
+        float normalizedTime = angle switch
         {
-            // Debug.Log("Angle in range 65-100");
-            normalizedTime = FrameToNormalizedTime(2);
-        }
-        else if (45f <= angle && angle < 65f)
-        {
-            normalizedTime = FrameToNormalizedTime(4);
-        }
-        else if ((-1f <= angle && angle < 45f) || (316f <= angle && angle <= 360f))
-        {
-            normalizedTime = FrameToNormalizedTime(5);
-        }
-        else if (295f <= angle && angle < 316f)
-        {
-            normalizedTime = FrameToNormalizedTime(6);
-        }
-        else if (265f <= angle && angle < 295f)
-        {
-            normalizedTime = FrameToNormalizedTime(8);
-        }
-        else
-        {
-            normalizedTime = FrameToNormalizedTime(1);
-        }
+            >= 65f and < 100f => FrameToNormalizedTime(2),
+            >= 45f and < 65f => FrameToNormalizedTime(4),
+            >= -1f and < 45f or >= 316f and <= 360f => FrameToNormalizedTime(5),
+            >= 295f and < 316f => FrameToNormalizedTime(6),
+            >= 265f and < 295f => FrameToNormalizedTime(8),
+            _ => FrameToNormalizedTime(1)
+        };
+        
         // Debug.Log($"Normalized Time: {normalizedTime}");
         lighthouseGraphicAnimator.Play("Rotation", 0, normalizedTime);
     }

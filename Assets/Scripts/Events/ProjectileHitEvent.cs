@@ -4,7 +4,7 @@ namespace Events
 {
     public class ProjectileHitEvent : IEvent
     {
-        private readonly float _alertRange;
+        public readonly float _alertRange;
 
         public ProjectileHitEvent(float alertRange)
         {

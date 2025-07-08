@@ -1,9 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DefaultNamespace.EventBus;
+using Events;
 using FMOD;
 using FMOD.Studio;
 using FMODUnity;
+using Saving;
 using UnityEngine;
 
 public class Fireball : MonoBehaviour
@@ -63,6 +66,12 @@ public class Fireball : MonoBehaviour
     void OnCollisionEnter2D(Collision2D collision)
     {
         // Debug.Log(collision.gameObject.name);
+
+        if (collision.gameObject.TryGetComponent(out PlayerController player))
+        {
+            EventBus<FireballHitEvent>.Publish(new FireballHitEvent(20));
+        }
+        
         RuntimeManager.PlayOneShot(deathSfx, transform.position);
         Destroy(gameObject);
         
