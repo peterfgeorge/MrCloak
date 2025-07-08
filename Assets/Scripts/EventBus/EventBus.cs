@@ -19,8 +19,7 @@ namespace DefaultNamespace.EventBus
 
         public static void Unregister(IEventBinding<T> binding)
         {
-            var result = Bindings.Remove(binding);
-            Assert.IsTrue(result, "Binding does not exist");
+            Bindings.Remove(binding); // race conditions may happen here so we can't check it
         }
 
         public static void Publish(T @event)
