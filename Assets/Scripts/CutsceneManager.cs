@@ -7,6 +7,7 @@ public class CutsceneManager : MonoBehaviour
     public Image blackFadeImage;
     public Image whiteFlashImage;
     public Image gameOverCutsceneImage;
+    public Image gameOverCutsceneImageInverted;
     public Image exitCutsceneImage;
 
     public Sprite frame1;
@@ -17,12 +18,14 @@ public class CutsceneManager : MonoBehaviour
     {
         Time.timeScale = 0f; // Pause game time
         gameOverCutsceneImage.gameObject.SetActive(true);
+        gameOverCutsceneImageInverted.gameObject.SetActive(true);
         blackFadeImage.gameObject.SetActive(true);
         whiteFlashImage.gameObject.SetActive(true);
 
         // Set everything to black first
         SetAlpha(blackFadeImage, 1f);
         SetAlpha(gameOverCutsceneImage, 1f);
+        SetAlpha(gameOverCutsceneImageInverted, 0f);
         SetAlpha(whiteFlashImage, 0f);
 
         // yield return WaitRealtime(0.5f); // Hold black screen
@@ -36,6 +39,13 @@ public class CutsceneManager : MonoBehaviour
         // Flash white
         await FadeImage(whiteFlashImage, 0f, 1f, 0.25f);
         gameOverCutsceneImage.sprite = frame2;
+        SetAlpha(gameOverCutsceneImage, 0f);
+        SetAlpha(gameOverCutsceneImageInverted, 1f);
+        gameOverCutsceneImageInverted.sprite = frame2;
+        await WaitRealtime(.25f);
+        SetAlpha(gameOverCutsceneImageInverted, 0f);
+        SetAlpha(gameOverCutsceneImage, 1f);
+        
         await FadeImage(whiteFlashImage, 1f, 0f, 0.25f);
 
         // Fade to black
@@ -47,6 +57,7 @@ public class CutsceneManager : MonoBehaviour
         // blackFadeImage.gameObject.SetActive(false);
         whiteFlashImage.gameObject.SetActive(false);
         gameOverCutsceneImage.gameObject.SetActive(false);
+        gameOverCutsceneImageInverted.gameObject.SetActive(false);
     }
 
     public async Awaitable PlayExitCutscene()

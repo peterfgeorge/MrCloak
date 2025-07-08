@@ -24,6 +24,7 @@ namespace DefaultNamespace
         public Image targetForMaterial;
         public Material targetMaterial;
         public Image progressBar;
+        public Image progressBarDecor;
         public CanvasGroup group;
         public TypewriterByCharacter levelNameTypewriter;
         public float duration = 1;
@@ -39,8 +40,11 @@ namespace DefaultNamespace
         
         private void OnEnable()
         {
+            if (_semaphore == null)
+                _disable = false;
             Instances.Add(gameObject.scene.name, this);
             _semaphore = new(1, 1);
+            CheckMaterial();
         }
 
         private void OnDisable()
@@ -51,8 +55,16 @@ namespace DefaultNamespace
 
         private void Update()
         {
-            _animatedProgress = Mathf.Lerp(_animatedProgress, progress, Time.unscaledDeltaTime * speed);
+            _animatedProgress = Mathf.MoveTowards(_animatedProgress, progress, Time.unscaledDeltaTime * speed);
             progressBar.fillAmount = _animatedProgress;
+            if (progressBarDecor != null)
+            {
+                var rectTransform = progressBarDecor.rectTransform;
+
+                rectTransform.anchorMin = new Vector2(_animatedProgress, 0);
+                rectTransform.anchorMax = new Vector2(_animatedProgress, 0);
+                rectTransform.anchoredPosition = new Vector2(8, 0);
+            }
         }
 
         private async Awaitable ShowTransition()
@@ -88,24 +100,27 @@ namespace DefaultNamespace
         private async Awaitable HideTransition()
         {
             CheckMaterial();
+            await AwaitableExtensions.Delay(150);
             ReportProgress(1);
-            await AwaitableExtensions.Delay(250);
-            if (levelNameTypewriter != null)
-            {
-                levelNameTypewriter.StartDisappearingText();
-                await AwaitableExtensions.Delay(500);
-            }
 
+            await AwaitableExtensions.WaitUntil(() => _animatedProgress >= 1, CancellationToken.None);
+            
             while (fadeProgress >= 0)
             {
                 fadeProgress -= Time.unscaledDeltaTime / duration;
                 _materialCopy.SetFloat("_Progress", 1f - fadeProgress);
                 await Awaitable.NextFrameAsync();
             }
+            if (levelNameTypewriter != null)
+            {
+                levelNameTypewriter.StartDisappearingText();
+                await AwaitableExtensions.Delay(500);
+            }
+            ReportProgress(1);
             await group.DOFade(0f, 0.2f);
         }
 
-        public void ReportProgress(float progress) => this.progress = progress;
+        public void ReportProgress(float progress) => this.progress = Mathf.Max(progress, this.progress);
 
         public static async Awaitable LoadWithTransition(LoadedScene currentScene, SceneReference nextScene, string transitionKey = "Transition")
         {

@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using DefaultNamespace.Enemies;
+using DefaultNamespace.EventBus;
+using Events;
 using FMOD;
 using FMOD.Studio;
 using FMODUnity;
@@ -93,6 +96,10 @@ public class LightBullet : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        //todo: Cleanup this code
+        //todo: Extract debug, put behind toggle
+        //todo: Make fireball event
+        //todo: Revert revert of object pooling
         // Check if the object we hit is on the Player layer
         if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
         {
@@ -104,7 +111,9 @@ public class LightBullet : MonoBehaviour
             //     henchman.chasing = true;
             // }
             
-            LargeHenchman.AlertAllHenchmen(GetComponent<LightDetection>(), alertRange);
+            // LargeHenchman.AlertAllHenchmen(GetComponent<LightDetection>(), alertRange);
+            EventBus<LightBulletHitEvent>.Publish(new LightBulletHitEvent(alertRange));
+            
             return;
         }
 

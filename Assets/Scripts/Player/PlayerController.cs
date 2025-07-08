@@ -211,7 +211,6 @@ public class PlayerController : MonoBehaviour
         deathFeedback.PlayFeedbacks();
         await FindFirstObjectByType<CutsceneManager>().PlayGameOverCutscene();
         await AwaitableExtensions.Delay(1000);
-        Debug.Log("Game Over!");
         await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);
     }
 

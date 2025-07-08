@@ -150,18 +150,18 @@ public class LightRotation : MonoBehaviour
         Transform rotationPoint = transform.Find("RotationPoint");
         if (rotationPoint == null)
         {
-            Debug.LogWarning("Rotation Point not found");
+            // Debug.LogWarning("Rotation Point not found");
             return;
         }
 
         float angle = rotationPoint.eulerAngles.z;
-        Debug.Log($"Current Angle: {angle}");
+        // Debug.Log($"Current Angle: {angle}");
     
         float normalizedTime;
 
         if (65f <= angle && angle < 100f)
         {
-            Debug.Log("Angle in range 65-100");
+            // Debug.Log("Angle in range 65-100");
             normalizedTime = FrameToNormalizedTime(2);
         }
         else if (45f <= angle && angle < 65f)
@@ -184,7 +184,7 @@ public class LightRotation : MonoBehaviour
         {
             normalizedTime = FrameToNormalizedTime(1);
         }
-        Debug.Log($"Normalized Time: {normalizedTime}");
+        // Debug.Log($"Normalized Time: {normalizedTime}");
         lighthouseGraphicAnimator.Play("Rotation", 0, normalizedTime);
     }
 

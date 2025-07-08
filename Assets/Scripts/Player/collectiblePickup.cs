@@ -1,7 +1,9 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class collectiblePickup : MonoBehaviour
 {
@@ -19,6 +21,11 @@ public class collectiblePickup : MonoBehaviour
 
     private void Start()
     {
+        //todo: Refactor for singleton usage
+        //todo: Migrate to new input system
+        //todo: Player should handle interaction trigger & range filtering
+        //todo: Possibly create game settings scriptable object that handles animation speeds
+        
         GameObject gameSystems = GameObject.Find("Game Systems");
         Transform interactGroup = gameSystems.transform.Find("Canvas/Interact Group");
         promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
@@ -34,7 +41,7 @@ public class collectiblePickup : MonoBehaviour
 
     private void Update()
     {
-        if (isPlayerInRange && Input.GetKeyDown(KeyCode.E))
+        if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
         {
             Debug.Log("Picked up collectible: " + gameObject.name);
             HideCanvasGroup();
@@ -79,7 +86,7 @@ public class collectiblePickup : MonoBehaviour
         StartCoroutine(FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
     }
 
-    private System.Collections.IEnumerator FadeCanvasGroup(CanvasGroup cg, float from, float to, float duration)
+    private static IEnumerator FadeCanvasGroup(CanvasGroup cg, float from, float to, float duration)
     {
         float elapsed = 0f;
         cg.alpha = from;

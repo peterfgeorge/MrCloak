@@ -70,6 +70,7 @@ public class LightDetection : MonoBehaviour
     {
         hasLineOfSight = false;
         // Calculate the player's relative position
+        //todo: Throws null when player doesn't exist, also maybe should be capable of handling multiple players?
         Vector2 playerPosition = player.transform.position;
         playerPosition.y -= 0.54f; // moves the light target slightly down to target the light detection hitbox
         var relativePlayerPosition = playerPosition - lightPosition;
