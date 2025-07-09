@@ -42,15 +42,15 @@ public class LargeHenchman : MonoBehaviour
     
     private void Awake() {
         target = GameObject.FindWithTag("Player").transform;
-        startingPosition = transform.parent.position;
+        startingPosition = transform.position;
         tempTarget = new GameObject("TempTarget");
         EventBinding<ProjectileHitEvent>.Create(AlertAllHenchmen).Bind(this);
     }
 
     void Start() {
-        _parentAi = GetComponentInParent<IAstarAI>();
-        _parentSeeker = GetComponentInParent<Seeker>();
-        parentTarget = GetComponentInParent<AIDestinationSetter>();
+        _parentAi = GetComponent<IAstarAI>();
+        _parentSeeker = GetComponent<Seeker>();
+        parentTarget = GetComponent<AIDestinationSetter>();
         
         
         if (_parentAi == null)
@@ -82,6 +82,7 @@ public class LargeHenchman : MonoBehaviour
         float velocityX = _parentAi.velocity.x;
 
         if (target && chasing) {
+            Debug.Log($"Chasing {target.name}");
             animator.SetBool("IsChasing", true);
             _parentAi.canMove = true;
         }
@@ -112,12 +113,12 @@ public class LargeHenchman : MonoBehaviour
                 ChasingHenchmen.Remove(this);
             }
         }
-        if(Vector3.Distance(transform.parent.position, startingPosition) > .3f && !chasing && !waiting) {
+        if(Vector3.Distance(transform.position, startingPosition) > .3f && !chasing && !waiting) {
             // Debug.Log(transform.parent.position + " " + startingPosition);
             HenchmanWait();
             animator.SetBool("IsChasing", false);
             _parentAi.canMove = false;
-        } else if (Vector3.Distance(transform.parent.position, startingPosition) < .3f && !chasing) {
+        } else if (Vector3.Distance(transform.position, startingPosition) < .3f && !chasing) {
             // Debug.Log(transform.parent.position + " " + startingPosition);
             animator.SetBool("IsChasing", false);
             _parentAi.canMove = false;
