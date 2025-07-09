@@ -161,9 +161,11 @@ public class LightRotation : MonoBehaviour
         float normalizedTime = angle switch
         {
             >= 65f and < 100f => FrameToNormalizedTime(2),
-            >= 45f and < 65f => FrameToNormalizedTime(4),
-            >= -1f and < 45f or >= 316f and <= 360f => FrameToNormalizedTime(5),
-            >= 295f and < 316f => FrameToNormalizedTime(6),
+            >= 45f and < 65f => FrameToNormalizedTime(3),
+            >= 20f and < 45f => FrameToNormalizedTime(4),
+            >= -1f and < 20f or >= 341f and <= 360f => FrameToNormalizedTime(5),
+            >= 316f and < 341f => FrameToNormalizedTime(6),
+            >= 295f and < 316f => FrameToNormalizedTime(7),
             >= 265f and < 295f => FrameToNormalizedTime(8),
             _ => FrameToNormalizedTime(1)
         };
