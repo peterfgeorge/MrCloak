@@ -16,13 +16,21 @@ public class DiscordRPCManager : MonoBehaviour
         client.SetPresence(new RichPresence()
         {
             Details = "Sneaking through the labyrinth",
-            //State = "Stealth mode",
+            // State = "Stealth mode",
             Timestamps = Timestamps.Now,
             Assets = new Assets()
             {
-                LargeImageKey = "game_image",
-                LargeImageText = "Cool Game"
-            }
+                LargeImageKey = "mr_cloak748x896",
+                LargeImageText = "Mr. Cloak"
+            },
+            Buttons = new DiscordRPC.Button[]
+            {
+                new DiscordRPC.Button()
+                {
+                    Label = "Wishlist on Steam",
+                    Url = "https://store.steampowered.com/app/3695010/Mr_Cloak/"
+                }
+            },
         });
         
         client.OnReady += (sender, e) =>
