@@ -30,6 +30,7 @@ namespace DefaultNamespace
                 method!.Invoke(null, null);
             }
             EventBusTypes.Clear();
+            TransitionController.Reset();
         }
     }
 }

@@ -38,6 +38,12 @@ namespace DefaultNamespace
         
         public static string levelName;
         
+        public static void Reset()
+        {
+            _disable = false;
+            _semaphore?.Dispose();
+        }
+
         private void OnEnable()
         {
             if (_semaphore == null)

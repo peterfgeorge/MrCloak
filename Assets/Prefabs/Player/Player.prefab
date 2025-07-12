@@ -209,7 +209,7 @@ MonoBehaviour:
         m_Calls: []
   DebugActive: 0
   FeedbacksList:
-  - rid: 1764272250064470168
+  - rid: 3113217987437658215
   - rid: 5035538206449467543
   - rid: 5035538184956281138
   - rid: 5035538206449467544
@@ -220,11 +220,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1764272250064470168
-      type: {class: MMFFmod, ns: Utilities, asm: SimplicityJam.Main}
+    - rid: 3113217987437658215
+      type: {class: FModPlayOneShot, ns: Utilities, asm: SimplicityJam.Main}
       data:
         Active: 1
-        UniqueID: 878958425
+        UniqueID: 6712248
         Label: Event
         ChannelMode: 0
         Channel: 0
@@ -294,7 +294,7 @@ MonoBehaviour:
           ButtonText: 
         Owner: {fileID: 1805738307509140280}
         DebugActive: 0
-        evt:
+        Event:
           Guid:
             Data1: 1809041519
             Data2: 1170775955
@@ -1617,9 +1617,9 @@ MonoBehaviour:
         m_Calls: []
   DebugActive: 0
   FeedbacksList:
-  - rid: 1764272250064470170
   - rid: 5035538184956281134
   - rid: 5035538184956281137
+  - rid: 3113217987437658214
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   StopFeedbacksOnDisable: 0
@@ -1627,11 +1627,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1764272250064470170
-      type: {class: MMFFmod, ns: Utilities, asm: SimplicityJam.Main}
+    - rid: 3113217987437658214
+      type: {class: FModPlayOneShot, ns: Utilities, asm: SimplicityJam.Main}
       data:
         Active: 1
-        UniqueID: -396473718
+        UniqueID: -1219059298
         Label: Event
         ChannelMode: 0
         Channel: 0
@@ -1701,7 +1701,7 @@ MonoBehaviour:
           ButtonText: 
         Owner: {fileID: 4344449567019505731}
         DebugActive: 0
-        evt:
+        Event:
           Guid:
             Data1: 1715901997
             Data2: 1145738619
@@ -2207,8 +2207,8 @@ MonoBehaviour:
         m_Calls: []
   DebugActive: 0
   FeedbacksList:
-  - rid: 1764272250064470177
   - rid: 5035538206449467556
+  - rid: 3113217987437658216
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   StopFeedbacksOnDisable: 0
@@ -2216,11 +2216,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1764272250064470177
-      type: {class: MMFFmod, ns: Utilities, asm: SimplicityJam.Main}
+    - rid: 3113217987437658216
+      type: {class: FModPlayOneShot, ns: Utilities, asm: SimplicityJam.Main}
       data:
         Active: 1
-        UniqueID: -1235201810
+        UniqueID: -1861583340
         Label: Event
         ChannelMode: 0
         Channel: 0
@@ -2290,7 +2290,7 @@ MonoBehaviour:
           ButtonText: 
         Owner: {fileID: 3402966627939457132}
         DebugActive: 0
-        evt:
+        Event:
           Guid:
             Data1: -717267617
             Data2: 1298236262
@@ -2752,7 +2752,6 @@ MonoBehaviour:
   movementInput: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   rollInput: {fileID: -2458685558411246254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   footstepTime: 0.3
-  deathFeedback: {fileID: 3402966627939457132}
   footstepEvent:
     Guid:
       Data1: -1201957276
@@ -2760,6 +2759,7 @@ MonoBehaviour:
       Data3: -864509798
       Data4: 1409301378
     Path: event:/Player/Footsteps
+  deathFeedback: {fileID: 3402966627939457132}
   lightFeedback: {fileID: 4985618266160639810}
   rollUseFeedback: {fileID: 1805738307509140280}
   rollRegenFeedback: {fileID: 4344449567019505731}
