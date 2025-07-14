@@ -82,7 +82,7 @@ public class LargeHenchman : MonoBehaviour
         float velocityX = _parentAi.velocity.x;
 
         if (target && chasing) {
-            Debug.Log($"Chasing {target.name}");
+            // Debug.Log($"Chasing {target.name}");
             animator.SetBool("IsChasing", true);
             _parentAi.canMove = true;
         }
