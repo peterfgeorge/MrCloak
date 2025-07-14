@@ -89,7 +89,7 @@ public class LargeHenchman : MonoBehaviour
 
         if (_footstepTimer > 0f)
             _footstepTimer -= Time.deltaTime;
-        if (_parentAi.velocity.sqrMagnitude > 0.1f && _footstepTimer <= 0f)
+        if (_parentAi.canMove && _footstepTimer <= 0f)
         {
             _footstepTimer = footstepTimer;
             RuntimeManager.PlayOneShot(footsteps, transform.position);
