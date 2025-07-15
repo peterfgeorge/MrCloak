@@ -111,7 +111,7 @@ public class LightProjectile : Projectile
     public async Awaitable DeathSequence()
     {
         _animator.SetBool("isDead", true);
-        await AwaitableExtensions.DelayTimeScaled(1500);
+        await AwaitableExtensions.DelayTimeScaled(400);
         _sfxInstance.release();
         RuntimeManager.PlayOneShot(deathSfx, transform.position);
         poolEntry.Pool.Return(poolEntry);
