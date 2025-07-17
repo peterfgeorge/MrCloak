@@ -228,7 +228,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7447496993362937272}
   - component: {fileID: 4854618397804520084}
-  m_Layer: 0
+  - component: {fileID: 4683819922998905737}
+  m_Layer: 2
   m_Name: RotationPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -269,6 +270,42 @@ MonoBehaviour:
     m_Bits: 1152
   angleType: 1
   lightSourceType: 2
+--- !u!58 &4683819922998905737
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6136488471002875824}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 2048
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 30711
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.002714157, y: -1.6897511}
+  m_Radius: 17.148993
 --- !u!1001 &6113227897403943427
 PrefabInstance:
   m_ObjectHideFlags: 0
