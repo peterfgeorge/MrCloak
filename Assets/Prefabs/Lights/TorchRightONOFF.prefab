@@ -148,6 +148,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TorchRightONOFF
       objectReference: {fileID: 0}
+    - target: {fileID: 5653056737779697386, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
+      propertyPath: m_Layer
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5812547216557886607, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
@@ -162,6 +166,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5653056737779697386, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5601320450233542024}
+    - targetCorrespondingSourceObject: {fileID: 5653056737779697386, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3686606426424624737}
   m_SourcePrefab: {fileID: 100100000, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}
 --- !u!1 &1045394883893069709 stripped
 GameObject:
@@ -201,6 +208,42 @@ MonoBehaviour:
   initDelay: 0
   onDuration: 5
   offDuration: 2.5
+--- !u!58 &3686606426424624737
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045394883893069709}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 2048
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 30711
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.038071994, y: 0}
+  m_Radius: 1.181264
 --- !u!4 &8573778278176845598 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3895158301146033785, guid: d6bbc16a0e19da2439d48f9cfb5ee01a, type: 3}

@@ -127,7 +127,7 @@ public class LargeHenchman : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log($"Chase area? {collision.gameObject.name}");
+        // Debug.Log($"Chase area? {collision.gameObject.name}");
         if (!collision.gameObject.CompareTag("Player")) return;
         Chase();
     }

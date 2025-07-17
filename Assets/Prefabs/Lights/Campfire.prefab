@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 9040394588254648231}
   - component: {fileID: 346183191704141976}
   - component: {fileID: 751176770967198894}
+  - component: {fileID: 4550016336218341419}
   m_Layer: 2
   m_Name: Campfire
   m_TagString: Untagged
@@ -280,3 +281,39 @@ MonoBehaviour:
     m_Bits: 1152
   angleType: 1
   lightSourceType: 0
+--- !u!58 &4550016336218341419
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8854199037168128110}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 2048
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 30711
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.002715635, y: -0.050178498}
+  m_Radius: 1.2632743
