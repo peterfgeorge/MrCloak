@@ -4,6 +4,7 @@ using Overworld;
 using Saving;
 using UnityEngine;
 using Utilities;
+using TMPro;
 
 namespace DefaultNamespace.Elements
 {
@@ -11,20 +12,46 @@ namespace DefaultNamespace.Elements
     {
         public OverworldNode node;
         public EventReference soundEffect;
-        
+
+        [Header("UI Prompt Settings")]
+        public CanvasGroup promptCanvasGroup; // Assign the canvas group of the UI prompt
+        public TextMeshProUGUI promptText; // Assign your TMP text field
+        public string message = "Find the key first!";
+        public float fadeDuration = 0.5f;
+
+        private void Start()
+        {
+            GameObject gameSystems = GameObject.Find("Game Systems");
+            Transform interactGroup = gameSystems.transform.Find("Canvas/Interact Group");
+            promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
+            Transform promptTextTransform = interactGroup.Find("Interact Prompt");
+            promptText = promptTextTransform.GetComponent<TextMeshProUGUI>();
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (!other.gameObject.TryGetComponent(out PlayerController player)) return;
-            if (!player.foundKey) return;
-            SaveData.Active.data.revealedNodes.Add(node);
-            SaveData.Active.data.animate.Clear();
-            SaveData.Active.data.animate.Add(node);
-            SaveSystem.instance.Save(false);
+            if (!player.foundKey)
+            {
+                if (promptCanvasGroup == null) return;
 
-            Time.timeScale = 0f;
-            CompleteLevel().DontAwait();
-            if(SteamIntegration.Instance != null)
-                SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");
+                promptCanvasGroup.gameObject.SetActive(true);
+                promptText.text = message;
+                StopAllCoroutines();
+                StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+            }
+            else
+            {
+                SaveData.Active.data.revealedNodes.Add(node);
+                SaveData.Active.data.animate.Clear();
+                SaveData.Active.data.animate.Add(node);
+                SaveSystem.instance.Save(false);
+
+                Time.timeScale = 0f;
+                CompleteLevel().DontAwait();
+                if (SteamIntegration.Instance != null)
+                    SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");
+            }
         }
 
         public async Awaitable CompleteLevel()
@@ -32,6 +59,13 @@ namespace DefaultNamespace.Elements
             RuntimeManager.PlayOneShot(soundEffect);
             await FindFirstObjectByType<CutsceneManager>().PlayExitCutscene();
             await TransitionController.LoadWithTransition(gameObject.scene, "Overworld");
+        }
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            if (promptCanvasGroup == null) return;
+
+            StopAllCoroutines();
+            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
         }
     }
 }

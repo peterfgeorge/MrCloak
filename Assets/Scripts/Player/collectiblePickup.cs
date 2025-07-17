@@ -44,7 +44,7 @@ public class collectiblePickup : MonoBehaviour
         if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
         {
             Debug.Log("Picked up collectible: " + gameObject.name);
-            HideCanvasGroup();
+            UIFadeUtils.InstantHide(promptCanvasGroup);
             onPickup?.Invoke();
 
         }
@@ -75,7 +75,7 @@ public class collectiblePickup : MonoBehaviour
         promptCanvasGroup.gameObject.SetActive(true);
         promptText.text = message;
         StopAllCoroutines();
-        StartCoroutine(FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+        StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
     }
 
     private void HidePrompt()
@@ -83,35 +83,6 @@ public class collectiblePickup : MonoBehaviour
         if (promptCanvasGroup == null) return;
 
         StopAllCoroutines();
-        StartCoroutine(FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
-    }
-
-    private static IEnumerator FadeCanvasGroup(CanvasGroup cg, float from, float to, float duration)
-    {
-        float elapsed = 0f;
-        cg.alpha = from;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            cg.alpha = Mathf.Lerp(from, to, elapsed / duration);
-            yield return null;
-        }
-
-        cg.alpha = to;
-
-        if (to == 0f)
-        {
-            cg.gameObject.SetActive(false);
-        }
-    }
-
-    private void HideCanvasGroup()
-    {
-        if (promptCanvasGroup != null)
-        {
-            promptCanvasGroup.alpha = 0f;
-            promptCanvasGroup.gameObject.SetActive(false);
-        }
+        StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
     }
 }
