@@ -73,8 +73,11 @@ public class FlashlightGuy : MonoBehaviour
             if (Vector3.Distance(tempTarget.transform.position, parentTarget.transform.position) < 0.2f)
             {
             reachedSpot = true;
-                // Debug.Log("Reached spot");
+                // Debug.Log("Reached spot: " + currentSpot);
                 if(doLoop) {
+                    Debug.Log("Reached spot");
+                    Debug.Log("Current spot: " + currentSpot);
+                    Debug.Log("Length: " + moveSpots.Count);
                     currentSpot = (currentSpot + 1) % moveSpots.Count;
                 } else {
                     if(!goingBack) {
