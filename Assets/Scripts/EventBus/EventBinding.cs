@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace DefaultNamespace.EventBus
+namespace MrCloak.EventBus
 {
     public class EventBinding<T> : IEventBinding<T> where T : IEvent
     {

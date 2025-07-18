@@ -1,82 +1,85 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
-public class OnOffTorch : MonoBehaviour
+namespace MrCloak.Light
 {
-    public float initDelay = 0;
-    private bool delayOver = true;
-    public float onDuration = 1;
-    public float offDuration = 1;
-    private float timer = 0;
-    private bool isOn = true;
-    private LightDetection lightDetection;
-
-    private Animator animator;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class OnOffTorch : MonoBehaviour
     {
-        animator = GetComponent<Animator>();
-        lightDetection = GetComponent<LightDetection>();
-        lightDetection.enabled = true;
-        FreezeTorchAnim();
-        StartCoroutine(UnfreezeAfterDelay());
-    }
+        public float initDelay = 0;
+        private bool delayOver = true;
+        public float onDuration = 1;
+        public float offDuration = 1;
+        private float timer = 0;
+        private bool isOn = true;
+        private LightDetection lightDetection;
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (delayOver)
+        private Animator animator;
+        // Start is called once before the first execution of Update after the MonoBehaviour is created
+        void Start()
         {
-            timer += Time.deltaTime;
+            animator = GetComponent<Animator>();
+            lightDetection = GetComponent<LightDetection>();
+            lightDetection.enabled = true;
+            FreezeTorchAnim();
+            StartCoroutine(UnfreezeAfterDelay());
         }
 
-        if (isOn)
+        // Update is called once per frame
+        void Update()
         {
-            if (timer >= onDuration)
+            if (delayOver)
             {
-                animator.SetBool("isOn", false);
-                isOn = false;
-                timer = 0;
-                lightDetection.enabled = false;
-                Debug.Log("Torch is off");
+                timer += Time.deltaTime;
+            }
+
+            if (isOn)
+            {
+                if (timer >= onDuration)
+                {
+                    animator.SetBool("isOn", false);
+                    isOn = false;
+                    timer = 0;
+                    lightDetection.enabled = false;
+                    Debug.Log("Torch is off");
+                }
+            }
+            else
+            {
+                if (timer >= offDuration)
+                {
+                    animator.SetBool("isOn", true);
+                    isOn = true;
+                    timer = 0;
+                    Debug.Log("Torch is on");
+                }
             }
         }
-        else
+
+        void FreezeTorchAnim()
         {
-            if (timer >= offDuration)
+            delayOver = false;
+
+            if (animator != null)
             {
-                animator.SetBool("isOn", true);
-                isOn = true;
-                timer = 0;
-                Debug.Log("Torch is on");
+                animator.speed = 0; // Stops animation playback
             }
         }
-    }
 
-    void FreezeTorchAnim()
-    {
-        delayOver = false;
-
-        if (animator != null)
+        IEnumerator UnfreezeAfterDelay()
         {
-            animator.speed = 0; // Stops animation playback
-        }
-    }
+            yield return new WaitForSeconds(initDelay);
 
-    IEnumerator UnfreezeAfterDelay()
-    {
-        yield return new WaitForSeconds(initDelay);
+            if (animator != null)
+            {
+                animator.speed = 1;
+            }
 
-        if (animator != null)
-        {
-            animator.speed = 1;
+            delayOver = true;
         }
 
-        delayOver = true;
-    }
-
-    public void EnableScript()
-    {
-        if (lightDetection != null) lightDetection.enabled = true;
+        public void EnableScript()
+        {
+            if (lightDetection != null) lightDetection.enabled = true;
+        }
     }
 }

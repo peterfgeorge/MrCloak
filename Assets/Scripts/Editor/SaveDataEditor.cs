@@ -1,12 +1,12 @@
-﻿using Saving;
+﻿using MrCloak.Saving;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
-namespace MrCloakEditor
+namespace MrCloak.Editor
 {
     [CustomEditor(typeof(SaveData))]
-    public class SaveDataEditor : Editor
+    public class SaveDataEditor : UnityEditor.Editor
     {
         private SerializedObject _runtimeDataSerializedObject;
         private PropertyField _runtimeData;

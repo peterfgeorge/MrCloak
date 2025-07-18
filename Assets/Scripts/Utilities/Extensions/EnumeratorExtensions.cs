@@ -1,8 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using System.Collections.Generic;
 
-namespace Utilities
+namespace MrCloak.Utilities.Extensions
 {
     public static class EnumeratorExtensions
     {

@@ -1,7 +1,9 @@
 ﻿using UnityEngine;
-using Utilities;
 
-public class Projectile : MonoBehaviour
+namespace MrCloak.Light
 {
+    public class Projectile : MonoBehaviour
+    {
     
+    }
 }

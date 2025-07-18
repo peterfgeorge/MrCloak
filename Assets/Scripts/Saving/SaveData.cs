@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using Overworld;
 using Unity.Properties;
 using UnityEngine;
 
 [assembly: GeneratePropertyBagsForAssembly]
-namespace Saving
+namespace MrCloak.Saving
 {
     [CreateAssetMenu]
     public class SaveData : ScriptableObject

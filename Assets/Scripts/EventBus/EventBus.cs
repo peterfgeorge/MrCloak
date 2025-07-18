@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using BeardPhantom.RuntimeTypeCache;
+using MrCloak.Utilities;
 using UnityEngine;
 using UnityEngine.Assertions;
-using Utilities;
 
-namespace DefaultNamespace.EventBus
+namespace MrCloak.EventBus
 {
     public static class EventBus<T> where T : IEvent
     {

@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace UI
+namespace MrCloak.UI
 {
     [RequireComponent(typeof(Button))]
     public abstract class ButtonBehaviour : MonoBehaviour

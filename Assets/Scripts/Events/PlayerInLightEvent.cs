@@ -1,6 +1,6 @@
-﻿using DefaultNamespace.EventBus;
+﻿using MrCloak.EventBus;
 
-namespace DefaultNamespace.Player
+namespace MrCloak.Events
 {
     public class PlayerInLightEvent : IEvent
     {

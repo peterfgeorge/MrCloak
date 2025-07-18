@@ -1,7 +1,7 @@
-﻿using System;
+﻿using MrCloak.UI;
 using UnityEngine;
 
-namespace DefaultNamespace.Elements
+namespace MrCloak.Elements
 {
     public class NoteTrigger : MonoBehaviour
     {

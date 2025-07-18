@@ -1,6 +1,4 @@
-﻿using DefaultNamespace.EventBus;
-
-namespace Events
+﻿namespace MrCloak.Events
 {
     public class LightBulletHitEvent : ProjectileHitEvent
     {

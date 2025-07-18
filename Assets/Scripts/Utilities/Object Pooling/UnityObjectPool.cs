@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Object = UnityEngine.Object;
 
-namespace Utilities
+namespace MrCloak.Utilities.Object_Pooling
 {
     [Serializable]
     public abstract class UnityObjectPool<T> : IPool where T : Object

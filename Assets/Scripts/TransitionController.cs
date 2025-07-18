@@ -4,17 +4,15 @@ using System.Linq;
 using System.Threading;
 using DG.Tweening;
 using Febucci.UI;
-using Febucci.UI.Core;
 using MoreMountains.Feedbacks;
+using MrCloak.Systems;
+using MrCloak.Utilities.Extensions;
+using MrCloak.Utilities.Types;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
-using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using Utilities;
 
-namespace DefaultNamespace
+namespace MrCloak
 {
     public class TransitionController : MonoBehaviour
     {

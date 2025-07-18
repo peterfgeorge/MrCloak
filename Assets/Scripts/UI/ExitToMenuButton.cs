@@ -1,9 +1,7 @@
-﻿using DefaultNamespace;
+﻿using MrCloak.Utilities.Extensions;
 using UnityEngine;
-using Utilities;
-using System;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class ExitToMenuButton : ButtonBehaviour
     {

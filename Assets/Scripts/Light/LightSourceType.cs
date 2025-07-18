@@ -1,7 +1,10 @@
-﻿public enum LightSourceType
+﻿namespace MrCloak.Light
 {
-    Normal,
-    Flashlight,
-    Lighthouse,
-    LightBullet
+    public enum LightSourceType
+    {
+        Normal,
+        Flashlight,
+        Lighthouse,
+        LightBullet
+    }
 }

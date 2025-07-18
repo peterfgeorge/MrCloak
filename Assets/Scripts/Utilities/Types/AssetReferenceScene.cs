@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.AddressableAssets;
 
-namespace Utilities
+namespace MrCloak.Utilities.Types
 {
     [System.Serializable]
     public class AssetReferenceScene : AssetReference

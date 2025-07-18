@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace DefaultNamespace.EventBus
+namespace MrCloak.EventBus
 {
     public interface IEventBinding<T>
     {

@@ -1,6 +1,6 @@
-﻿using DefaultNamespace.EventBus;
+﻿using MrCloak.EventBus;
 
-namespace Events
+namespace MrCloak.Events
 {
     public class PlayerChaseStopEvent : IEvent
     {

@@ -1,88 +1,89 @@
-using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UI;
-using TMPro;
 using UnityEngine.InputSystem;
 
-public class collectiblePickup : MonoBehaviour
+namespace MrCloak.Player
 {
-    [Header("UI Prompt Settings")]
-    public CanvasGroup promptCanvasGroup; // Assign the canvas group of the UI prompt
-    public TextMeshProUGUI promptText; // Assign your TMP text field
-    public string message = "[E] Pick up Note";
-    public float fadeDuration = 0.5f;
-
-    [Header("Pickup Event")]
-    public UnityEvent onPickup; // Drag functions into this in the inspector
-
-    private bool isPlayerInRange = false;
-    private bool isFading = false;
-
-    private void Start()
+    public class collectiblePickup : MonoBehaviour
     {
-        //todo: Refactor for singleton usage
-        //todo: Migrate to new input system
-        //todo: Player should handle interaction trigger & range filtering
-        //todo: Possibly create game settings scriptable object that handles animation speeds
+        [Header("UI Prompt Settings")]
+        public CanvasGroup promptCanvasGroup; // Assign the canvas group of the UI prompt
+        public TextMeshProUGUI promptText; // Assign your TMP text field
+        public string message = "[E] Pick up Note";
+        public float fadeDuration = 0.5f;
+
+        [Header("Pickup Event")]
+        public UnityEvent onPickup; // Drag functions into this in the inspector
+
+        private bool isPlayerInRange = false;
+        private bool isFading = false;
+
+        private void Start()
+        {
+            //todo: Refactor for singleton usage
+            //todo: Migrate to new input system
+            //todo: Player should handle interaction trigger & range filtering
+            //todo: Possibly create game settings scriptable object that handles animation speeds
         
-        GameObject gameSystems = GameObject.Find("Game Systems");
-        Transform interactGroup = gameSystems.transform.Find("Canvas/Interact Group");
-        promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
-        Transform promptTextTransform = interactGroup.Find("Interact Prompt");
-        promptText = promptTextTransform.GetComponent<TextMeshProUGUI>();
+            GameObject gameSystems = GameObject.Find("Game Systems");
+            Transform interactGroup = gameSystems.transform.Find("Canvas/Interact Group");
+            promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
+            Transform promptTextTransform = interactGroup.Find("Interact Prompt");
+            promptText = promptTextTransform.GetComponent<TextMeshProUGUI>();
         
-        if (promptCanvasGroup != null)
-        {
-            promptCanvasGroup.alpha = 0f;
-            promptCanvasGroup.gameObject.SetActive(false);
+            if (promptCanvasGroup != null)
+            {
+                promptCanvasGroup.alpha = 0f;
+                promptCanvasGroup.gameObject.SetActive(false);
+            }
         }
-    }
 
-    private void Update()
-    {
-        if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
+        private void Update()
         {
-            Debug.Log("Picked up collectible: " + gameObject.name);
-            UIFadeUtils.InstantHide(promptCanvasGroup);
-            onPickup?.Invoke();
+            if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                Debug.Log("Picked up collectible: " + gameObject.name);
+                UIFadeUtils.InstantHide(promptCanvasGroup);
+                onPickup?.Invoke();
 
+            }
         }
-    }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            isPlayerInRange = true;
-            ShowPrompt();
+            if (other.CompareTag("Player"))
+            {
+                isPlayerInRange = true;
+                ShowPrompt();
+            }
         }
-    }
 
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
+        private void OnTriggerExit2D(Collider2D other)
         {
-            isPlayerInRange = false;
-            HidePrompt();
+            if (other.CompareTag("Player"))
+            {
+                isPlayerInRange = false;
+                HidePrompt();
+            }
         }
-    }
 
-    private void ShowPrompt()
-    {
-        if (promptCanvasGroup == null) return;
+        private void ShowPrompt()
+        {
+            if (promptCanvasGroup == null) return;
 
-        promptCanvasGroup.gameObject.SetActive(true);
-        promptText.text = message;
-        StopAllCoroutines();
-        StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
-    }
+            promptCanvasGroup.gameObject.SetActive(true);
+            promptText.text = message;
+            StopAllCoroutines();
+            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+        }
 
-    private void HidePrompt()
-    {
-        if (promptCanvasGroup == null) return;
+        private void HidePrompt()
+        {
+            if (promptCanvasGroup == null) return;
 
-        StopAllCoroutines();
-        StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
+            StopAllCoroutines();
+            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
+        }
     }
 }

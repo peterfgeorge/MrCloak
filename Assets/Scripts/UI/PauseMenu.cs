@@ -1,12 +1,12 @@
 ﻿using System.Threading;
 using DG.Tweening;
+using MrCloak.Utilities.Extensions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using Utilities;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class PauseMenu : MonoBehaviour
     {

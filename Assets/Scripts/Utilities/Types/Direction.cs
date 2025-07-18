@@ -1,7 +1,6 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace Utilities
+namespace MrCloak.Utilities.Types
 {
     public static class DirectionExtensions
     {

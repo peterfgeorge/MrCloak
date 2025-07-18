@@ -1,9 +1,9 @@
-﻿using System;
+﻿using MrCloak.Player;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class AlertUI : MonoBehaviour
     {

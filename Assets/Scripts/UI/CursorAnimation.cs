@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace UI
+namespace MrCloak.UI
 {
     [RequireComponent(typeof(Image))]
     public class CursorAnimation : MonoBehaviour

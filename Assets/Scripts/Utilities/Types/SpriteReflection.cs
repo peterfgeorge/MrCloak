@@ -1,17 +1,20 @@
 using UnityEngine;
 
-[ExecuteAlways]
-public class SpriteReflection : MonoBehaviour
+namespace MrCloak.Utilities.Types
 {
-    public SpriteRenderer source;
-    public SpriteRenderer target;
-    
-    void Update()
+    [ExecuteAlways]
+    public class SpriteReflection : MonoBehaviour
     {
-        if (source == null || target == null) return;
-        target.sprite = source.sprite;
-        target.flipX = source.flipX;
-        target.flipY = source.flipY;
-        target.color = source.color;
+        public SpriteRenderer source;
+        public SpriteRenderer target;
+    
+        void Update()
+        {
+            if (source == null || target == null) return;
+            target.sprite = source.sprite;
+            target.flipX = source.flipX;
+            target.flipY = source.flipY;
+            target.color = source.color;
+        }
     }
 }

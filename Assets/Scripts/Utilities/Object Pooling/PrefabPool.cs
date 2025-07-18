@@ -2,7 +2,7 @@
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace Utilities
+namespace MrCloak.Utilities.Object_Pooling
 {
     [Serializable]
     public class PrefabPool<T> : UnityObjectPool<T> where T : Component

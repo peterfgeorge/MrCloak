@@ -1,14 +1,13 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using FMOD.Studio;
 using FMODUnity;
-using MoreMountains.Tools;
+using MrCloak.Enemies;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace DefaultNamespace
+namespace MrCloak.Systems
 {
     public class MusicWrapper : MonoBehaviour
     {

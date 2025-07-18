@@ -1,7 +1,7 @@
 ﻿using System;
 using Object = UnityEngine.Object;
 
-namespace Utilities
+namespace MrCloak.Utilities.Object_Pooling
 {
     [Serializable]
     public class PoolItem<T> : IEquatable<PoolItem<T>> where T : Object

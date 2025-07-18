@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace DefaultNamespace.Elements
+namespace MrCloak.Elements
 {
     [CreateAssetMenu]
     public class Note : ScriptableObject

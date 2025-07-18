@@ -3,7 +3,7 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.SceneManagement;
 
-namespace Utilities
+namespace MrCloak.Utilities.Types
 {
     public struct LoadedScene
     {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace DefaultNamespace
+namespace MrCloak.Systems
 {
     public interface IExtendTransition
     {

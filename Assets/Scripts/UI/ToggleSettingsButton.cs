@@ -1,10 +1,10 @@
 ﻿using DG.Tweening;
+using MrCloak.Utilities.Extensions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Utilities;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class ToggleSettingsButton : ButtonBehaviour
     {

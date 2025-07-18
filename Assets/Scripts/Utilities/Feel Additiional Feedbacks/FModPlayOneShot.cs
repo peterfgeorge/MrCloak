@@ -2,7 +2,7 @@
 using MoreMountains.Feedbacks;
 using UnityEngine;
 
-namespace Utilities
+namespace MrCloak.Utilities.Feel_Additiional_Feedbacks
 {
     [AddComponentMenu("")]
     [FeedbackPath("FMOD/Event")]

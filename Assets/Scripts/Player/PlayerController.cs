@@ -1,227 +1,231 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DefaultNamespace;
-using DefaultNamespace.Elements;
 using FMODUnity;
 using MoreMountains.Feedbacks;
+using MrCloak.Enemies;
+using MrCloak.Light;
+using MrCloak.Systems;
+using MrCloak.Utilities.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Utilities;
 
-public class PlayerController : MonoBehaviour
+namespace MrCloak.Player
 {
-    public float moveSpeed = 5f;
-    public float rollSpeed = 8f;
-    private float acceleration = 35f;
-    private float deceleration = 95f;
-    public InputActionReference movementInput;
-    public InputActionReference rollInput;
-
-    private Rigidbody2D rb;
-    private Vector2 movement;
-    private bool isRolling;
-    private float rollCooldown = 3f;
-
-    private GameObject playerSprite;
-    private Animator animator;
-    public float footstepTime = 0.6f;
-    public EventReference footstepEvent;
-    
-    public MMF_Player deathFeedback;
-    public MMF_Player lightFeedback;
-    public MMF_Player rollUseFeedback;
-    public MMF_Player rollRegenFeedback;
-    
-    public CapsuleCollider2D playerCollider;
-    public LayerMask whatIsDeathLight;
-    
-    private bool inDeathLight;
-    private float _footstepTimer = 0;
-    public float lightTimer = 0;
-    private float deathLightTimer = 0;
-    private bool _dead;
-    [SerializeField, ReadOnly]
-    private List<LightDetection> _lights = new();
-    public bool foundKey = false;
-
-    private bool _wasInLight;
-    private bool guardsHaveBeenAlerted = false;
-    
-    void Start()
+    public class PlayerController : MonoBehaviour
     {
-        Time.timeScale = 1f;
-        rb = GetComponent<Rigidbody2D>();
-        playerSprite = GameObject.Find("PlayerSprite");
-        animator = playerSprite.GetComponent<Animator>();
-    }
+        public float moveSpeed = 5f;
+        public float rollSpeed = 8f;
+        private float acceleration = 35f;
+        private float deceleration = 95f;
+        public InputActionReference movementInput;
+        public InputActionReference rollInput;
 
-    private void OnEnable()
-    {
-        movementInput.action.Enable();
-        rollInput.action.Enable();
-        rollInput.action.performed += StartRoll;
-    }
+        private Rigidbody2D rb;
+        private Vector2 movement;
+        private bool isRolling;
+        private float rollCooldown = 3f;
 
-    private void OnDisable()
-    {
-        movementInput.action.Disable();
-        rollInput.action.Disable();
-        rollInput.action.performed -= StartRoll;
-    }
+        private GameObject playerSprite;
+        private Animator animator;
+        public float footstepTime = 0.6f;
+        public EventReference footstepEvent;
+    
+        public MMF_Player deathFeedback;
+        public MMF_Player lightFeedback;
+        public MMF_Player rollUseFeedback;
+        public MMF_Player rollRegenFeedback;
+    
+        public CapsuleCollider2D playerCollider;
+        public LayerMask whatIsDeathLight;
+    
+        private bool inDeathLight;
+        private float _footstepTimer = 0;
+        public float lightTimer = 0;
+        private float deathLightTimer = 0;
+        private bool _dead;
+        [SerializeField, ReadOnly]
+        private List<LightDetection> _lights = new();
+        public bool foundKey = false;
 
-    void Update()
-    { 
-        if (_dead) return;
-        //todo: move to dead light script
-        inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
-
-        var inLight = _lights.Any();
-        if (_wasInLight != inLight)
+        private bool _wasInLight;
+        private bool guardsHaveBeenAlerted = false;
+    
+        void Start()
         {
-            lightFeedback.SetDirection(inLight ? MMFeedbacks.Directions.TopToBottom : MMFeedbacks.Directions.BottomToTop);
-            lightFeedback.PlayFeedbacks();
+            Time.timeScale = 1f;
+            rb = GetComponent<Rigidbody2D>();
+            playerSprite = GameObject.Find("PlayerSprite");
+            animator = playerSprite.GetComponent<Animator>();
         }
-        _wasInLight = inLight;
 
-        if (inLight)
+        private void OnEnable()
         {
+            movementInput.action.Enable();
+            rollInput.action.Enable();
+            rollInput.action.performed += StartRoll;
+        }
 
-            if ((lightTimer > .75f) && !guardsHaveBeenAlerted)
+        private void OnDisable()
+        {
+            movementInput.action.Disable();
+            rollInput.action.Disable();
+            rollInput.action.performed -= StartRoll;
+        }
+
+        void Update()
+        { 
+            if (_dead) return;
+            //todo: move to dead light script
+            inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
+
+            var inLight = _lights.Any();
+            if (_wasInLight != inLight)
             {
-                //todo: add timer
-                LargeHenchman.AlertAllHenchmen(_lights);
-                guardsHaveBeenAlerted = true;
+                lightFeedback.SetDirection(inLight ? MMFeedbacks.Directions.TopToBottom : MMFeedbacks.Directions.BottomToTop);
+                lightFeedback.PlayFeedbacks();
             }
-            else if(!guardsHaveBeenAlerted)
+            _wasInLight = inLight;
+
+            if (inLight)
             {
-                // Check if any light is named "FlashlightGuy"
-                bool hasFlashlightGuy = _lights.Any(light => light.name == "FlashlightGuy");
 
-                // Increase timer with multiplier if FlashlightGuy is present
-                lightTimer += Time.deltaTime * (hasFlashlightGuy ? 2f : 1f);
-            }
-            
-            if (lightTimer <= 0.75f && guardsHaveBeenAlerted)
-            {
-                // Reset the alert state if the light timer goes below threshold
-                guardsHaveBeenAlerted = false;
-            }
-        }
-        else if (_lights.Any(light => light.lightSourceType == LightSourceType.Flashlight))
-        {
-            deathLightTimer += Time.deltaTime;
-            if (deathLightTimer > 0.1f)
-            {
-                GameOver().DontAwait();
-            }
-        }
-        else if (lightTimer > 0)
-        {
-            lightTimer -= Time.deltaTime;
-        }
-
-        var prevRollCooldown = rollCooldown;
-        rollCooldown += Time.deltaTime;
-        if (prevRollCooldown < 1.5f && rollCooldown >= 1.5f)
-        {
-            rollRegenFeedback.PlayFeedbacks();
-        }
-
-        if (!isRolling)
-        {
-            movement = movementInput.action.ReadValue<Vector2>();
-            
-
-            animator.SetFloat("XSpeed", Mathf.Abs(movement.x * moveSpeed));
-            animator.SetFloat("YSpeed", Mathf.Abs(movement.y * moveSpeed));
-
-            if (movement.sqrMagnitude != 0)
-            {
-                _footstepTimer -= Time.deltaTime;
-                if (_footstepTimer <= 0)
+                if ((lightTimer > .75f) && !guardsHaveBeenAlerted)
                 {
-                    _footstepTimer = footstepTime;
-                    RuntimeManager.PlayOneShot(footstepEvent);
+                    //todo: add timer
+                    LargeHenchman.AlertAllHenchmen(_lights);
+                    guardsHaveBeenAlerted = true;
+                }
+                else if(!guardsHaveBeenAlerted)
+                {
+                    // Check if any light is named "FlashlightGuy"
+                    bool hasFlashlightGuy = _lights.Any(light => light.name == "FlashlightGuy");
+
+                    // Increase timer with multiplier if FlashlightGuy is present
+                    lightTimer += Time.deltaTime * (hasFlashlightGuy ? 2f : 1f);
+                }
+            
+                if (lightTimer <= 0.75f && guardsHaveBeenAlerted)
+                {
+                    // Reset the alert state if the light timer goes below threshold
+                    guardsHaveBeenAlerted = false;
                 }
             }
-            else
+            else if (_lights.Any(light => light.lightSourceType == LightSourceType.Flashlight))
             {
-                _footstepTimer = 0f;
+                deathLightTimer += Time.deltaTime;
+                if (deathLightTimer > 0.1f)
+                {
+                    GameOver().DontAwait();
+                }
+            }
+            else if (lightTimer > 0)
+            {
+                lightTimer -= Time.deltaTime;
+            }
+
+            var prevRollCooldown = rollCooldown;
+            rollCooldown += Time.deltaTime;
+            if (prevRollCooldown < 1.5f && rollCooldown >= 1.5f)
+            {
+                rollRegenFeedback.PlayFeedbacks();
+            }
+
+            if (!isRolling)
+            {
+                movement = movementInput.action.ReadValue<Vector2>();
+            
+
+                animator.SetFloat("XSpeed", Mathf.Abs(movement.x * moveSpeed));
+                animator.SetFloat("YSpeed", Mathf.Abs(movement.y * moveSpeed));
+
+                if (movement.sqrMagnitude != 0)
+                {
+                    _footstepTimer -= Time.deltaTime;
+                    if (_footstepTimer <= 0)
+                    {
+                        _footstepTimer = footstepTime;
+                        RuntimeManager.PlayOneShot(footstepEvent);
+                    }
+                }
+                else
+                {
+                    _footstepTimer = 0f;
+                }
             }
         }
-    }
 
-    void FixedUpdate()
-    {
-        if (_dead) return;
+        void FixedUpdate()
+        {
+            if (_dead) return;
 
-        float targetSpeed = isRolling ? rollSpeed : moveSpeed;
-        Vector2 targetVelocity = movement.normalized * targetSpeed;
+            float targetSpeed = isRolling ? rollSpeed : moveSpeed;
+            Vector2 targetVelocity = movement.normalized * targetSpeed;
 
-        // Determine if we're accelerating or decelerating
-        float rate = (movement.sqrMagnitude > 0.01f) ? acceleration : deceleration;
+            // Determine if we're accelerating or decelerating
+            float rate = (movement.sqrMagnitude > 0.01f) ? acceleration : deceleration;
 
-        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, rate * Time.fixedDeltaTime);
+            rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, rate * Time.fixedDeltaTime);
 
-        if (movement.x < -0.1)
+            if (movement.x < -0.1)
                 transform.eulerAngles = new Vector3(0, 180, 0);
-        else if (movement.x > 0.1)
-            transform.eulerAngles = Vector3.zero;
-    }
-
-    private void StartRoll(InputAction.CallbackContext callbackContext)
-    {
-        if (!isRolling && rollCooldown >= 1.5f && (Math.Abs(movement.x) > .1f || Math.Abs(movement.y) > .1))
-        {
-            isRolling = true;
-            animator.SetBool("IsRolling", true);
-            if(rollUseFeedback)
-                rollUseFeedback.PlayFeedbacks();
+            else if (movement.x > 0.1)
+                transform.eulerAngles = Vector3.zero;
         }
-    }
 
-    public void EndRoll() // Called by animation event
-    {
-        isRolling = false;
-        animator.SetBool("IsRolling", false);
-        rollCooldown = 0;
-    }
+        private void StartRoll(InputAction.CallbackContext callbackContext)
+        {
+            if (!isRolling && rollCooldown >= 1.5f && (Math.Abs(movement.x) > .1f || Math.Abs(movement.y) > .1))
+            {
+                isRolling = true;
+                animator.SetBool("IsRolling", true);
+                if(rollUseFeedback)
+                    rollUseFeedback.PlayFeedbacks();
+            }
+        }
 
-    void OnCollisionEnter2D(Collision2D collision) {
-        Debug.Log($"Collision with {collision.gameObject.name} ({collision.gameObject.tag})");
-        if (collision.gameObject.tag.Equals("Enemy"))
+        public void EndRoll() // Called by animation event
         {
-            // GameOver().DontAwait();
-            LargeHenchman.ChasingHenchmen.Clear();
-            GameOver().DontAwait();
+            isRolling = false;
+            animator.SetBool("IsRolling", false);
+            rollCooldown = 0;
         }
-        else if (collision.gameObject.tag.Equals("Key"))
-        {
-            Destroy(collision.gameObject);
-            foundKey = true;
-            Debug.Log("Found Key!");
+
+        void OnCollisionEnter2D(Collision2D collision) {
+            Debug.Log($"Collision with {collision.gameObject.name} ({collision.gameObject.tag})");
+            if (collision.gameObject.tag.Equals("Enemy"))
+            {
+                // GameOver().DontAwait();
+                LargeHenchman.ChasingHenchmen.Clear();
+                GameOver().DontAwait();
+            }
+            else if (collision.gameObject.tag.Equals("Key"))
+            {
+                Destroy(collision.gameObject);
+                foundKey = true;
+                Debug.Log("Found Key!");
+            }
         }
-    }
     
-    private async Awaitable GameOver()
-    {
-        if (_dead) return;
-        _dead = true;
-        deathFeedback.PlayFeedbacks();
-        await FindFirstObjectByType<CutsceneManager>().PlayGameOverCutscene();
-        await AwaitableExtensions.Delay(1000);
-        await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);
-    }
+        private async Awaitable GameOver()
+        {
+            if (_dead) return;
+            _dead = true;
+            deathFeedback.PlayFeedbacks();
+            await FindFirstObjectByType<CutsceneManager>().PlayGameOverCutscene();
+            await AwaitableExtensions.Delay(1000);
+            await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);
+        }
 
-    public void OnLightEnter(LightDetection light)
-    {
-        _lights.Add(light);
-    }
+        public void OnLightEnter(LightDetection light)
+        {
+            _lights.Add(light);
+        }
 
-    public void OnLightExit(LightDetection light)
-    {
-        _lights.Remove(light);
+        public void OnLightExit(LightDetection light)
+        {
+            _lights.Remove(light);
+        }
     }
 }

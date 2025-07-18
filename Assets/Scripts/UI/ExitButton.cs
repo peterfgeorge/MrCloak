@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class ExitButton : ButtonBehaviour
     {

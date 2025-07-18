@@ -1,7 +1,7 @@
-﻿using DefaultNamespace.EventBus;
+﻿using MrCloak.EventBus;
 using UnityEngine;
 
-namespace Events
+namespace MrCloak.Events
 {
     public class SwitchToggleEvent  : IEvent
     {

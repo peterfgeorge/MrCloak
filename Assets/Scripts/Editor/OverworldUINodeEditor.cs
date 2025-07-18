@@ -1,13 +1,13 @@
 ﻿using System;
-using Overworld;
+using MrCloak.Overworld;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-namespace MrCloakEditor
+namespace MrCloak.Editor
 {
     [CustomEditor(typeof(OverworldUINode))]
-    public class OverworldUINodeEditor : Editor
+    public class OverworldUINodeEditor : UnityEditor.Editor
     {
         public static bool EnableButtons;
         private const string EnableOverworldButtonsKey = "EnableOverworldButtons";

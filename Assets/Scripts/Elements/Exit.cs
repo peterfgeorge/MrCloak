@@ -1,12 +1,13 @@
-﻿using System;
-using FMODUnity;
-using Overworld;
-using Saving;
-using UnityEngine;
-using Utilities;
+﻿using FMODUnity;
+using MrCloak.Overworld;
+using MrCloak.Player;
+using MrCloak.Saving;
+using MrCloak.Systems;
+using MrCloak.Utilities.Extensions;
 using TMPro;
+using UnityEngine;
 
-namespace DefaultNamespace.Elements
+namespace MrCloak.Elements
 {
     public class Exit : MonoBehaviour
     {
