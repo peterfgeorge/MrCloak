@@ -28,7 +28,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: -8328923581568760697, guid: 891b01739bfdbaf42af60e2abd01b7c3, type: 3}
+        m_Texture: {fileID: 2800000, guid: ca8afb9587d804b409675ed2fed733c6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskTex:
@@ -36,7 +36,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NextPage:
-        m_Texture: {fileID: 2800000, guid: e728bc68642803540a5e1374b0cb0fa9, type: 3}
+        m_Texture: {fileID: 2800000, guid: 42eed858b1dd628468ee7000b7404f78, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
@@ -44,7 +44,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Page:
-        m_Texture: {fileID: 2800000, guid: 0dcefafee79e7de43ad13fab5cdb7135, type: 3}
+        m_Texture: {fileID: 2800000, guid: 000c614a113b00840b0e0770da83281b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -61,13 +61,23 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _ColorMask: 15
     - _CylinderRadius: 0.2
     - _EnableExternalAlpha: 0
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
     - _Turn: 1
+    - _UIMaskSoftnessX: 1
+    - _UIMaskSoftnessY: 1
     - _ZWrite: 0
     m_Colors:
+    - _BookBounds: {r: 0, g: 0, b: 1, a: 1}
+    - _ClipRect: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _FlipDirection: {r: 0.2, g: 1, b: 0, a: 0}
+    - _FlipDirection: {r: 0, g: 1, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

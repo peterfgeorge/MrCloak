@@ -113,7 +113,7 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     
     if(iMouse.z <= 0.0 && iTime > 0.0)
     {
-        nMouse = vec2((sin(iTime + 0.3) + 1.0) * 0.5,(cos(iTime * 0.5) + 1.0) * 0.5);
+        nMouse = vec2((sin(iTime) / 2.0) + 0.5, 1.0);
 
     }
         nMouse.x *= topRight.x;
