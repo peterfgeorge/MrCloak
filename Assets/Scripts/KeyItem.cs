@@ -12,12 +12,21 @@ namespace MrCloak
             if (other.gameObject.TryGetComponent(out PlayerController player))
             {
                 player.foundKey = true;
-            
+
                 keyPickupFeedback.transform.SetParent(null);
                 keyPickupFeedback.PlayFeedbacks();
-            
+
                 Destroy(gameObject);
+
+                KeyFoundUI();
             }
+        }
+
+        private void KeyFoundUI()
+        {
+            Debug.Log("Key found! Updating UI...");
+            GameObject gameplayGroup = GameObject.Find("Gameplay Group");
+            gameplayGroup.GetComponentInChildren<KeyUI>()?.KeyFound();
         }
     }
 }

@@ -9,6 +9,7 @@ namespace MrCloak.UI
 
         public override void ClickHandler()
         {
+            Debug.Log("clicked!");
             TransitionController.LoadWithTransition(gameObject.scene, levelName).Then(() =>
             {
                 Time.timeScale = 1f;
