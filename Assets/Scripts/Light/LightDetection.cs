@@ -180,7 +180,7 @@ namespace MrCloak.Light
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            Debug.Log($"LightDetection: OnTriggerEnter2D {other.name}");
+            // Debug.Log($"LightDetection: OnTriggerEnter2D {other.name}");
             if (other.CompareTag("Player"))
             {
                 inRadius = true;

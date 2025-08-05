@@ -24,8 +24,8 @@ namespace MrCloak.Player
 
         private Rigidbody2D rb;
         private Vector2 movement;
-        private bool isRolling;
-        private float rollCooldown = 3f;
+        public bool isRolling;
+        public float rollCooldown = 1.5f;
 
         private GameObject playerSprite;
         private Animator animator;
@@ -127,10 +127,10 @@ namespace MrCloak.Player
 
             var prevRollCooldown = rollCooldown;
             rollCooldown += Time.deltaTime;
-            if (prevRollCooldown < 1.5f && rollCooldown >= 1.5f)
-            {
-                rollRegenFeedback.PlayFeedbacks();
-            }
+            // if (prevRollCooldown < 1.5f && rollCooldown >= 1.5f)
+            // {
+            //     rollRegenFeedback.PlayFeedbacks();
+            // } commenting this out for now because of UI replacement
 
             if (!isRolling)
             {

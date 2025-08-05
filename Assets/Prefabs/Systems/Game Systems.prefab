@@ -290,6 +290,7 @@ GameObject:
   - component: {fileID: 1181495758200427469}
   - component: {fileID: 7731707066383614711}
   - component: {fileID: 8310429663074550435}
+  - component: {fileID: 5324417871092184563}
   m_Layer: 5
   m_Name: Roll
   m_TagString: Untagged
@@ -356,6 +357,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5324417871092184563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 646007200900712851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3a79ce84eebf9447922ac08ab385ef4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rollEmpty: {fileID: 649790578548675951}
+  rollFull: {fileID: 2147903327639828085}
 --- !u!1 &793523171218807943
 GameObject:
   m_ObjectHideFlags: 0
@@ -2748,7 +2763,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3517460888597740091
 RectTransform:
   m_ObjectHideFlags: 0
