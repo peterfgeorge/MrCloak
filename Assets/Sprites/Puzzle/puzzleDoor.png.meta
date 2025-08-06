@@ -133,12 +133,12 @@ TextureImporter:
       name: puzzleDoor_0
       rect:
         serializedVersion: 2
-        x: 28
-        y: 74
-        width: 45
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 96
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -155,12 +155,12 @@ TextureImporter:
       name: puzzleDoor_1
       rect:
         serializedVersion: 2
-        x: 124
-        y: 74
-        width: 22
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 0
+        width: 96
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,12 +177,12 @@ TextureImporter:
       name: puzzleDoor_2
       rect:
         serializedVersion: 2
-        x: 148
-        y: 74
-        width: 21
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 96
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -199,12 +199,12 @@ TextureImporter:
       name: puzzleDoor_3
       rect:
         serializedVersion: 2
-        x: 220
-        y: 74
-        width: 19
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 0
+        width: 96
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -221,12 +221,12 @@ TextureImporter:
       name: puzzleDoor_4
       rect:
         serializedVersion: 2
-        x: 247
-        y: 74
-        width: 18
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 96
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -243,12 +243,12 @@ TextureImporter:
       name: puzzleDoor_5
       rect:
         serializedVersion: 2
-        x: 316
-        y: 74
-        width: 16
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 0
+        width: 96
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.39}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -261,121 +261,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: puzzleDoor_6
-      rect:
-        serializedVersion: 2
-        x: 346
-        y: 74
-        width: 15
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c9846259097c5f940800000000000000
-      internalID: 5329385157854382236
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: puzzleDoor_7
-      rect:
-        serializedVersion: 2
-        x: 412
-        y: 74
-        width: 13
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9788b2bf1e8a3bc80800000000000000
-      internalID: -8308111199033390983
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: puzzleDoor_8
-      rect:
-        serializedVersion: 2
-        x: 445
-        y: 74
-        width: 12
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7b2d616d1f3a043b0800000000000000
-      internalID: -5530240083336703305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: puzzleDoor_9
-      rect:
-        serializedVersion: 2
-        x: 508
-        y: 74
-        width: 10
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9a6c2499c34a67c20800000000000000
-      internalID: 3203928765096969897
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: puzzleDoor_10
-      rect:
-        serializedVersion: 2
-        x: 543
-        y: 74
-        width: 10
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ed590f6d21a47fab0800000000000000
-      internalID: -4974425818631465506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 6fa15650f28c75540bc1da4cabbe7bcb
     internalID: 0
     vertices: []
     indices: 
@@ -387,15 +277,10 @@ TextureImporter:
     nameFileIdTable:
       puzzleDoor_0: -766046858323974432
       puzzleDoor_1: 7732154517493688734
-      puzzleDoor_10: -4974425818631465506
       puzzleDoor_2: -8804531475355241018
       puzzleDoor_3: -2967128529256923056
       puzzleDoor_4: -2820998919009699777
       puzzleDoor_5: 6363319895230577392
-      puzzleDoor_6: 5329385157854382236
-      puzzleDoor_7: -8308111199033390983
-      puzzleDoor_8: -5530240083336703305
-      puzzleDoor_9: 3203928765096969897
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
