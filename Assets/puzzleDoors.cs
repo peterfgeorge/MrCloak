@@ -1,15 +1,17 @@
 using UnityEngine;
 
+
 public class puzzleDoors : MonoBehaviour
 {
     public Animator animator;
+    
     public bool sidewaysDoor = false;
 
     public void OpenDoors()
     {
         if (sidewaysDoor)
         {
-            animator.Play("Door Opening Sideways");
+            animator.Play("Door Opening Sideways");         
             return;
         }
         else
