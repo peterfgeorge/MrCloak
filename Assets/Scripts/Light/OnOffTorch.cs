@@ -40,7 +40,7 @@ namespace MrCloak.Light
                     isOn = false;
                     timer = 0;
                     lightDetection.enabled = false;
-                    Debug.Log("Torch is off");
+                    // Debug.Log("Torch is off");
                 }
             }
             else
@@ -50,7 +50,7 @@ namespace MrCloak.Light
                     animator.SetBool("isOn", true);
                     isOn = true;
                     timer = 0;
-                    Debug.Log("Torch is on");
+                    // Debug.Log("Torch is on");
                 }
             }
         }

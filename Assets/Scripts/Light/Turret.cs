@@ -58,7 +58,7 @@ namespace MrCloak.Light
         private void ApplyFrame()
         {
             var normalizedTime = (((360f + shootingAngle + 22.5f) % 360f) / 360f);
-            Debug.Log(normalizedTime);
+            // Debug.Log(normalizedTime);
             _animator.Play("Turret", 0, normalizedTime);
             shootPoint.localPosition = shootingPointOffset + 
                                        (Vector2)(Quaternion.Euler(0, 0, -shootingAngle) * shootingPointAnchorOffset);
