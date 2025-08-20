@@ -1,0 +1,89 @@
+using UnityEngine;
+using DG.Tweening;
+
+public class Coin : MonoBehaviour
+{
+    [Header("Coin Settings")]
+    public int value = 1;
+
+    [Header("Motion")]
+    public float gravity = -9.8f;
+    public float initialUpVelocity = 3f;
+    public float bounceDampen = 0.5f;
+    public float homingDelay = 0.5f;
+    public float homingAcceleration = 30f;
+    public float maxHomingSpeed = 15f;
+    public float collectDistance = 0.5f;
+
+    private Vector2 velocity;
+    private bool homing;
+    private float groundY;
+    private SpriteRenderer sr;
+
+    void Awake()
+    {
+        sr = GetComponent<SpriteRenderer>();
+    }
+
+    public void Initialize()
+    {
+        // Start tiny, scale up smoothly
+        transform.localScale = Vector3.zero;
+        transform.DOScale(1f, 0.3f);
+
+        // Kick upward
+        velocity = new Vector2(0, initialUpVelocity);
+
+        // Record ground (spawner collider Y)
+        groundY = CoinSpawner.Instance.GetGroundY();
+        homing = false;
+        sr.color = Color.white;
+    }
+
+    public void ManagedUpdate(Vector3 uiWorldPos)
+    {
+        if (!homing)
+        {
+            // Simulate gravity
+            velocity.y += gravity * Time.deltaTime;
+            transform.position += (Vector3)(velocity * Time.deltaTime);
+
+            // Bounce once
+            if (transform.position.y <= groundY)
+            {
+                transform.position = new Vector3(transform.position.x, groundY, transform.position.z);
+                velocity.y = -velocity.y * bounceDampen;
+                if (velocity.y < 0.1f) velocity.y = 0;
+
+                // After 0.5s, start homing
+                DOVirtual.DelayedCall(homingDelay, () => homing = true);
+            }
+        }
+        else
+        {
+            // Accelerate toward UI
+            Vector2 dir = ((Vector2)uiWorldPos - (Vector2)transform.position).normalized;
+            velocity += dir * homingAcceleration * Time.deltaTime;
+            velocity = Vector2.ClampMagnitude(velocity, maxHomingSpeed);
+            transform.position += (Vector3)(velocity * Time.deltaTime);
+
+            // Collect
+            if (Vector2.Distance(transform.position, uiWorldPos) < collectDistance)
+                Collect();
+        }
+    }
+
+    private void Collect()
+    {
+        homing = false;
+
+        sr.DOFade(0f, 0.2f).OnComplete(() =>
+        {
+            // 🔑 Increment coin counter here
+            if (CoinUI.Instance != null)
+                CoinUI.Instance.AddCoins(value);
+
+            CoinManager.Instance.DespawnCoin(this);
+        });
+    }
+}
