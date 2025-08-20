@@ -7,8 +7,15 @@ public class CoinManager : MonoBehaviour
     private Camera mainCam;
     public static CoinManager Instance;
 
+    [Header("Coin Prefabs")]
+    public GameObject goldCoinPrefab;
+    public GameObject silverCoinPrefab;
+    public GameObject bronzeCoinPrefab;
+    
+    private Dictionary<CoinType, Queue<Coin>> coinPools = new Dictionary<CoinType, Queue<Coin>>();
+    private Dictionary<CoinType, GameObject> prefabMap = new Dictionary<CoinType, GameObject>();
+
     [Header("Pooling")]
-    public GameObject coinPrefab;
     public int poolSize = 50;
 
     [Header("UI Target")]
@@ -23,13 +30,25 @@ public class CoinManager : MonoBehaviour
     {
         if (Instance == null) Instance = this;
 
-        // Prewarm pool
-        for (int i = 0; i < poolSize; i++)
+        // Map prefabs
+        prefabMap[CoinType.Gold] = goldCoinPrefab;
+        prefabMap[CoinType.Silver] = silverCoinPrefab;
+        prefabMap[CoinType.Bronze] = bronzeCoinPrefab;
+
+        // Create pool for each type
+        foreach (var type in System.Enum.GetValues(typeof(CoinType)))
         {
-            GameObject obj = Instantiate(coinPrefab, transform);
-            Coin coin = obj.GetComponent<Coin>();
-            obj.SetActive(false);
-            pool.Enqueue(coin);
+            CoinType coinType = (CoinType)type;
+            coinPools[coinType] = new Queue<Coin>();
+
+            for (int i = 0; i < poolSize; i++)
+            {
+                GameObject obj = Instantiate(prefabMap[coinType], transform);
+                Coin coin = obj.GetComponent<Coin>();
+                coin.coinType = coinType;
+                obj.SetActive(false);
+                coinPools[coinType].Enqueue(coin);
+            }
         }
     }
 
@@ -64,14 +83,14 @@ public class CoinManager : MonoBehaviour
         lastHeight = Screen.height;
     }
 
-    public Coin SpawnCoin(Vector3 position)
+    public Coin SpawnCoin(Vector3 position, CoinType type, CoinSpawner spawner)
     {
-        if (pool.Count == 0) return null;
+        if (!coinPools.ContainsKey(type) || coinPools[type].Count == 0) return null;
 
-        Coin coin = pool.Dequeue();
+        Coin coin = coinPools[type].Dequeue();
         coin.gameObject.SetActive(true);
         coin.transform.position = position;
-        coin.Initialize();
+        coin.Initialize(spawner);
         activeCoins.Add(coin);
         return coin;
     }

@@ -4,8 +4,8 @@ using System.Collections;
 public class CoinSpawner : MonoBehaviour
 {
     public static CoinSpawner Instance;
-
-    public int coinsToSpawn = 10;
+    [SerializeField] private CoinType spawnType = CoinType.Gold;
+    [SerializeField] private int coinsToSpawn = 5;
     public float spawnInterval = 0.1f;
 
     private Collider2D col;
@@ -32,7 +32,7 @@ public class CoinSpawner : MonoBehaviour
         {
             float randomX = Random.Range(col.bounds.min.x, col.bounds.max.x);
             Vector3 spawnPos = new Vector3(randomX, col.bounds.max.y, 0f);
-            CoinManager.Instance.SpawnCoin(spawnPos);
+            CoinManager.Instance.SpawnCoin(spawnPos, spawnType, this);
             yield return new WaitForSeconds(spawnInterval);
         }
     }

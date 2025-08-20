@@ -5,6 +5,7 @@ public class Coin : MonoBehaviour
 {
     [Header("Coin Settings")]
     public int value = 1;
+    public CoinType coinType;
 
     [Header("Motion")]
     public float gravity = -9.8f;
@@ -25,7 +26,7 @@ public class Coin : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
     }
 
-    public void Initialize()
+    public void Initialize(CoinSpawner spawner)
     {
         // Start tiny, scale up smoothly
         transform.localScale = Vector3.zero;
@@ -35,7 +36,7 @@ public class Coin : MonoBehaviour
         velocity = new Vector2(0, initialUpVelocity);
 
         // Record ground (spawner collider Y)
-        groundY = CoinSpawner.Instance.GetGroundY();
+        groundY = spawner.GetGroundY();
         homing = false;
         sr.color = Color.white;
     }
