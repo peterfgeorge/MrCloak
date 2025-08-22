@@ -55,32 +55,29 @@ public class CoinManager : MonoBehaviour
     void Start()
     {
         mainCam = GameObject.Find("Cinemachine Brain").GetComponent<Camera>();
-        CacheUIWorldPos();
+        GetUIWorldPos();
     }
 
     void Update()
     {
-        // Update UI world pos only if screen resized
-        // if (Screen.width != lastWidth || Screen.height != lastHeight)
-        CacheUIWorldPos();
+        Vector3 targetWorldPos = GetUIWorldPos();
 
         // Update all active coins
         for (int i = 0; i < activeCoins.Count; i++)
-            activeCoins[i].ManagedUpdate(uiWorldPos);
+            activeCoins[i].ManagedUpdate(targetWorldPos);
     }
 
-    private int lastWidth, lastHeight;
-    private void CacheUIWorldPos()
+    private Vector3 GetUIWorldPos()
     {
-        // Get the screen position of the UI element
+        if (uiTarget == null || mainCam == null)
+            return Vector3.zero;
+
+        // Always convert the UI's current screen position to world position
         Vector3 uiScreenPos = uiTarget.position;
 
-        // Convert screen position to world position at Z = 0 (your coin plane)
-        uiWorldPos = mainCam.ScreenToWorldPoint(new Vector3(uiScreenPos.x, uiScreenPos.y, 0f));
-
-        // Cache screen size for detecting resize
-        lastWidth = Screen.width;
-        lastHeight = Screen.height;
+        // coinZ = the Z-plane your coins exist on
+        float coinZ = 0f; 
+        return mainCam.ScreenToWorldPoint(new Vector3(uiScreenPos.x, uiScreenPos.y, coinZ));
     }
 
     public Coin SpawnCoin(Vector3 position, CoinType type, CoinSpawner spawner)

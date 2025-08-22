@@ -12,6 +12,7 @@ namespace MrCloak.Player
         public TextMeshProUGUI promptText; // Assign your TMP text field
         public string message = "[E] Pick up Note";
         public float fadeDuration = 0.5f;
+        public bool pushBox = false;
 
         [Header("Pickup Event")]
         public UnityEvent onPickup; // Drag functions into this in the inspector
@@ -25,13 +26,13 @@ namespace MrCloak.Player
             //todo: Migrate to new input system
             //todo: Player should handle interaction trigger & range filtering
             //todo: Possibly create game settings scriptable object that handles animation speeds
-        
+
             GameObject gameSystems = GameObject.Find("Game Systems");
             Transform interactGroup = gameSystems.transform.Find("Canvas/Interact Group");
             promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
             Transform promptTextTransform = interactGroup.Find("Interact Prompt");
             promptText = promptTextTransform.GetComponent<TextMeshProUGUI>();
-        
+
             if (promptCanvasGroup != null)
             {
                 promptCanvasGroup.alpha = 0f;
@@ -47,6 +48,10 @@ namespace MrCloak.Player
                 UIFadeUtils.InstantHide(promptCanvasGroup);
                 onPickup?.Invoke();
 
+            } else if (isPlayerInRange && Keyboard.current.eKey.wasReleasedThisFrame && pushBox)
+            {
+                Debug.Log("Released box: " + gameObject.name);
+                ShowPrompt();
             }
         }
 
