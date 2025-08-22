@@ -17,6 +17,9 @@ namespace MrCloak.Player
         [Header("Pickup Event")]
         public UnityEvent onPickup; // Drag functions into this in the inspector
 
+        [Header("Release Event")]
+        public UnityEvent onRelease; // Drag functions into this in the inspector
+
         private bool isPlayerInRange = false;
         private bool isFading = false;
 
@@ -51,6 +54,7 @@ namespace MrCloak.Player
             } else if (isPlayerInRange && Keyboard.current.eKey.wasReleasedThisFrame && pushBox)
             {
                 Debug.Log("Released box: " + gameObject.name);
+                onRelease?.Invoke();
                 ShowPrompt();
             }
         }
