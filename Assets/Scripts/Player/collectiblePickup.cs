@@ -59,6 +59,7 @@ namespace MrCloak.Player
                 onRelease?.Invoke();
                 ShowPrompt();
                 pushBox = false;
+                isPlayerInRange = true;
             }
         }
 
@@ -75,9 +76,12 @@ namespace MrCloak.Player
         {
             if (other.CompareTag("Player"))
             {
-                Debug.Log("Player exited range: " + gameObject.name);
-                isPlayerInRange = false;
-                HidePrompt();
+                if (!pushBox)
+                {
+                    Debug.Log("Player exited range: " + gameObject.name);
+                    isPlayerInRange = false;
+                    HidePrompt();
+                }
             }
         }
 

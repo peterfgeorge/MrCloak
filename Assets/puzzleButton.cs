@@ -5,6 +5,7 @@ using MoreMountains.Feedbacks;
 public class puzzleButton : MonoBehaviour
 {
     public List<GameObject> puzzleDoors = new List<GameObject>();
+    private List<GameObject> collisions = new List<GameObject>();
     public Animator animator;
     public MMF_Player rumbleFeedback;
 
@@ -21,9 +22,11 @@ public class puzzleButton : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log("Collided with: " + collision.gameObject.name);
         animator.Play("Button Down");
-        if(rumbleFeedback)
-                    rumbleFeedback.PlayFeedbacks();
+        collisions.Add(collision.gameObject);
+        if (rumbleFeedback)
+            rumbleFeedback.PlayFeedbacks();
         // Debug.Log("Button Pressed");
         foreach (GameObject door in puzzleDoors)
         {
@@ -33,9 +36,13 @@ public class puzzleButton : MonoBehaviour
 
     void OnTriggerExit2D(Collider2D collision)
     {
+        collisions.Remove(collision.gameObject);
+        if (collisions.Count > 0) return;
+
         animator.Play("Button Up");
-        if(rumbleFeedback)
-                    rumbleFeedback.PlayFeedbacks();
+        Debug.Log("List of all current collisions: " + collisions.Count);
+        if (rumbleFeedback)
+            rumbleFeedback.PlayFeedbacks();
         // Debug.Log("Button Released");
         foreach (GameObject door in puzzleDoors)
         {

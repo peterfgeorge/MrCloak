@@ -53,6 +53,14 @@ namespace MrCloak.Player
 
         private bool _wasInLight;
         private bool guardsHaveBeenAlerted = false;
+
+        public enum MovementState
+        {
+            Regular,
+            HorizontalOnly,
+            VerticalOnly
+        }
+        public MovementState currentState = MovementState.Regular;
     
         void Start()
         {
@@ -162,8 +170,9 @@ namespace MrCloak.Player
         {
             if (_dead) return;
 
+            Vector2 adjustedMovement = ApplyMovementRestrictions(movement);
             float targetSpeed = isRolling ? rollSpeed : moveSpeed;
-            Vector2 targetVelocity = movement.normalized * targetSpeed;
+            Vector2 targetVelocity = adjustedMovement.normalized * targetSpeed;
 
             // Determine if we're accelerating or decelerating
             float rate = (movement.sqrMagnitude > 0.01f) ? acceleration : deceleration;
@@ -174,6 +183,26 @@ namespace MrCloak.Player
                 transform.eulerAngles = new Vector3(0, 180, 0);
             else if (movement.x > 0.1 && canFlip)
                 transform.eulerAngles = Vector3.zero;
+        }
+
+        private Vector2 ApplyMovementRestrictions(Vector2 input)
+        {
+            switch (currentState)
+            {
+                case MovementState.Regular:
+                    return input;
+
+                case MovementState.HorizontalOnly:
+                    // Only allow left/right and diagonals that include horizontal
+                    return new Vector2(input.x, (input.x != 0) ? input.y : 0f);
+
+                case MovementState.VerticalOnly:
+                    // Only allow up/down and diagonals that include vertical
+                    return new Vector2((input.y != 0) ? input.x : 0f, input.y);
+
+                default:
+                    return input;
+            }
         }
 
         private void StartRoll(InputAction.CallbackContext callbackContext)

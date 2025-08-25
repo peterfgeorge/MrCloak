@@ -143,7 +143,7 @@ namespace MrCloak.Enemies
 
         void OnTriggerExit2D(Collider2D collision)
         {
-            Debug.Log($"No longer chasing {collision.gameObject.name}");
+            // Debug.Log($"No longer chasing {collision.gameObject.name}");
             if (chaseArea != null && collision.gameObject == chaseArea.gameObject) {
                 HenchmanWait();
             }
@@ -158,7 +158,7 @@ namespace MrCloak.Enemies
         }
 
         void HenchmanWait() {
-            Debug.Log("Henchman waiting");
+            // Debug.Log("Henchman waiting");
             chasing = false;
             _parentAi.canMove = false;
             animator.SetBool("IsChasing", false);

@@ -205,9 +205,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   promptCanvasGroup: {fileID: 0}
   promptText: {fileID: 0}
-  message: '[E] Pick up Note'
+  message: '[E] Push Box'
   fadeDuration: 0.5
-  pushBox: 1
+  pushBox: 0
   onPickup:
     m_PersistentCalls:
       m_Calls:
@@ -228,7 +228,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 9009439567777171243}
         m_TargetAssemblyTypeName: PushBox, Assembly-CSharp
-        m_MethodName: ResetToIdle
+        m_MethodName: Release
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

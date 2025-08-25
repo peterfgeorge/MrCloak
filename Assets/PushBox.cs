@@ -59,6 +59,7 @@ public class PushBox : MonoBehaviour
             playerAnimator.Play("PlayerPushFront");
             playerJoint.anchor = Vector2.zero;
             playerJoint.connectedAnchor = Vector2.zero;
+            playerController.currentState = PlayerController.MovementState.VerticalOnly;
         }
         else if (playerPosition.y - boxPosition.y > .642f)
         {
@@ -66,6 +67,7 @@ public class PushBox : MonoBehaviour
             playerAnimator.Play("PlayerPushBack");
             playerJoint.anchor = new Vector2(0, -1.3f);
             playerJoint.connectedAnchor = Vector2.zero;
+            playerController.currentState = PlayerController.MovementState.VerticalOnly;
         }
         else if (playerPosition.x < boxPosition.x)
         {
@@ -73,6 +75,7 @@ public class PushBox : MonoBehaviour
             playerAnimator.Play("PlayerPush");
             playerJoint.anchor = new Vector2(1.25f, -1f);
             playerJoint.connectedAnchor = Vector2.zero;
+            playerController.currentState = PlayerController.MovementState.HorizontalOnly;
 
             if (player.transform.eulerAngles.y == 180)
                 player.transform.eulerAngles = Vector3.zero;
@@ -83,6 +86,7 @@ public class PushBox : MonoBehaviour
             playerAnimator.Play("PlayerPush");
             playerJoint.anchor = new Vector2(-1.22f, -1f);
             playerJoint.connectedAnchor = Vector2.zero;
+            playerController.currentState = PlayerController.MovementState.HorizontalOnly;
 
             if (player.transform.eulerAngles.y == 0)
                 player.transform.eulerAngles = new Vector3(0, 180, 0);
@@ -100,9 +104,11 @@ public class PushBox : MonoBehaviour
         Destroy(playerJoint);
         isPushing = false;
         playerAnimator.Play("PlayerIdle");
+        playerAnimator.speed = 1;
         GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
         playerController.canFlip = true;
         playerController.canRoll = true;
         playerController.moveSpeed = 6;
+        playerController.currentState = PlayerController.MovementState.Regular;
     }
 }
