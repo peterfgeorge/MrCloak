@@ -12,6 +12,7 @@ public class PushBox : MonoBehaviour
     private Vector2 playerPosition;
     private Vector2 boxPosition;
     private bool isPushing = false;
+    private FixedJoint2D playerJoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,8 +27,6 @@ public class PushBox : MonoBehaviour
     {
         if (isPushing)
         {
-            GetComponent<Rigidbody2D>().linearVelocity = player.GetComponent<Rigidbody2D>().linearVelocity;
-            
             if (player.GetComponent<Rigidbody2D>().linearVelocity == Vector2.zero)
             {
                 playerAnimator.speed = 0;
@@ -45,23 +44,48 @@ public class PushBox : MonoBehaviour
         playerPosition = playerSprite.transform.position;
         boxPosition = transform.position;
         GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeRotation;
-        
+        playerJoint = player.AddComponent<FixedJoint2D>();
+        playerJoint.connectedBody = GetComponent<Rigidbody2D>();
+        playerJoint.autoConfigureConnectedAnchor = false;
+        playerController.canFlip = false;
+        playerController.canRoll = false;
+        playerController.moveSpeed = 2;
+
+
+
         if (playerPosition.y < boxPosition.y)
         {
             Debug.Log("Player is below box");
             playerAnimator.Play("PlayerPushFront");
+            playerJoint.anchor = Vector2.zero;
+            playerJoint.connectedAnchor = Vector2.zero;
         }
         else if (playerPosition.y - boxPosition.y > .642f)
         {
             Debug.Log("Player is above box");
+            playerAnimator.Play("PlayerPushBack");
+            playerJoint.anchor = new Vector2(0, -1.3f);
+            playerJoint.connectedAnchor = Vector2.zero;
         }
         else if (playerPosition.x < boxPosition.x)
         {
             Debug.Log("Player is left of box");
+            playerAnimator.Play("PlayerPush");
+            playerJoint.anchor = new Vector2(1.25f, -1f);
+            playerJoint.connectedAnchor = Vector2.zero;
+
+            if (player.transform.eulerAngles.y == 180)
+                player.transform.eulerAngles = Vector3.zero;
         }
         else if (playerPosition.x > boxPosition.x)
         {
             Debug.Log("Player is right of box");
+            playerAnimator.Play("PlayerPush");
+            playerJoint.anchor = new Vector2(-1.22f, -1f);
+            playerJoint.connectedAnchor = Vector2.zero;
+
+            if (player.transform.eulerAngles.y == 0)
+                player.transform.eulerAngles = new Vector3(0, 180, 0);
         }
         else
         {
@@ -71,13 +95,14 @@ public class PushBox : MonoBehaviour
         }
     }
 
-    public void ResetToIdle()
+    public void Release()
     {
+        Destroy(playerJoint);
+        isPushing = false;
         playerAnimator.Play("PlayerIdle");
-    }
-
-    public void OnTriggerExit2D(Collider2D other)
-    {
-        ResetToIdle();
+        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
+        playerController.canFlip = true;
+        playerController.canRoll = true;
+        playerController.moveSpeed = 6;
     }
 }

@@ -45,23 +45,26 @@ namespace MrCloak.Player
 
         private void Update()
         {
+            Debug.Log("Player in range: " + isPlayerInRange);
             if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
             {
                 Debug.Log("Picked up collectible: " + gameObject.name);
                 UIFadeUtils.InstantHide(promptCanvasGroup);
                 onPickup?.Invoke();
-
-            } else if (isPlayerInRange && Keyboard.current.eKey.wasReleasedThisFrame && pushBox)
+                pushBox = true;
+            }
+            if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox)
             {
                 Debug.Log("Released box: " + gameObject.name);
                 onRelease?.Invoke();
                 ShowPrompt();
+                pushBox = false;
             }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player"))
+            if (other.CompareTag("Player") && !pushBox)
             {
                 isPlayerInRange = true;
                 ShowPrompt();
@@ -72,6 +75,7 @@ namespace MrCloak.Player
         {
             if (other.CompareTag("Player"))
             {
+                Debug.Log("Player exited range: " + gameObject.name);
                 isPlayerInRange = false;
                 HidePrompt();
             }

@@ -26,6 +26,8 @@ namespace MrCloak.Player
         private Vector2 movement;
         public bool isRolling;
         public float rollCooldown = 1.5f;
+        public bool canFlip = true;
+        public bool canRoll = true;
 
         private GameObject playerSprite;
         private Animator animator;
@@ -168,19 +170,20 @@ namespace MrCloak.Player
 
             rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, rate * Time.fixedDeltaTime);
 
-            if (movement.x < -0.1)
+            if (movement.x < -0.1 && canFlip)
                 transform.eulerAngles = new Vector3(0, 180, 0);
-            else if (movement.x > 0.1)
+            else if (movement.x > 0.1 && canFlip)
                 transform.eulerAngles = Vector3.zero;
         }
 
         private void StartRoll(InputAction.CallbackContext callbackContext)
         {
+            if (!canRoll) return;
             if (!isRolling && rollCooldown >= 1.5f && (Math.Abs(movement.x) > .1f || Math.Abs(movement.y) > .1))
             {
                 isRolling = true;
                 animator.SetBool("IsRolling", true);
-                if(rollUseFeedback)
+                if (rollUseFeedback)
                     rollUseFeedback.PlayFeedbacks();
             }
         }
