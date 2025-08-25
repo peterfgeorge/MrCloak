@@ -45,17 +45,17 @@ namespace MrCloak.Player
 
         private void Update()
         {
-            Debug.Log("Player in range: " + isPlayerInRange);
+            // Debug.Log("Player in range: " + isPlayerInRange);
             if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
             {
-                Debug.Log("Picked up collectible: " + gameObject.name);
+                // Debug.Log("Picked up collectible: " + gameObject.name);
                 UIFadeUtils.InstantHide(promptCanvasGroup);
                 onPickup?.Invoke();
                 pushBox = true;
             }
             if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox)
             {
-                Debug.Log("Released box: " + gameObject.name);
+                // Debug.Log("Released box: " + gameObject.name);
                 onRelease?.Invoke();
                 ShowPrompt();
                 pushBox = false;

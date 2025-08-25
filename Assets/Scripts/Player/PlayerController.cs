@@ -57,8 +57,10 @@ namespace MrCloak.Player
         public enum MovementState
         {
             Regular,
-            HorizontalOnly,
-            VerticalOnly
+            PushRight,
+            PushLeft,
+            PushUp,
+            PushDown
         }
         public MovementState currentState = MovementState.Regular;
     
@@ -192,11 +194,13 @@ namespace MrCloak.Player
                 case MovementState.Regular:
                     return input;
 
-                case MovementState.HorizontalOnly:
+                case MovementState.PushRight:
+                case MovementState.PushLeft:
                     // Only allow left/right and diagonals that include horizontal
                     return new Vector2(input.x, (input.x != 0) ? input.y : 0f);
 
-                case MovementState.VerticalOnly:
+                case MovementState.PushUp:
+                case MovementState.PushDown:
                     // Only allow up/down and diagonals that include vertical
                     return new Vector2((input.y != 0) ? input.x : 0f, input.y);
 

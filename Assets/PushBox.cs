@@ -6,6 +6,7 @@ using UnityEngine;
 public class PushBox : MonoBehaviour
 {
     private GameObject player;
+    private Rigidbody2D playerRb;
     private PlayerController playerController;
     private GameObject playerSprite;
     private Animator playerAnimator;
@@ -20,6 +21,7 @@ public class PushBox : MonoBehaviour
         playerSprite = player.transform.Find("PlayerSprite").gameObject;
         playerAnimator = playerSprite.GetComponent<Animator>();
         playerController = player.GetComponent<PlayerController>();
+        playerRb = player.GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -34,6 +36,42 @@ public class PushBox : MonoBehaviour
             else
             {
                 playerAnimator.speed = 1;
+            }
+            if (playerController.currentState == PlayerController.MovementState.PushUp)
+            {
+                Debug.Log("Pushing Up");
+                if (playerRb.linearVelocityY < 0)
+                {
+                    playerAnimator.SetBool("IsPulling", true);
+                }
+                else
+                {
+                    playerAnimator.SetBool("IsPulling", false);
+                }
+            }
+            else if (playerController.currentState == PlayerController.MovementState.PushRight)
+            {
+                Debug.Log("Pushing Right");
+                if (playerRb.linearVelocityX < 0)
+                {
+                    playerAnimator.SetBool("IsPulling", true);
+                }
+                else
+                {
+                    playerAnimator.SetBool("IsPulling", false);
+                }
+            }
+            else if(playerController.currentState == PlayerController.MovementState.PushLeft)
+            {
+                Debug.Log("Pushing Left");
+                if (playerRb.linearVelocityX > 0)
+                {
+                    playerAnimator.SetBool("IsPulling", true);
+                }
+                else
+                {
+                    playerAnimator.SetBool("IsPulling", false);
+                }
             }
         }
     }
@@ -55,38 +93,38 @@ public class PushBox : MonoBehaviour
 
         if (playerPosition.y < boxPosition.y)
         {
-            Debug.Log("Player is below box");
+            // Debug.Log("Player is below box");
             playerAnimator.Play("PlayerPushFront");
             playerJoint.anchor = Vector2.zero;
             playerJoint.connectedAnchor = Vector2.zero;
-            playerController.currentState = PlayerController.MovementState.VerticalOnly;
+            playerController.currentState = PlayerController.MovementState.PushUp;
         }
         else if (playerPosition.y - boxPosition.y > .642f)
         {
-            Debug.Log("Player is above box");
+            // Debug.Log("Player is above box");
             playerAnimator.Play("PlayerPushBack");
             playerJoint.anchor = new Vector2(0, -1.3f);
             playerJoint.connectedAnchor = Vector2.zero;
-            playerController.currentState = PlayerController.MovementState.VerticalOnly;
+            playerController.currentState = PlayerController.MovementState.PushDown;
         }
         else if (playerPosition.x < boxPosition.x)
         {
-            Debug.Log("Player is left of box");
+            // Debug.Log("Player is left of box");
             playerAnimator.Play("PlayerPush");
             playerJoint.anchor = new Vector2(1.25f, -1f);
             playerJoint.connectedAnchor = Vector2.zero;
-            playerController.currentState = PlayerController.MovementState.HorizontalOnly;
+            playerController.currentState = PlayerController.MovementState.PushRight;
 
             if (player.transform.eulerAngles.y == 180)
                 player.transform.eulerAngles = Vector3.zero;
         }
         else if (playerPosition.x > boxPosition.x)
         {
-            Debug.Log("Player is right of box");
+            // Debug.Log("Player is right of box");
             playerAnimator.Play("PlayerPush");
             playerJoint.anchor = new Vector2(-1.22f, -1f);
             playerJoint.connectedAnchor = Vector2.zero;
-            playerController.currentState = PlayerController.MovementState.HorizontalOnly;
+            playerController.currentState = PlayerController.MovementState.PushLeft;
 
             if (player.transform.eulerAngles.y == 0)
                 player.transform.eulerAngles = new Vector3(0, 180, 0);
@@ -104,6 +142,7 @@ public class PushBox : MonoBehaviour
         Destroy(playerJoint);
         isPushing = false;
         playerAnimator.Play("PlayerIdle");
+        playerAnimator.SetBool("IsPulling", false);
         playerAnimator.speed = 1;
         GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
         playerController.canFlip = true;
