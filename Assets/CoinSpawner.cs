@@ -4,9 +4,17 @@ using System.Collections;
 public class CoinSpawner : MonoBehaviour
 {
     public static CoinSpawner Instance;
-    [SerializeField] private CoinType spawnType = CoinType.Gold;
-    [SerializeField] private int coinsToSpawn = 5;
+
+    [Header("Chest Type")]
+    public bool isPowerUpChest = false;   // Toggle in inspector
+
+    [Header("Coin Chest Settings")]
+    [SerializeField] public CoinType spawnType = CoinType.Gold;
+    [SerializeField] public int coinsToSpawn = 5;
     public float spawnInterval = 0.1f;
+
+    [Header("PowerUp Chest Settings")]
+    public GameObject powerUpItem; // Shows only if isPowerUpChest == true
 
     private Collider2D col;
 
