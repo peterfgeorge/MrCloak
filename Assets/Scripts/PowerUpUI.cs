@@ -2,10 +2,10 @@ using MrCloak.Player;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RollUI : MonoBehaviour
+public class PowerUpUI : MonoBehaviour
 {
-    [SerializeField] public Image rollEmpty;
-    [SerializeField] public Image rollFull;
+    [SerializeField] public Image emptyImage;
+    [SerializeField] public Image fullImage;
 
     private GameObject player;
     private bool isRolling;
@@ -16,17 +16,17 @@ public class RollUI : MonoBehaviour
     void Start()
     {
         player = GameObject.Find("Player");
-        rollEmpty.type = Image.Type.Filled;
-        rollFull.type = Image.Type.Filled;
+        emptyImage.type = Image.Type.Filled;
+        fullImage.type = Image.Type.Filled;
 
-        rollEmpty.fillMethod = Image.FillMethod.Vertical;
-        rollFull.fillMethod = Image.FillMethod.Vertical;
+        emptyImage.fillMethod = Image.FillMethod.Vertical;
+        fullImage.fillMethod = Image.FillMethod.Vertical;
 
-        rollEmpty.fillOrigin = (int)Image.OriginVertical.Top;
-        rollFull.fillOrigin = (int)Image.OriginVertical.Bottom;
+        emptyImage.fillOrigin = (int)Image.OriginVertical.Top;
+        fullImage.fillOrigin = (int)Image.OriginVertical.Bottom;
 
-        rollEmpty.fillAmount = 0f;
-        rollFull.fillAmount = 3f;
+        emptyImage.fillAmount = 0f;
+        fullImage.fillAmount = 3f;
     }
 
     // Update is called once per frame
@@ -37,16 +37,16 @@ public class RollUI : MonoBehaviour
 
         if (isRolling)
         {
-            rollFull.fillAmount = 0f;
-            rollEmpty.fillAmount = 1f;
+            fullImage.fillAmount = 0f;
+            emptyImage.fillAmount = 1f;
         }
         else
         {
             percentageFilled = rollCooldown / 1.5f;
             percentageDifference = 1 - percentageFilled;
 
-            rollFull.fillAmount = percentageFilled;
-            rollEmpty.fillAmount = percentageDifference;
+            fullImage.fillAmount = percentageFilled;
+            emptyImage.fillAmount = percentageDifference;
         }        
     }
 }
