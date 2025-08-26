@@ -14,7 +14,7 @@ public class CoinSpawner : MonoBehaviour
     public float spawnInterval = 0.1f;
 
     [Header("PowerUp Chest Settings")]
-    public GameObject powerUpItem; // Shows only if isPowerUpChest == true
+    [SerializeField] public PowerUpType powerUpType = PowerUpType.Blowhorn;
 
     private Collider2D col;
 
@@ -47,19 +47,14 @@ public class CoinSpawner : MonoBehaviour
 
     public void SpawnPowerUp()
     {
-        if (powerUpItem != null)
-        {
-            Debug.Log("Spawning PowerUp Item");
-            Vector3 spawnPos = new Vector3(col.bounds.center.x, col.bounds.max.y, 0f);
-            PowerUpPickup newItem = Instantiate(powerUpItem, spawnPos, Quaternion.identity).GetComponent<PowerUpPickup>();
-            PowerUpPickup p = Instantiate(powerUpItem, spawnPos, Quaternion.identity).GetComponent<PowerUpPickup>();
-            p.Initialize(Vector3.zero); // Target pos will be set in Initialize
-            // newItem.Initialize(Player.Instance.transform.position);
-        }
-        else
-        {
-            Debug.LogWarning("PowerUp Item not assigned in CoinSpawner.");
-        }
+        if (PowerUpManager.Instance == null) Debug.LogError("PowerUpManager.Instance is null!");
+        if (PowerUpManager.Instance.uiTarget == null) Debug.LogError("UI target is null!");
+        if (powerUpType == null) Debug.LogError("PowerUpType is null!");
+        if (this == null) Debug.LogError("CoinSpawner (this) is null!");
+
+        Debug.Log($"Spawning PowerUp of type: {powerUpType} at {col.bounds.center}");
+        Vector3 spawnPos = new Vector3(col.bounds.center.x, col.bounds.max.y, 0f);
+        PowerUpManager.Instance.SpawnPowerUp(spawnPos, powerUpType);
     }
 
     public float GetGroundY()

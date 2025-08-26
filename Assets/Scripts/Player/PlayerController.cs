@@ -63,7 +63,7 @@ namespace MrCloak.Player
             PushDown
         }
         public MovementState currentState = MovementState.Regular;
-    
+
         void Start()
         {
             Time.timeScale = 1f;
@@ -229,7 +229,7 @@ namespace MrCloak.Player
         }
 
         void OnCollisionEnter2D(Collision2D collision) {
-            Debug.Log($"Collision with {collision.gameObject.name} ({collision.gameObject.tag})");
+            // Debug.Log($"Collision with {collision.gameObject.name} ({collision.gameObject.tag})");
             if (collision.gameObject.tag.Equals("Enemy"))
             {
                 // GameOver().DontAwait();

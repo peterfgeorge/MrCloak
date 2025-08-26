@@ -21,7 +21,7 @@ public class CoinSpawnerEditor : Editor
         }
         else // If PowerUp Chest → show PowerUp Item field
         {
-            spawner.powerUpItem = (GameObject)EditorGUILayout.ObjectField("PowerUp Item", spawner.powerUpItem, typeof(GameObject), false);
+            spawner.powerUpType = (PowerUpType)EditorGUILayout.EnumPopup("PowerUp Type", spawner.powerUpType);
         }
 
         // Ensure changes are saved

@@ -102,6 +102,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5265023341057116615}
+  - component: {fileID: -6311564177952064361}
   m_Layer: 0
   m_Name: Blowhorn
   m_TagString: Untagged
@@ -125,6 +126,27 @@ Transform:
   - {fileID: 2024543177127144126}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-6311564177952064361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4594925547364323355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3baf6c8a2b93c842a741b68bbf6b541, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  growDuration: 0.5
+  growUpwardOffset: 0.5
+  bobDistance: 0.2
+  bobDuration: 0.5
+  bobLoops: 2
+  homingAcceleration: 30
+  maxHomingSpeed: 15
+  collectDistance: 0.5
+  targetPos: {x: 0, y: 0, z: 0}
 --- !u!1 &4981563346483332495
 GameObject:
   m_ObjectHideFlags: 0
