@@ -3,27 +3,42 @@ using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using Ink.Runtime;
+using TMPro;
 
 public class DialogueManager : MonoBehaviour
 {
     public TextAsset inkFile;
     public GameObject textbox;
-    public GameObject customButton;
-    public GameObject optionPanel;
+    public GameObject choicePrefab;   // prefab with a TextMeshProUGUI
+    public GameObject cursorPrefab;   // prefab with a TextMeshProUGUI ">"
     public bool isTalking = false;
 
     static Story story;
-    Text nametag;
-    Text message;
+    TMP_Text nametag;
+    TMP_Text message;
     List<string> tags;
     static Choice choiceSelected;
+    RectTransform textBoxRect; // assign in inspector
+    List<TextMeshProUGUI> choiceTexts;
+    private float choiceWidth;
+
+    int currentChoiceIndex = 0;
+    GameObject cursor;
+    RectTransform cursorRT;
     void Start()
     {
         story = new Story(inkFile.text);
-        nametag = textbox.transform.GetChild(0).GetComponent<Text>();
-        message = textbox.transform.GetChild(1).GetComponent<Text>();
+        //nametag = textbox.transform.GetChild(0).GetComponent<TMP_Text>();
+        message = textbox.transform.GetChild(0).GetComponent<TMP_Text>();
         tags = new List<string>();
         choiceSelected = null;
+
+        textBoxRect = textbox.GetComponent<RectTransform>();
+        float totalWidth = textBoxRect.rect.width;
+        choiceWidth = totalWidth / story.currentChoices.Count;
+
+        cursor = Instantiate(cursorPrefab, textBoxRect);
+        cursorRT = cursor.GetComponent<RectTransform>();
     }
 
     void Update()
@@ -33,7 +48,7 @@ public class DialogueManager : MonoBehaviour
             //is there more to the story
             if (story.canContinue)
             {
-                nametag.text = "Gerald";
+                //nametag.text = "Gerald";
                 AdvanceDialogue();
 
                 //Are there any choices?
@@ -47,12 +62,31 @@ public class DialogueManager : MonoBehaviour
                 }
             }
         }
+
+        if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+        {
+            currentChoiceIndex = (currentChoiceIndex + 1) % choiceTexts.Count;
+            UpdateCursorPosition();
+        }
+        else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
+        {
+            currentChoiceIndex = (currentChoiceIndex - 1 + choiceTexts.Count) % choiceTexts.Count;
+            UpdateCursorPosition();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
+        {
+            // confirm selection
+            var selected = story.currentChoices[currentChoiceIndex];
+            story.ChooseChoiceIndex(currentChoiceIndex);
+            AdvanceFromDecision();
+        }
     }
 
     void FinishDialogue()
     {
-        isTalking = false;
-        textbox.SetActive(false);
+        // isTalking = false;
+        // textbox.SetActive(false);
     }
 
     void AdvanceDialogue()
@@ -64,18 +98,18 @@ public class DialogueManager : MonoBehaviour
     }
 
     IEnumerator TypeSentence(string sentence)
-    {
+    { Debug.Log(sentence);
         message.text = "";
         foreach (char letter in sentence.ToCharArray())
         {
             message.text += letter;
             yield return null;
         }
-        CharacterScript tempSpeaker = GameObject.FindObjectOfType<CharacterScript>();
-        if (tempSpeaker.isTalking)
-        {
-            SetAnimation("Idle");
-        }
+        // CharacterScript tempSpeaker = GameObject.FindObjectOfType<CharacterScript>();
+        // if (tempSpeaker.isTalking)
+        // {
+        //     SetAnimation("Idle");
+        // }
         yield return null;
     }
 
@@ -132,22 +166,40 @@ public class DialogueManager : MonoBehaviour
     IEnumerator ShowChoices()
     {
         Debug.Log("Showing choices");
-        List<Choice> _choices = story.currentChoices;
+        choiceTexts = new List<TextMeshProUGUI>();
 
-        for (int i = 0; i < _choices.Count; i++)
+        for (int i = 0; i < story.currentChoices.Count; i++)
         {
-            GameObject tempButton = Instantiate(customButton, optionPanel.transform);
-            tempButton.transform.GetChild(0).GetComponent<Text>().text = _choices[i].text;
-            tempButton.AddComponent<Selectable>();
-            tempButton.GetComponent<Selectable>().element = _choices[i];
-            tempButton.GetComponent<Button>().onClick.AddListener(() => { tempButton.GetComponent<Selectable>().Decide(); });
-        }
+            GameObject temp = Instantiate(choicePrefab, textBoxRect);
+            RectTransform rt = temp.GetComponent<RectTransform>();
 
-        optionPanel.SetActive(true);
+            rt.sizeDelta = new Vector2(choiceWidth, rt.sizeDelta.y);
+            rt.anchoredPosition = new Vector2(i * choiceWidth, 0);
+
+            TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
+            tmp.text = story.currentChoices[i].text;
+
+            choiceTexts.Add(tmp);
+        }
 
         yield return new WaitUntil(() => { return choiceSelected != null; });
 
         AdvanceFromDecision();
+    }
+
+    void UpdateCursorPosition()
+    {
+        RectTransform target = choiceTexts[currentChoiceIndex].GetComponent<RectTransform>();
+        cursorRT.anchoredPosition = target.anchoredPosition + new Vector2(-20f, 0); // shift left
+        UpdateHighlight();
+    }
+
+    void UpdateHighlight()
+    {
+        for (int i = 0; i < choiceTexts.Count; i++)
+        {
+            choiceTexts[i].color = (i == currentChoiceIndex) ? Color.yellow : Color.white;
+        }
     }
 
     // Tells the story which branch to go to
@@ -160,10 +212,10 @@ public class DialogueManager : MonoBehaviour
     // After a choice was made, turn off the panel and advance from that choice
     void AdvanceFromDecision()
     {
-        optionPanel.SetActive(false);
-        for (int i = 0; i < optionPanel.transform.childCount; i++)
+        // optionPanel.SetActive(false);
+        for (int i = 0; i < choiceTexts.Count; i++)
         {
-            Destroy(optionPanel.transform.GetChild(i).gameObject);
+            Destroy(choiceTexts[i].gameObject);
         }
         choiceSelected = null;
         AdvanceDialogue();
