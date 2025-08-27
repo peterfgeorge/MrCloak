@@ -1,3 +1,5 @@
+using MrCloak.Enemies;
+using MrCloak.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,10 +8,14 @@ public class PlayerPowerUps : MonoBehaviour
     public PowerUpType powerUpType;
     private bool actionInProgress;
     private Animator animator;
+    private GameObject player;
+    private PlayerController playerController;
     void Start()
     {
         powerUpType = PowerUpType.None;
         animator = GetComponent<Animator>();
+        player = transform.parent.gameObject;
+        playerController = player.GetComponent<PlayerController>();
     }
 
     void Update()
@@ -20,6 +26,9 @@ public class PlayerPowerUps : MonoBehaviour
             {
                 Debug.Log("Blowhorn activated!");
                 animator.Play("PlayerBlowhorn");
+                playerController.moveSpeed = 0;
+                playerController.canRoll = false;
+                playerController.canFlip = false;
             }
             else if (powerUpType == PowerUpType.Invisibility)
             {
@@ -32,8 +41,15 @@ public class PlayerPowerUps : MonoBehaviour
 
     private void Blowhorn()
     {
+        Debug.Log(player);
         Debug.Log("Blowhorn effect triggered!");
         // Implement blowhorn effect here (e.g., alert guards, stun enemies, etc.)
+        LargeHenchman.AlertAllHenchmen();
+        animator.Play("PlayerIdle");
+        actionInProgress = false;
+        playerController.moveSpeed = 6;
+        playerController.canRoll = true;
+        playerController.canFlip = true;
     }
 
 }

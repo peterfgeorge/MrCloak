@@ -26,6 +26,7 @@ namespace MrCloak.Enemies
         public float footstepTimer = 0.3f;
         [HideIf("@(lights.Count != 0 && !combineLightsAndProximityDetection)")]
         public float detectionRange = 15;
+        public const float DefaultAlertRange = 25f;
         private bool hasFlipped = false;
 
         private Vector3 startingPosition;
@@ -38,12 +39,14 @@ namespace MrCloak.Enemies
         private bool waiting = false;
         private GameObject tempTarget;
         private float _footstepTimer;
+        
     
-        private void Awake() {
+        private void Awake()
+        {
             target = GameObject.FindWithTag("Player").transform;
             startingPosition = transform.position;
             tempTarget = new GameObject("TempTarget");
-            EventBinding<ProjectileHitEvent>.Create(AlertAllHenchmen).Bind(this);
+            EventBinding<ProjectileHitEvent>.Create(e => AlertAllHenchmen(e)).Bind(this);
         }
 
         void Start() {
@@ -112,16 +115,22 @@ namespace MrCloak.Enemies
                     ChasingHenchmen.Remove(this);
                 }
             }
-            if(Vector3.Distance(transform.position, startingPosition) > .3f && !chasing && !waiting) {
+            if ((Vector3.Distance(transform.position, startingPosition) > .3f && !chasing && !waiting) || (Vector3.Distance(transform.position, target.position) < .2f && chasing && !waiting))
+            {
                 // Debug.Log(transform.parent.position + " " + startingPosition);
+                Debug.Log("Too far from start, returning");
                 HenchmanWait();
                 animator.SetBool("IsChasing", false);
                 _parentAi.canMove = false;
-            } else if (Vector3.Distance(transform.position, startingPosition) < .3f && !chasing) {
+            }
+            else if (Vector3.Distance(transform.position, startingPosition) < .3f && !chasing)
+            {
                 // Debug.Log(transform.parent.position + " " + startingPosition);
                 animator.SetBool("IsChasing", false);
+                chasing = false;
+                waiting = false;
                 _parentAi.canMove = false;
-            }
+            } 
         }
 
         public void OnTriggerEnter2D(Collider2D collision)
@@ -168,6 +177,7 @@ namespace MrCloak.Enemies
         void ReturnToOriginalPosition() {
             Debug.Log("Returning to original position");
             tempTarget.transform.position = startingPosition;
+            target = GameObject.FindWithTag("Player").transform;
             parentTarget.target = tempTarget.transform;
             _parentAi.canMove = true;
             animator.SetBool("IsChasing", true);
@@ -175,23 +185,56 @@ namespace MrCloak.Enemies
 
         public async Awaitable Alert(float range, params LightDetection[] alertedLights)
         {
-            if (lights.Any())
+            // CASE 1: Lights are provided
+            if (alertedLights != null && alertedLights.Length > 0)
             {
-                if (lights.Intersect(alertedLights).Any())
+                // If any of the henchman's known lights intersect with the alerted lights
+                if (lights.Any() && lights.Intersect(alertedLights).Any())
+                {
                     Chase();
-                if(!combineLightsAndProximityDetection)
                     return;
+                }
+
+                // If we're not supposed to combine lights + proximity detection, stop here
+                if (lights.Any() && !combineLightsAndProximityDetection)
+                    return;
+
+                // Pick a random light and check distance
+                var randomLight = alertedLights[Random.Range(0, alertedLights.Length)];
+                var path = await GetPathTo(randomLight.transform.position);
+                var distance = path.GetTotalLength();
+
+                if (distance < range)
+                    Chase();
+                else
+                    Debug.Log($"{gameObject.name} decided not to chase, target too far ({distance} / {range})");
+
+                return;
             }
 
-            var randomLight = alertedLights[Random.Range(0, alertedLights.Length)];
-            var path = await GetPathTo(randomLight.transform.position);
-            var distance = path.GetTotalLength();
-            if (distance < range)
-                Chase();
-            else
-                Debug.Log($"{gameObject.name} decided not to chase, as the target was too far ({distance} / {range})");
+            // CASE 2: No lights provided → chase the player
+            if (target != null)
+            {
+                tempTarget.transform.position = target.transform.position;
+                target = tempTarget.transform;
+                var pathToPlayer = await GetPathTo(target.transform.position);
+                var distanceToPlayer = pathToPlayer.GetTotalLength();
+
+                if (distanceToPlayer < range)
+                    Chase();
+                else
+                    Debug.Log($"{gameObject.name} decided not to chase player, too far ({distanceToPlayer} / {range})");
+            }
         }
 
+        public static void AlertAllHenchmen()
+        {
+            foreach (var henchman in Henchmen)
+            {
+                Debug.Log("Alerting henchman");
+                henchman.Alert(DefaultAlertRange, null).DontAwait();
+            }
+        }
         public static void AlertAllHenchmen(ProjectileHitEvent @event) => AlertAllHenchmen(null, @event._alertRange);
         public static void AlertAllHenchmen(LightDetection light, float range)
         {
