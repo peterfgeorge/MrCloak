@@ -7,6 +7,7 @@ using TMPro;
 
 public class DialogueManager : MonoBehaviour
 {
+    public static DialogueManager Instance;
     public TextAsset inkFile;
     public GameObject textbox;
     public GameObject choicePrefab;   // prefab with a TextMeshProUGUI
@@ -21,84 +22,110 @@ public class DialogueManager : MonoBehaviour
     RectTransform textBoxRect; // assign in inspector
     List<TextMeshProUGUI> choiceTexts;
     private float choiceWidth;
+    private float totalWidth;
+    float startX;
+    private bool showingChoices = false;
+    private bool canSelectInput = true;
+    private bool dialogueActive = false;
 
     int currentChoiceIndex = 0;
     GameObject cursor;
     RectTransform cursorRT;
+
+    void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject); // ensure only one exists
+    }
     void Start()
     {
-        story = new Story(inkFile.text);
+        //story = new Story(inkFile.text);
         //nametag = textbox.transform.GetChild(0).GetComponent<TMP_Text>();
         message = textbox.transform.GetChild(0).GetComponent<TMP_Text>();
         tags = new List<string>();
         choiceSelected = null;
 
         textBoxRect = textbox.GetComponent<RectTransform>();
-        float totalWidth = textBoxRect.rect.width;
-        choiceWidth = totalWidth / story.currentChoices.Count;
+        totalWidth = textBoxRect.rect.width;
 
         cursor = Instantiate(cursorPrefab, textBoxRect);
         cursorRT = cursor.GetComponent<RectTransform>();
+        cursor.GetComponent<TextMeshProUGUI>().color = Color.yellow;
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (dialogueActive)
         {
-            //is there more to the story
-            if (story.canContinue)
+            if (showingChoices)
             {
-                //nametag.text = "Gerald";
-                AdvanceDialogue();
-
-                //Are there any choices?
-                if (story.currentChoices.Count > 0)
+                if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
                 {
-                    StartCoroutine(ShowChoices());
+                    Debug.Log("Right arrow pressed");
+                    currentChoiceIndex = (currentChoiceIndex + 1) % choiceTexts.Count;
+                    UpdateCursorPosition();
+                }
+                else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
+                {
+                    Debug.Log("Left arrow pressed");
+                    currentChoiceIndex = (currentChoiceIndex - 1 + choiceTexts.Count) % choiceTexts.Count;
+                    UpdateCursorPosition();
+                }
+
+                if (canSelectInput && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
+                {
+                    Debug.Log("Confirm selection");
+                    canSelectInput = false;
+                    Debug.Log("Choice selected text: " + story.currentChoices[currentChoiceIndex].text);
+                    story.ChooseChoiceIndex(currentChoiceIndex);
+                    AdvanceFromDecision();
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.Space) && canSelectInput)
+            {
+                canSelectInput = false;
+
+                //is there more to the story
+                if (story.canContinue)
+                {
+                    //nametag.text = "Gerald";
+                    AdvanceDialogue();
+
+                    //Are there any choices?
+                    if (story.currentChoices.Count > 0)
+                    {
+                        StartCoroutine(ShowChoices());
+                    }
                 }
                 else
                 {
                     FinishDialogue();
                 }
             }
-        }
 
-        if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
-        {
-            currentChoiceIndex = (currentChoiceIndex + 1) % choiceTexts.Count;
-            UpdateCursorPosition();
+            if (Input.GetKeyUp(KeyCode.Return) || Input.GetKeyUp(KeyCode.Space))
+            {
+                Debug.Log("Input released");
+                canSelectInput = true;
+                Debug.Log("can select input" + canSelectInput);
+            }
         }
-        else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
-        {
-            currentChoiceIndex = (currentChoiceIndex - 1 + choiceTexts.Count) % choiceTexts.Count;
-            UpdateCursorPosition();
-        }
-
-        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
-        {
-            // confirm selection
-            var selected = story.currentChoices[currentChoiceIndex];
-            story.ChooseChoiceIndex(currentChoiceIndex);
-            AdvanceFromDecision();
-        }
-    }
-
-    void FinishDialogue()
-    {
-        // isTalking = false;
-        // textbox.SetActive(false);
     }
 
     void AdvanceDialogue()
     {
         string currentSentence = story.Continue();
+        Debug.Log(currentSentence);
         ParseTags();
         StopAllCoroutines();
         StartCoroutine(TypeSentence(currentSentence));
     }
 
     IEnumerator TypeSentence(string sentence)
-    { Debug.Log(sentence);
+    {
         message.text = "";
         foreach (char letter in sentence.ToCharArray())
         {
@@ -143,7 +170,7 @@ public class DialogueManager : MonoBehaviour
     }
     void SetTextColor(string _color)
     {
-        switch(_color)
+        switch (_color)
         {
             case "red":
                 message.color = Color.red;
@@ -165,16 +192,26 @@ public class DialogueManager : MonoBehaviour
 
     IEnumerator ShowChoices()
     {
+        showingChoices = true;
         Debug.Log("Showing choices");
         choiceTexts = new List<TextMeshProUGUI>();
+        choiceWidth = totalWidth / story.currentChoices.Count;
+        cursor.SetActive(true);
+        cursorRT.sizeDelta = new Vector2(choiceWidth, cursorRT.sizeDelta.y);
+
+
+        startX = -totalWidth / 2 + choiceWidth / 2;
 
         for (int i = 0; i < story.currentChoices.Count; i++)
         {
             GameObject temp = Instantiate(choicePrefab, textBoxRect);
             RectTransform rt = temp.GetComponent<RectTransform>();
 
+            // Set width
             rt.sizeDelta = new Vector2(choiceWidth, rt.sizeDelta.y);
-            rt.anchoredPosition = new Vector2(i * choiceWidth, 0);
+
+            // Set position: evenly spaced, starting from the left edge
+            rt.anchoredPosition = new Vector2(startX + i * choiceWidth, 0);
 
             TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
             tmp.text = story.currentChoices[i].text;
@@ -182,15 +219,22 @@ public class DialogueManager : MonoBehaviour
             choiceTexts.Add(tmp);
         }
 
-        yield return new WaitUntil(() => { return choiceSelected != null; });
+        UpdateCursorPosition();
 
-        AdvanceFromDecision();
+
+        yield return new WaitUntil(() => { return choiceSelected != null; });
     }
 
     void UpdateCursorPosition()
     {
         RectTransform target = choiceTexts[currentChoiceIndex].GetComponent<RectTransform>();
-        cursorRT.anchoredPosition = target.anchoredPosition + new Vector2(-20f, 0); // shift left
+
+        // Shift cursor to the left edge of the choice box
+        // float leftEdgeX = target.anchoredPosition.x - target.rect.width / 2;
+
+        cursorRT.anchoredPosition = new Vector2(startX + currentChoiceIndex * choiceWidth, target.anchoredPosition.y - 1f);
+        // -10f is optional padding between cursor and text
+
         UpdateHighlight();
     }
 
@@ -212,6 +256,8 @@ public class DialogueManager : MonoBehaviour
     // After a choice was made, turn off the panel and advance from that choice
     void AdvanceFromDecision()
     {
+        showingChoices = false;
+        cursor.SetActive(false);
         // optionPanel.SetActive(false);
         for (int i = 0; i < choiceTexts.Count; i++)
         {
@@ -219,5 +265,21 @@ public class DialogueManager : MonoBehaviour
         }
         choiceSelected = null;
         AdvanceDialogue();
-    }    
+    }
+
+    public void StartDialogue(TextAsset inkJSON)
+    {
+        dialogueActive = true;
+        story = new Story(inkJSON.text);
+        isTalking = true;
+        textbox.SetActive(true);
+        AdvanceDialogue();
+    }
+    
+    void FinishDialogue()
+    {
+        isTalking = false;
+        textbox.SetActive(false);
+        dialogueActive = false;
+    }
 }
