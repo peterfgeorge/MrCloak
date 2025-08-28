@@ -17,6 +17,8 @@ namespace MrCloak.Player
     {
         public float moveSpeed = 5f;
         public float rollSpeed = 8f;
+        private float previousMoveSpeed;
+        private float previousRollSpeed;
         private float acceleration = 35f;
         private float deceleration = 95f;
         public InputActionReference movementInput;
@@ -33,15 +35,15 @@ namespace MrCloak.Player
         private Animator animator;
         public float footstepTime = 0.6f;
         public EventReference footstepEvent;
-    
+
         public MMF_Player deathFeedback;
         public MMF_Player lightFeedback;
         public MMF_Player rollUseFeedback;
         public MMF_Player rollRegenFeedback;
-    
+
         public CapsuleCollider2D playerCollider;
         public LayerMask whatIsDeathLight;
-    
+
         private bool inDeathLight;
         private float _footstepTimer = 0;
         public float lightTimer = 0;
@@ -70,6 +72,8 @@ namespace MrCloak.Player
             rb = GetComponent<Rigidbody2D>();
             playerSprite = GameObject.Find("PlayerSprite");
             animator = playerSprite.GetComponent<Animator>();
+            previousMoveSpeed = moveSpeed;
+            previousRollSpeed = rollSpeed;
         }
 
         private void OnEnable()
@@ -87,7 +91,7 @@ namespace MrCloak.Player
         }
 
         void Update()
-        { 
+        {
             if (_dead) return;
             //todo: move to dead light script
             inDeathLight = Physics2D.OverlapBox(playerCollider.bounds.center, playerCollider.bounds.size, 0f, whatIsDeathLight);
@@ -109,7 +113,7 @@ namespace MrCloak.Player
                     LargeHenchman.AlertAllHenchmen(_lights);
                     guardsHaveBeenAlerted = true;
                 }
-                else if(!guardsHaveBeenAlerted)
+                else if (!guardsHaveBeenAlerted)
                 {
                     // Check if any light is named "FlashlightGuy"
                     bool hasFlashlightGuy = _lights.Any(light => light.name == "FlashlightGuy");
@@ -117,7 +121,7 @@ namespace MrCloak.Player
                     // Increase timer with multiplier if FlashlightGuy is present
                     lightTimer += Time.deltaTime * (hasFlashlightGuy ? 2f : 1f);
                 }
-            
+
                 if (lightTimer <= 0.75f && guardsHaveBeenAlerted)
                 {
                     // Reset the alert state if the light timer goes below threshold
@@ -147,7 +151,7 @@ namespace MrCloak.Player
             if (!isRolling)
             {
                 movement = movementInput.action.ReadValue<Vector2>();
-            
+
 
                 animator.SetFloat("XSpeed", Mathf.Abs(movement.x * moveSpeed));
                 animator.SetFloat("YSpeed", Mathf.Abs(movement.y * moveSpeed));
@@ -228,7 +232,8 @@ namespace MrCloak.Player
             rollCooldown = 0;
         }
 
-        void OnCollisionEnter2D(Collision2D collision) {
+        void OnCollisionEnter2D(Collision2D collision)
+        {
             // Debug.Log($"Collision with {collision.gameObject.name} ({collision.gameObject.tag})");
             if (collision.gameObject.tag.Equals("Enemy"))
             {
@@ -243,7 +248,7 @@ namespace MrCloak.Player
                 Debug.Log("Found Key!");
             }
         }
-    
+
         private async Awaitable GameOver()
         {
             if (_dead) return;
@@ -262,6 +267,20 @@ namespace MrCloak.Player
         public void OnLightExit(LightDetection light)
         {
             _lights.Remove(light);
+        }
+
+        public void CantMove()
+        {
+            moveSpeed = 0;
+            canRoll = false;
+            canFlip = false;
+        }
+
+        public void CanMove()
+        {
+            moveSpeed = previousMoveSpeed;
+            canRoll = true;
+            canFlip = true;
         }
     }
 }

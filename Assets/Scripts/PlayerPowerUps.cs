@@ -26,9 +26,7 @@ public class PlayerPowerUps : MonoBehaviour
             {
                 Debug.Log("Blowhorn activated!");
                 animator.Play("PlayerBlowhorn");
-                playerController.moveSpeed = 0;
-                playerController.canRoll = false;
-                playerController.canFlip = false;
+                playerController.CantMove();
             }
             else if (powerUpType == PowerUpType.Invisibility)
             {
@@ -47,9 +45,7 @@ public class PlayerPowerUps : MonoBehaviour
         LargeHenchman.AlertAllHenchmen();
         animator.Play("PlayerIdle");
         actionInProgress = false;
-        playerController.moveSpeed = 6;
-        playerController.canRoll = true;
-        playerController.canFlip = true;
+        playerController.CanMove();
     }
 
 }
