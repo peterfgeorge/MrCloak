@@ -6,10 +6,12 @@ public class DialogueTrigger : MonoBehaviour
     public TextAsset inkJSON;
     public Animator animator;
     public bool triggerOnce = true;
+    public collectiblePickup collectiblePickup;
     public enum TriggerType
     {
         Light,
-        BoxCollider
+        BoxCollider,
+        Interaction
     }
     [SerializeField] private TriggerType triggerType;
     GameObject player;
@@ -48,6 +50,16 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (triggerType == TriggerType.Light)
         {
+            TriggerDialogue();
+        }
+    }
+
+    public void TriggerFromInteraction()
+    {
+        if (triggerType == TriggerType.Interaction)
+        {
+            collectiblePickup = GetComponent<collectiblePickup>();
+            collectiblePickup.InstantHidePrompt();
             TriggerDialogue();
         }
     }

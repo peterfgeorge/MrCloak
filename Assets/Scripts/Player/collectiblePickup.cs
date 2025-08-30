@@ -7,6 +7,14 @@ namespace MrCloak.Player
 {
     public class collectiblePickup : MonoBehaviour
     {
+        public enum ObjectType
+        {
+            Normal,
+            PushBox,
+            Dialogue
+        }
+        [SerializeField] private ObjectType objectType;
+
         [Header("UI Prompt Settings")]
         public CanvasGroup promptCanvasGroup; // Assign the canvas group of the UI prompt
         public TextMeshProUGUI promptText; // Assign your TMP text field
@@ -51,9 +59,18 @@ namespace MrCloak.Player
                 // Debug.Log("Picked up collectible: " + gameObject.name);
                 UIFadeUtils.InstantHide(promptCanvasGroup);
                 onPickup?.Invoke();
-                pushBox = true;
+
+                if (objectType == ObjectType.PushBox)
+                {
+                    pushBox = true;
+                }
+
+                if (objectType == ObjectType.Dialogue)
+                {
+                    isPlayerInRange = false;
+                }
             }
-            if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox)
+            if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox && !objectType.Equals(ObjectType.Dialogue))
             {
                 // Debug.Log("Released box: " + gameObject.name);
                 onRelease?.Invoke();
@@ -61,12 +78,15 @@ namespace MrCloak.Player
                 pushBox = false;
                 isPlayerInRange = true;
             }
+
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
+            Debug.Log("Trigger entered: " + gameObject.name);
             if (other.CompareTag("Player") && !pushBox)
             {
+                Debug.Log("Player entered range: " + gameObject.name);
                 isPlayerInRange = true;
                 ShowPrompt();
             }
@@ -93,6 +113,7 @@ namespace MrCloak.Player
             promptText.text = message;
             StopAllCoroutines();
             StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+            Debug.Log("Showing prompt");
         }
 
         private void HidePrompt()
@@ -101,6 +122,13 @@ namespace MrCloak.Player
 
             StopAllCoroutines();
             StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
+        }
+
+        public void InstantHidePrompt()
+        {
+            if (promptCanvasGroup == null) return;
+            UIFadeUtils.InstantHide(promptCanvasGroup);
+            Debug.Log("Instantly hiding prompt");
         }
     }
 }
