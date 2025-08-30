@@ -4,11 +4,13 @@ using System.Collections;
 using System.Collections.Generic;
 using Ink.Runtime;
 using TMPro;
+using MrCloak.Player;
 
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance;
     public TextAsset inkFile;
+    public Animator animator;
     public GameObject textbox;
     public GameObject choicePrefab;   // prefab with a TextMeshProUGUI
     public GameObject cursorPrefab;   // prefab with a TextMeshProUGUI ">"
@@ -32,6 +34,9 @@ public class DialogueManager : MonoBehaviour
     GameObject cursor;
     RectTransform cursorRT;
 
+    GameObject player;
+    PlayerController playerController;
+
     void Awake()
     {
         if (Instance == null)
@@ -53,6 +58,9 @@ public class DialogueManager : MonoBehaviour
         cursor = Instantiate(cursorPrefab, textBoxRect);
         cursorRT = cursor.GetComponent<RectTransform>();
         cursor.GetComponent<TextMeshProUGUI>().color = Color.yellow;
+
+        player = GameObject.Find("Player");
+        playerController = player.GetComponent<PlayerController>();
     }
 
     void Update()
@@ -92,7 +100,7 @@ public class DialogueManager : MonoBehaviour
                 if (story.canContinue)
                 {
                     //nametag.text = "Gerald";
-                    AdvanceDialogue();
+                    StartCoroutine(AdvanceDialogue());
 
                     //Are there any choices?
                     if (story.currentChoices.Count > 0)
@@ -115,12 +123,12 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    void AdvanceDialogue()
+    IEnumerator AdvanceDialogue()
     {
         string currentSentence = story.Continue();
         Debug.Log(currentSentence);
-        ParseTags();
-        StopAllCoroutines();
+        yield return ParseTags();
+        // StopAllCoroutines();
         StartCoroutine(TypeSentence(currentSentence));
     }
 
@@ -143,7 +151,7 @@ public class DialogueManager : MonoBehaviour
     /*** Tag Parser ***/
     /// In Inky, you can use tags which can be used to cue stuff in a game.
     /// This is just one way of doing it. Not the only method on how to trigger events.
-    void ParseTags()
+    IEnumerator ParseTags()
     {
         tags = story.currentTags;
         foreach (string t in tags)
@@ -154,7 +162,7 @@ public class DialogueManager : MonoBehaviour
             switch (prefix.ToLower())
             {
                 case "anim":
-                    SetAnimation(param);
+                    yield return PlayAnimationAndWait(param);
                     break;
                 case "color":
                     SetTextColor(param);
@@ -163,11 +171,47 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    void SetAnimation(string _name)
+    // void SetAnimation(string _name)
+    // {
+    //     if (animator != null)
+    //     {
+    //         animator.Play(_name);
+    //     }
+    // }
+
+    IEnumerator PlayAnimationAndWait(string animName)
     {
-        CharacterScript cs = GameObject.FindObjectOfType<CharacterScript>();
-        cs.PlayAnimation(_name);
+        textbox.SetActive(false);
+
+        if (animator != null)
+        {
+            Debug.Log("Playing animation: " + animName);
+            animator.Play(animName, 0, 0f);
+            // ✅ Wait one frame so Animator updates into the new state
+            yield return null;
+
+            // Get the new state info
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+            // ✅ First wait until the animator is actually in the right state
+            while (!stateInfo.IsName(animName))
+            {
+                yield return null;
+                stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            }
+
+            // ✅ Now wait until the state has fully played through once
+            while (stateInfo.normalizedTime < 1f)
+            {
+                yield return null;
+                stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            }
+
+            Debug.Log("Animation finished: " + animName);
+            textbox.SetActive(true);
+        }
     }
+
     void SetTextColor(string _color)
     {
         switch (_color)
@@ -264,7 +308,7 @@ public class DialogueManager : MonoBehaviour
             Destroy(choiceTexts[i].gameObject);
         }
         choiceSelected = null;
-        AdvanceDialogue();
+        StartCoroutine(AdvanceDialogue());
     }
 
     public void StartDialogue(TextAsset inkJSON)
@@ -273,13 +317,15 @@ public class DialogueManager : MonoBehaviour
         story = new Story(inkJSON.text);
         isTalking = true;
         textbox.SetActive(true);
-        AdvanceDialogue();
+        StartCoroutine(AdvanceDialogue());
     }
-    
+
     void FinishDialogue()
     {
         isTalking = false;
+        canSelectInput = true;
         textbox.SetActive(false);
         dialogueActive = false;
+        playerController.CanMove();
     }
 }

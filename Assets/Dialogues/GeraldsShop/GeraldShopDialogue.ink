@@ -7,10 +7,12 @@ Where are you traveling from today?
 * [I'm not sure] -> NotSure
 
 == Dravneth ==
+#anim GeraldLaugh
 Heh, I havent seen an adventurer from there in years
 -> Have_A_Look_Around
 
 == NotSure ==
+#anim GeraldLaugh
 Not sure? Well you must've come from somewhere
 -> Have_A_Look_Around
 

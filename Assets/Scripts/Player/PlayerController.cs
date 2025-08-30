@@ -54,7 +54,7 @@ namespace MrCloak.Player
         public bool foundKey = false;
 
         private bool _wasInLight;
-        private bool guardsHaveBeenAlerted = false;
+        public bool guardsHaveBeenAlerted = false;
 
         public enum MovementState
         {
