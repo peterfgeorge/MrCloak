@@ -6,7 +6,8 @@ public class DialogueTrigger : MonoBehaviour
     public TextAsset inkJSON;
     public Animator animator;
     public bool triggerOnce = true;
-    public collectiblePickup collectiblePickup;
+    private collectiblePickup collectiblePickup;
+    public int itemCost = 0;
     public enum TriggerType
     {
         Light,
@@ -68,6 +69,7 @@ public class DialogueTrigger : MonoBehaviour
     {
         playerController.CantMove();
         DialogueManager.Instance.animator = animator;
+        DialogueManager.Instance.itemCost = itemCost;
         DialogueManager.Instance.StartDialogue(inkJSON);
 
         if (triggerOnce)

@@ -37,6 +37,10 @@ public class DialogueManager : MonoBehaviour
     GameObject player;
     PlayerController playerController;
 
+    public TMP_Text moneyText;
+    private int moneyAmount;
+    public int itemCost;
+
     void Awake()
     {
         if (Instance == null)
@@ -71,22 +75,22 @@ public class DialogueManager : MonoBehaviour
             {
                 if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
                 {
-                    Debug.Log("Right arrow pressed");
+                    // Debug.Log("Right arrow pressed");
                     currentChoiceIndex = (currentChoiceIndex + 1) % choiceTexts.Count;
                     UpdateCursorPosition();
                 }
                 else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
                 {
-                    Debug.Log("Left arrow pressed");
+                    // Debug.Log("Left arrow pressed");
                     currentChoiceIndex = (currentChoiceIndex - 1 + choiceTexts.Count) % choiceTexts.Count;
                     UpdateCursorPosition();
                 }
 
                 if (canSelectInput && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
                 {
-                    Debug.Log("Confirm selection");
+                    // Debug.Log("Confirm selection");
                     canSelectInput = false;
-                    Debug.Log("Choice selected text: " + story.currentChoices[currentChoiceIndex].text);
+                    // Debug.Log("Choice selected text: " + story.currentChoices[currentChoiceIndex].text);
                     story.ChooseChoiceIndex(currentChoiceIndex);
                     AdvanceFromDecision();
                 }
@@ -97,28 +101,31 @@ public class DialogueManager : MonoBehaviour
                 canSelectInput = false;
 
                 //is there more to the story
+                Debug.Log("can continue " + story.canContinue);
+                Debug.Log("current text " + story.currentText);
                 if (story.canContinue)
                 {
+                    Debug.Log("Continuing story");
                     //nametag.text = "Gerald";
                     StartCoroutine(AdvanceDialogue());
-
-                    //Are there any choices?
-                    if (story.currentChoices.Count > 0)
-                    {
-                        StartCoroutine(ShowChoices());
-                    }
+                }
+                else if (story.currentChoices.Count > 0)
+                {
+                    Debug.Log("Showing choices");
+                    StartCoroutine(ShowChoices());
                 }
                 else
                 {
+                    Debug.Log("End of story reached");
                     FinishDialogue();
                 }
             }
 
             if (Input.GetKeyUp(KeyCode.Return) || Input.GetKeyUp(KeyCode.Space))
             {
-                Debug.Log("Input released");
+                // Debug.Log("Input released");
                 canSelectInput = true;
-                Debug.Log("can select input" + canSelectInput);
+                // Debug.Log("can select input" + canSelectInput);
             }
         }
     }
@@ -126,7 +133,7 @@ public class DialogueManager : MonoBehaviour
     IEnumerator AdvanceDialogue()
     {
         string currentSentence = story.Continue();
-        Debug.Log(currentSentence);
+        Debug.Log("current sentence " + currentSentence);
         yield return ParseTags();
         // StopAllCoroutines();
         StartCoroutine(TypeSentence(currentSentence));
@@ -156,13 +163,18 @@ public class DialogueManager : MonoBehaviour
         tags = story.currentTags;
         foreach (string t in tags)
         {
-            string prefix = t.Split(' ')[0];
-            string param = t.Split(' ')[1];
+            string[] parts = t.Split(' ');
+
+            string prefix = parts[0];
+            string param = parts.Length > 1 ? parts[1] : null;
 
             switch (prefix.ToLower())
             {
                 case "anim":
                     yield return PlayAnimationAndWait(param);
+                    break;
+                case "purchase":
+                    CanPurchase();
                     break;
                 case "color":
                     SetTextColor(param);
@@ -185,7 +197,7 @@ public class DialogueManager : MonoBehaviour
 
         if (animator != null)
         {
-            Debug.Log("Playing animation: " + animName);
+            // Debug.Log("Playing animation: " + animName);
             animator.Play(animName, 0, 0f);
             // ✅ Wait one frame so Animator updates into the new state
             yield return null;
@@ -207,7 +219,7 @@ public class DialogueManager : MonoBehaviour
                 stateInfo = animator.GetCurrentAnimatorStateInfo(0);
             }
 
-            Debug.Log("Animation finished: " + animName);
+            // Debug.Log("Animation finished: " + animName);
             textbox.SetActive(true);
         }
     }
@@ -229,7 +241,7 @@ public class DialogueManager : MonoBehaviour
                 message.color = Color.white;
                 break;
             default:
-                Debug.Log($"{_color} is not available as a text color");
+                // Debug.Log($"{_color} is not available as a text color");
                 break;
         }
     }
@@ -237,7 +249,7 @@ public class DialogueManager : MonoBehaviour
     IEnumerator ShowChoices()
     {
         showingChoices = true;
-        Debug.Log("Showing choices");
+        // Debug.Log("Showing choices");
         choiceTexts = new List<TextMeshProUGUI>();
         choiceWidth = totalWidth / story.currentChoices.Count;
         cursor.SetActive(true);
@@ -327,5 +339,23 @@ public class DialogueManager : MonoBehaviour
         textbox.SetActive(false);
         dialogueActive = false;
         playerController.CanMove();
+    }
+    void CanPurchase()
+    {
+        moneyAmount = int.Parse(moneyText.text);
+        // Debug.Log("Current money: " + moneyAmount + ", Item cost: " + itemCost);
+        if (moneyAmount >= itemCost)
+        {
+            moneyAmount -= itemCost;
+            moneyText.text = moneyAmount.ToString();
+            story.ChoosePathString("Purchased");
+            // Debug.Log("Item purchased");
+        }
+        else
+        {
+            story.ChoosePathString("NotEnoughMoney");
+            // Debug.Log("Not enough money to purchase item");
+        }
+        AdvanceDialogue();
     }
 }

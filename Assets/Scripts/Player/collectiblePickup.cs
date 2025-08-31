@@ -83,10 +83,10 @@ namespace MrCloak.Player
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            Debug.Log("Trigger entered: " + gameObject.name);
+            // Debug.Log("Trigger entered: " + gameObject.name);
             if (other.CompareTag("Player") && !pushBox)
             {
-                Debug.Log("Player entered range: " + gameObject.name);
+                // Debug.Log("Player entered range: " + gameObject.name);
                 isPlayerInRange = true;
                 ShowPrompt();
             }
@@ -98,7 +98,7 @@ namespace MrCloak.Player
             {
                 if (!pushBox)
                 {
-                    Debug.Log("Player exited range: " + gameObject.name);
+                    // Debug.Log("Player exited range: " + gameObject.name);
                     isPlayerInRange = false;
                     HidePrompt();
                 }
@@ -113,7 +113,7 @@ namespace MrCloak.Player
             promptText.text = message;
             StopAllCoroutines();
             StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
-            Debug.Log("Showing prompt");
+            // Debug.Log("Showing prompt");
         }
 
         private void HidePrompt()
@@ -128,7 +128,7 @@ namespace MrCloak.Player
         {
             if (promptCanvasGroup == null) return;
             UIFadeUtils.InstantHide(promptCanvasGroup);
-            Debug.Log("Instantly hiding prompt");
+            // Debug.Log("Instantly hiding prompt");
         }
     }
 }
