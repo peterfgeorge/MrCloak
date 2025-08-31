@@ -139,6 +139,7 @@ public class PushBox : MonoBehaviour
 
     public void Release()
     {
+        Debug.Log("Released box");
         Destroy(playerJoint);
         isPushing = false;
         playerAnimator.Play("PlayerIdle");

@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using MoreMountains.Feedbacks;
+using MrCloak.Light;
 
 public class puzzleButton : MonoBehaviour
 {
     public List<GameObject> puzzleDoors = new List<GameObject>();
+    public List<GameObject> lights = new List<GameObject>();
     private List<GameObject> collisions = new List<GameObject>();
     public Animator animator;
     public MMF_Player rumbleFeedback;
@@ -32,6 +34,10 @@ public class puzzleButton : MonoBehaviour
         {
             door.GetComponent<puzzleDoors>().OpenDoors();
         }
+        foreach (GameObject light in lights)
+        {
+            light.GetComponent<OnOffTorch>().TurnOffLight();
+        }
     }
 
     void OnTriggerExit2D(Collider2D collision)
@@ -47,6 +53,10 @@ public class puzzleButton : MonoBehaviour
         foreach (GameObject door in puzzleDoors)
         {
             door.GetComponent<puzzleDoors>().CloseDoors();
+        }
+        foreach (GameObject light in lights)
+        {
+            light.GetComponent<OnOffTorch>().TurnOnLight();
         }
     }
 }

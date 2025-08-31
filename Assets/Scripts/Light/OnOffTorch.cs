@@ -5,6 +5,12 @@ namespace MrCloak.Light
 {
     public class OnOffTorch : MonoBehaviour
     {
+        public enum TorchTrigger
+        {
+            TimeBased,
+            Button
+        }
+        public TorchTrigger torchTrigger = TorchTrigger.TimeBased;
         public float initDelay = 0;
         private bool delayOver = true;
         public float onDuration = 1;
@@ -27,6 +33,8 @@ namespace MrCloak.Light
         // Update is called once per frame
         void Update()
         {
+            if (torchTrigger == TorchTrigger.Button) return;
+            
             if (delayOver)
             {
                 timer += Time.deltaTime;
@@ -80,6 +88,21 @@ namespace MrCloak.Light
         public void EnableScript()
         {
             if (lightDetection != null) lightDetection.enabled = true;
+        }
+
+        public void TurnOffLight()
+        {
+            animator.SetBool("isOn", false);
+            isOn = false;
+            timer = 0;
+            lightDetection.enabled = false;
+        }
+
+        public void TurnOnLight()
+        {
+            animator.SetBool("isOn", true);
+            isOn = true;
+            timer = 0;
         }
     }
 }
