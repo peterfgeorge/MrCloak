@@ -15,6 +15,7 @@ public class DialogueManager : MonoBehaviour
     public GameObject choicePrefab;   // prefab with a TextMeshProUGUI
     public GameObject cursorPrefab;   // prefab with a TextMeshProUGUI ">"
     public bool isTalking = false;
+    public bool isTyping = false;
 
     static Story story;
     TMP_Text nametag;
@@ -96,13 +97,13 @@ public class DialogueManager : MonoBehaviour
                 }
             }
 
-            if (Input.GetKeyDown(KeyCode.Space) && canSelectInput)
+            if (Input.GetKeyDown(KeyCode.Space) && canSelectInput && !isTyping)
             {
                 canSelectInput = false;
 
                 //is there more to the story
-                Debug.Log("can continue " + story.canContinue);
-                Debug.Log("current text " + story.currentText);
+                // Debug.Log("can continue " + story.canContinue);
+                // Debug.Log("current text " + story.currentText);
                 if (story.canContinue)
                 {
                     Debug.Log("Continuing story");
@@ -132,11 +133,29 @@ public class DialogueManager : MonoBehaviour
 
     IEnumerator AdvanceDialogue()
     {
+        isTyping = true;
         string currentSentence = story.Continue();
         Debug.Log("current sentence " + currentSentence);
         yield return ParseTags();
         // StopAllCoroutines();
-        StartCoroutine(TypeSentence(currentSentence));
+        Debug.Log("Typing sentence");
+        if (currentSentence != "")
+        {
+            StartCoroutine(TypeSentence(currentSentence));
+        }
+        else
+        {
+            if (story.canContinue)
+            {
+                currentSentence = story.Continue();
+                Debug.Log("next current sentence " + currentSentence);
+                StartCoroutine(TypeSentence(currentSentence));
+            } else
+            {
+                Debug.Log("End of story reached");
+                FinishDialogue();
+            }
+        }
     }
 
     IEnumerator TypeSentence(string sentence)
@@ -152,6 +171,8 @@ public class DialogueManager : MonoBehaviour
         // {
         //     SetAnimation("Idle");
         // }
+        Debug.Log("Finished typing sentence");
+        isTyping = false;
         yield return null;
     }
 
@@ -248,6 +269,7 @@ public class DialogueManager : MonoBehaviour
 
     IEnumerator ShowChoices()
     {
+        isTyping = true;
         showingChoices = true;
         // Debug.Log("Showing choices");
         choiceTexts = new List<TextMeshProUGUI>();
@@ -334,6 +356,7 @@ public class DialogueManager : MonoBehaviour
 
     void FinishDialogue()
     {
+        isTyping = false;
         isTalking = false;
         canSelectInput = true;
         textbox.SetActive(false);
@@ -356,6 +379,7 @@ public class DialogueManager : MonoBehaviour
             story.ChoosePathString("NotEnoughMoney");
             // Debug.Log("Not enough money to purchase item");
         }
+        Debug.Log("Continuing story after purchase decision");
         AdvanceDialogue();
     }
 }
