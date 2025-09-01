@@ -17,7 +17,7 @@ namespace MrCloak.Saving
         private static bool _eventRegistered;
 
         public static SaveSystem instance;
-        
+
         private void Awake()
         {
             if (instance != null)
@@ -29,8 +29,8 @@ namespace MrCloak.Saving
             transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
             Load();
-            
-            if(!_eventRegistered)
+
+            if (!_eventRegistered)
                 Application.wantsToQuit += SaveOnQuit;
             _eventRegistered = true;
         }

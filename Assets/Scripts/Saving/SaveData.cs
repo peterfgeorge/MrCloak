@@ -12,15 +12,16 @@ namespace MrCloak.Saving
         public static SaveData Active;
         public Data data;
         public GameSettings settings = new ();
-        
+
         //This is also being reset on new game, so beware
         [Serializable, GeneratePropertyBag]
         public class Data
         {
             public string lastVisitedNode;
-            public List<string> revealedNodes = new ();
-            public List<string> animate = new ();
+            public List<string> revealedNodes = new();
+            public List<string> animate = new();
             public bool isPlayerSavedData = true;
+            public int currentMoneyAmount;
         }
     }
 

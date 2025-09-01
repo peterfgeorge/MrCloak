@@ -19,10 +19,13 @@ namespace MrCloak.Elements
         public TextMeshProUGUI promptText; // Assign your TMP text field
         public string message = "Find the key first!";
         public float fadeDuration = 0.5f;
+        private TMP_Text moneyText;
 
         private void Start()
         {
             GameObject gameSystems = GameObject.Find("Game Systems");
+            GameObject coinCounter = gameSystems.transform.Find("Canvas/Gameplay Group/Coins/Coin Counter").gameObject;
+            moneyText = coinCounter.GetComponent<TMP_Text>();
             Transform interactGroup = gameSystems.transform.Find("Canvas/Interact Group");
             promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
             Transform promptTextTransform = interactGroup.Find("Interact Prompt");
@@ -46,6 +49,7 @@ namespace MrCloak.Elements
                 SaveData.Active.data.revealedNodes.Add(node);
                 SaveData.Active.data.animate.Clear();
                 SaveData.Active.data.animate.Add(node);
+                SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
                 SaveSystem.instance.Save(false);
 
                 Time.timeScale = 0f;

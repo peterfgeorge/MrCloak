@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using TMPro;
+using MrCloak.Saving;
 
 public class CoinUI : MonoBehaviour
 {
@@ -21,6 +22,12 @@ public class CoinUI : MonoBehaviour
         Instance = this;
         coinCount = 0;
         baseScale = coinImage.transform.localScale.x;
+    }
+
+    void Start()
+    {
+        coinCount = SaveData.Active.data.currentMoneyAmount;
+        coinText.text = coinCount.ToString();
     }
 
     public void AddCoins(int amount)
