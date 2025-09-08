@@ -70,13 +70,12 @@ namespace MrCloak.Player
                     isPlayerInRange = false;
                 }
             }
-            if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox && !objectType.Equals(ObjectType.Dialogue))
+            if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox && !objectType.Equals(ObjectType.Dialogue) && isPlayerInRange)
             {
                 // Debug.Log("Released box: " + gameObject.name);
                 onRelease?.Invoke();
                 ShowPrompt();
                 pushBox = false;
-                isPlayerInRange = true;
             }
 
         }

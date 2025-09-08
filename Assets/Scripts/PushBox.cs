@@ -87,7 +87,7 @@ public class PushBox : MonoBehaviour
         playerJoint.autoConfigureConnectedAnchor = false;
         playerController.canFlip = false;
         playerController.canRoll = false;
-        playerController.moveSpeed = 2;
+        playerController.moveSpeed = 1.4f;
 
 
 

@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 2741830580880476810}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.26, y: 21.76, z: -7.5117645}
+  m_LocalPosition: {x: -8.26, y: 21.76, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -61,10 +61,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77d41fddc39b36143bd17085c1565fd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objectType: 0
   promptCanvasGroup: {fileID: 0}
   promptText: {fileID: 0}
   message: '[E] Open Chest'
   fadeDuration: 0.5
+  pushBox: 0
   onPickup:
     m_PersistentCalls:
       m_Calls:
@@ -80,6 +82,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onRelease:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!70 &2995443207475172779
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -294,7 +299,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -6834524911116659543, guid: 6e99cc1f86df06f4cae42e9d671c36c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -340,9 +345,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f39a3ceaf0a6d140950dc983e2be794, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPowerUpChest: 0
   spawnType: 1
   coinsToSpawn: 50
   spawnInterval: 0.03
+  powerUpType: 1
 --- !u!61 &5694536833540704732
 BoxCollider2D:
   m_ObjectHideFlags: 0
