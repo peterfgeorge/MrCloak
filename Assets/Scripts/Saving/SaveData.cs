@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using Overworld;
 using Unity.Properties;
 using UnityEngine;
 
 [assembly: GeneratePropertyBagsForAssembly]
-namespace Saving
+namespace MrCloak.Saving
 {
     [CreateAssetMenu]
     public class SaveData : ScriptableObject
@@ -13,15 +12,16 @@ namespace Saving
         public static SaveData Active;
         public Data data;
         public GameSettings settings = new ();
-        
+
         //This is also being reset on new game, so beware
         [Serializable, GeneratePropertyBag]
         public class Data
         {
             public string lastVisitedNode;
-            public List<string> revealedNodes = new ();
-            public List<string> animate = new ();
+            public List<string> revealedNodes = new();
+            public List<string> animate = new();
             public bool isPlayerSavedData = true;
+            public int currentMoneyAmount;
         }
     }
 

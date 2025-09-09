@@ -334,7 +334,7 @@ SpriteRenderer:
   m_SortingLayerID: -759849165
   m_SortingLayer: 4
   m_SortingOrder: 0
-  m_Sprite: {fileID: -5457111709289692277, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
+  m_Sprite: {fileID: 3319914109750443512, guid: 28c9295360fa9744cb43a01514aa1904, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -379,15 +379,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af7f33cf49845db419b04b46e9181aaf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LightBullet: {fileID: 5466563842768390718, guid: 9db72d679ce528d499b7963443885313, type: 3}
-  spriteFrames:
-  - {fileID: -5457111709289692277, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
-  - {fileID: 5144581523707476605, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
-  - {fileID: -4563467909183604436, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
-  - {fileID: 6944465581484222218, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
-  - {fileID: -7164478751510998243, guid: 0361099ebb23d394ba5b6c030f38ba39, type: 3}
-  selectedFrame: 1
-  flipped: 0
+  bullet:
+    prefab: {fileID: 3801784389884586099, guid: 9db72d679ce528d499b7963443885313, type: 3}
+  shootPoint: {fileID: 4437369022083632780}
+  selectedFrame: 90
+  shootingPointOffset: {x: 0, y: 0.25}
+  shootingPointAnchorOffset: {x: 0, y: 0.15}
+  shootingAngle: 0
+  testRadius: 0.30000684
   shootDelay: 0
   startDelay: 0
   numberOfBounces: 3
@@ -404,7 +403,7 @@ GameObject:
   - component: {fileID: 3745266603960498754}
   - component: {fileID: 8815561669918165444}
   - component: {fileID: 6352510824875498922}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Turret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -420,7 +419,7 @@ Transform:
   m_GameObject: {fileID: 7481156717186659324}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3, y: 38.48, z: -0.039736502}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -488,8 +487,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.019609386, y: -0.5637809}
-  m_Size: {x: 1.039224, y: 0.44112784}
+  m_Offset: {x: 0.019609481, y: 0.22508611}
+  m_Size: {x: 1.2231661, y: 0.46028414}
   m_Direction: 1
 --- !u!1 &8615218292801697708
 GameObject:
@@ -503,7 +502,7 @@ GameObject:
   m_Layer: 0
   m_Name: ShootPoint
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -516,7 +515,7 @@ Transform:
   m_GameObject: {fileID: 8615218292801697708}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.111, y: 0.089, z: 0}
+  m_LocalPosition: {x: 0, y: 0.4, z: 0}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:

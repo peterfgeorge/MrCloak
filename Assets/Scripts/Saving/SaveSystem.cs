@@ -1,17 +1,13 @@
 ﻿using System;
 using System.IO;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
-using DefaultNamespace;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Collections.LowLevel.Unsafe.NotBurstCompatible;
 using Unity.Serialization.Binary;
-using Unity.Serialization.Json;
 using UnityEngine;
 
-namespace Saving
+namespace MrCloak.Saving
 {
     [DefaultExecutionOrder(-1000)]
     public class SaveSystem : MonoBehaviour
@@ -21,7 +17,7 @@ namespace Saving
         private static bool _eventRegistered;
 
         public static SaveSystem instance;
-        
+
         private void Awake()
         {
             if (instance != null)
@@ -33,8 +29,8 @@ namespace Saving
             transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
             Load();
-            
-            if(!_eventRegistered)
+
+            if (!_eventRegistered)
                 Application.wantsToQuit += SaveOnQuit;
             _eventRegistered = true;
         }

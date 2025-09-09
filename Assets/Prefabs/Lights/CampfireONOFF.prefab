@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7857570005073113734}
   - component: {fileID: 75166558573902011}
   - component: {fileID: 495499113348627977}
+  - component: {fileID: 2355988106241708647}
   m_Layer: 2
   m_Name: CampfireONOFF
   m_TagString: Untagged
@@ -212,6 +213,42 @@ MonoBehaviour:
   initDelay: 0
   onDuration: 5
   offDuration: 2.5
+--- !u!58 &2355988106241708647
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1536671266259392742}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 2048
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 30711
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.002715635, y: -0.050178498}
+  m_Radius: 1.2632743
 --- !u!1 &2604379734302745934
 GameObject:
   m_ObjectHideFlags: 0

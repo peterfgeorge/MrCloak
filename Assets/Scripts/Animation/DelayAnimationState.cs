@@ -1,13 +1,17 @@
+using MrCloak.Enemies;
 using UnityEngine;
 
-public class DelayAnimationState : StateMachineBehaviour
+namespace MrCloak.Animation
 {
-    private static readonly int CanSwitch = Animator.StringToHash("CanSwitch");
-
-    public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    public class DelayAnimationState : StateMachineBehaviour
     {
-       var flashlightGuyScript = animator.GetComponent<FlashlightGuy>();
-       flashlightGuyScript.timer = 0;
-       animator.SetBool(CanSwitch, false);
+        private static readonly int CanSwitch = Animator.StringToHash("CanSwitch");
+
+        public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+        {
+            var flashlightGuyScript = animator.GetComponent<FlashlightGuy>();
+            flashlightGuyScript.timer = 0;
+            animator.SetBool(CanSwitch, false);
+        }
     }
 }

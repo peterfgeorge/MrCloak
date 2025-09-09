@@ -1,7 +1,6 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class SettingsWarmup : MonoBehaviour
     {

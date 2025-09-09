@@ -1,18 +1,21 @@
 using System;
 using UnityEngine;
 
-public class URL_Script : MonoBehaviour
+namespace MrCloak.UI
 {
-    public String url;
-    public void OpenURL(string url)
+    public class URL_Script : MonoBehaviour
     {
-        if (!string.IsNullOrEmpty(url))
+        public String url;
+        public void OpenURL(string url)
         {
-            Application.OpenURL(url);
-        }
-        else
-        {
-            Debug.LogWarning("Attempted to open an empty URL.");
+            if (!string.IsNullOrEmpty(url))
+            {
+                Application.OpenURL(url);
+            }
+            else
+            {
+                Debug.LogWarning("Attempted to open an empty URL.");
+            }
         }
     }
 }

@@ -1,10 +1,9 @@
-using System;
 using System.Linq;
 using Sirenix.OdinInspector;
 using Unity.Properties;
 using UnityEngine;
 
-namespace Overworld
+namespace MrCloak.Overworld
 {
     [CreateAssetMenu, GeneratePropertyBag]
     public class OverworldNode : ScriptableObject, ISelfValidator

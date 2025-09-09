@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using Utilities;
+﻿using MrCloak.Utilities.Extensions;
+using UnityEngine;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class ResumeButton : ButtonBehaviour
     {

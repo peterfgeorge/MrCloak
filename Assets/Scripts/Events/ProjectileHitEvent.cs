@@ -1,10 +1,10 @@
-﻿using DefaultNamespace.EventBus;
+﻿using MrCloak.EventBus;
 
-namespace Events
+namespace MrCloak.Events
 {
     public class ProjectileHitEvent : IEvent
     {
-        private readonly float _alertRange;
+        public readonly float _alertRange;
 
         public ProjectileHitEvent(float alertRange)
         {

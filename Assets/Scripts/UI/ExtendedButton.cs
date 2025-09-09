@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class ExtendedButton : Button
     {

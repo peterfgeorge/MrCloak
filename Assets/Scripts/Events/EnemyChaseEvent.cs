@@ -1,6 +1,6 @@
-﻿using DefaultNamespace.EventBus;
+﻿using MrCloak.EventBus;
 
-namespace DefaultNamespace.Enemies
+namespace MrCloak.Events
 {
     public class EnemyChaseEvent : IEvent
     {

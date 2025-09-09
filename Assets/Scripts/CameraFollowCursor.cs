@@ -1,8 +1,7 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace DefaultNamespace
+namespace MrCloak
 {
     public class CameraFollowCursor : MonoBehaviour
     {

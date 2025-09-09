@@ -2,11 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using BeardPhantom.RuntimeTypeCache;
-using DefaultNamespace.EventBus;
+using MrCloak.EventBus;
 using UnityEngine;
-using Utilities;
 
-namespace DefaultNamespace
+namespace MrCloak
 {
     public static class GameUtility
     {
@@ -30,6 +29,7 @@ namespace DefaultNamespace
                 method!.Invoke(null, null);
             }
             EventBusTypes.Clear();
+            TransitionController.Reset();
         }
     }
 }

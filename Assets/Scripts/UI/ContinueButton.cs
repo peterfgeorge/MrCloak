@@ -1,11 +1,9 @@
-﻿using System;
-using DefaultNamespace;
-using Saving;
+﻿using MrCloak.Saving;
+using MrCloak.Utilities.Extensions;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using Utilities;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class ContinueButton : ButtonBehaviour
     {

@@ -1,9 +1,7 @@
-﻿using DefaultNamespace;
+﻿using MrCloak.Utilities.Extensions;
 using UnityEngine;
-using Utilities;
-using System;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class ExitToMenuButton : ButtonBehaviour
     {
@@ -11,6 +9,7 @@ namespace UI
 
         public override void ClickHandler()
         {
+            Debug.Log("clicked!");
             TransitionController.LoadWithTransition(gameObject.scene, levelName).Then(() =>
             {
                 Time.timeScale = 1f;

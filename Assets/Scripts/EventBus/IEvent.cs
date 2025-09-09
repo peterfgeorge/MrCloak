@@ -1,6 +1,6 @@
 ﻿using BeardPhantom.RuntimeTypeCache;
 
-namespace DefaultNamespace.EventBus
+namespace MrCloak.EventBus
 {
     [TypeCacheTarget]
     public interface IEvent

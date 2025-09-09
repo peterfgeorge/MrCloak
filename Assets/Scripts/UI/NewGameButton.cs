@@ -1,8 +1,7 @@
-﻿using DefaultNamespace;
-using Saving;
-using Utilities;
+﻿using MrCloak.Saving;
+using MrCloak.Utilities.Extensions;
 
-namespace UI
+namespace MrCloak.UI
 {
     public class NewGameButton : ButtonBehaviour
     {

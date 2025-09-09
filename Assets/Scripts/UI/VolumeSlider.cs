@@ -1,9 +1,9 @@
 ﻿using FMODUnity;
-using Saving;
+using MrCloak.Saving;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace UI
+namespace MrCloak.UI
 {
     [RequireComponent(typeof(Slider))]
     public class VolumeSlider : GameSetting

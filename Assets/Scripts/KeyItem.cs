@@ -1,20 +1,32 @@
-using System;
 using MoreMountains.Feedbacks;
+using MrCloak.Player;
 using UnityEngine;
 
-public class KeyItem : MonoBehaviour
+namespace MrCloak
 {
-    public MMF_Player keyPickupFeedback;
-    private void OnTriggerEnter2D(Collider2D other)
+    public class KeyItem : MonoBehaviour
     {
-        if (other.gameObject.TryGetComponent(out PlayerController player))
+        public MMF_Player keyPickupFeedback;
+        private void OnTriggerEnter2D(Collider2D other)
         {
-            player.foundKey = true;
-            
-            keyPickupFeedback.transform.SetParent(null);
-            keyPickupFeedback.PlayFeedbacks();
-            
-            Destroy(gameObject);
+            if (other.gameObject.TryGetComponent(out PlayerController player))
+            {
+                player.foundKey = true;
+
+                keyPickupFeedback.transform.SetParent(null);
+                keyPickupFeedback.PlayFeedbacks();
+
+                Destroy(gameObject);
+
+                KeyFoundUI();
+            }
+        }
+
+        private void KeyFoundUI()
+        {
+            Debug.Log("Key found! Updating UI...");
+            GameObject gameplayGroup = GameObject.Find("Gameplay Group");
+            gameplayGroup.GetComponentInChildren<KeyUI>()?.KeyFound();
         }
     }
 }

@@ -1,9 +1,13 @@
+using MrCloak.Player;
 using UnityEngine;
 
-public class AnimationEventRelay : MonoBehaviour
+namespace MrCloak.Animation
 {
-    public void CallEndRoll()
+    public class AnimationEventRelay : MonoBehaviour
     {
-        GetComponentInParent<PlayerController>()?.EndRoll();
+        public void CallEndRoll()
+        {
+            GetComponentInParent<PlayerController>()?.EndRoll();
+        }
     }
 }

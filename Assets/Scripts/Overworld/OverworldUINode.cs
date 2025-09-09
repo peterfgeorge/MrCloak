@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using Utilities;
 
-namespace Overworld
+namespace MrCloak.Overworld
 {
     [ExecuteAlways]
     public class OverworldUINode : MonoBehaviour

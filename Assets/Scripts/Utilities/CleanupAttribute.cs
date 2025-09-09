@@ -2,7 +2,7 @@
 using BeardPhantom.RuntimeTypeCache;
 using JetBrains.Annotations;
 
-namespace Utilities
+namespace MrCloak.Utilities
 {
     [TypeCacheTarget, MeansImplicitUse]
     public class CleanupAttribute : Attribute
