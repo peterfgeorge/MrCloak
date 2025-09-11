@@ -12,7 +12,8 @@ public class DialogueTrigger : MonoBehaviour
     {
         Light,
         BoxCollider,
-        Interaction
+        Interaction,
+        PurchaseInteraction
     }
     [SerializeField] private TriggerType triggerType;
     GameObject player;
@@ -61,6 +62,16 @@ public class DialogueTrigger : MonoBehaviour
         {
             collectiblePickup = GetComponent<collectiblePickup>();
             collectiblePickup.InstantHidePrompt();
+            TriggerDialogue();
+        }
+    }
+    public void TriggerFromPurchaseInteraction()
+    {
+        if (triggerType == TriggerType.PurchaseInteraction)
+        {
+            collectiblePickup = GetComponent<collectiblePickup>();
+            collectiblePickup.InstantHidePrompt();
+            DialogueManager.Instance.powerupSpawner = GetComponent<CoinSpawner>();
             TriggerDialogue();
         }
     }

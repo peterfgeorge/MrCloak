@@ -7,10 +7,11 @@ I was in search of treasures like usual, but I stumbled across something much mo
 It was a very dim part of the labyrinth with a red glow to it.
 I could barely see but it felt like the labyrinth was trying to protect something, maybe I was nearing close to riches or a pathway to a new land?
 I wasn't sure but knew I needed to come back here when I was more prepared
-With a shovel and my two hands I spent the next year digging a tunnel from my shop to this place to make sure I would never lose track of it
+With a shovel and my two hands I spent the next six months digging a tunnel from my shop to this place to make sure I would never lose track of it
 This is the key to unlock that door and reach the far red land, would you like to buy it from me?
+The Red Key is 500 coins. Buy it?
 * [Yes] -> TryPurchase
-* [No] -> END
+* [No] -> NoPurchase
 
 == TryPurchase ==
 #purchase
@@ -25,5 +26,9 @@ You bought the red key
 
 == NotEnoughMoney ==
 You don’t have enough money to buy the red key.
+#anim GeraldCloseLeftHand
+-> END
+
+== NoPurchase ==
 #anim GeraldCloseLeftHand
 -> END

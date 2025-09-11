@@ -9,8 +9,9 @@ I could barely see but it felt like the labyrinth was trying to protect somethin
 I wasn't sure but knew I needed to come back here when I was more prepared
 With a shovel and my two hands I spent the next year digging a tunnel from my shop to this place to make sure I would never lose track of it
 This is the key to unlock that door and reach the far blue land, would you like to buy it from me?
+The Blue Key is 750 coins. Buy it?
 * [Yes] -> TryPurchase
-* [No] -> END
+* [No] -> NoPurchase
 
 == TryPurchase ==
 #purchase
@@ -25,5 +26,9 @@ You bought the blue key
 
 == NotEnoughMoney ==
 You don’t have enough money to buy the blue key.
+#anim GeraldCloseRightHand
+-> END
+
+== NoPurchase ==
 #anim GeraldCloseRightHand
 -> END

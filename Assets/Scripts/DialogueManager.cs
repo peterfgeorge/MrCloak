@@ -41,6 +41,7 @@ public class DialogueManager : MonoBehaviour
     public TMP_Text moneyText;
     private int moneyAmount;
     public int itemCost;
+    public CoinSpawner powerupSpawner;
 
     void Awake()
     {
@@ -373,6 +374,8 @@ public class DialogueManager : MonoBehaviour
             moneyText.text = moneyAmount.ToString();
             story.ChoosePathString("Purchased");
             // Debug.Log("Item purchased");
+            powerupSpawner.SpawnPowerUp();
+            Destroy(powerupSpawner.gameObject);
         }
         else
         {
