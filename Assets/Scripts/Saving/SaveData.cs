@@ -21,7 +21,9 @@ namespace MrCloak.Saving
             public List<string> revealedNodes = new();
             public List<string> animate = new();
             public bool isPlayerSavedData = true;
+            [Header("Player Data")]
             public int currentMoneyAmount;
+            public List<string> permanentCollectedItems = new List<string>();
         }
     }
 

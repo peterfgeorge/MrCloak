@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using Ink.Runtime;
 using TMPro;
 using MrCloak.Player;
+using MrCloak.Saving;
+using System;
+using UnityEngine.Analytics;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -41,7 +44,10 @@ public class DialogueManager : MonoBehaviour
     public TMP_Text moneyText;
     private int moneyAmount;
     public int itemCost;
+    public DialogueTrigger.TriggerType triggerType;
     public CoinSpawner powerupSpawner;
+    public string permanentItemName; // Name of the permanent item to add to SaveData
+    public SpriteRenderer spriteRenderer;
 
     void Awake()
     {
@@ -363,6 +369,11 @@ public class DialogueManager : MonoBehaviour
         textbox.SetActive(false);
         dialogueActive = false;
         playerController.CanMove();
+        if (triggerType == DialogueTrigger.TriggerType.PermanentPurchaseInteraction)
+        {
+            Destroy(spriteRenderer.gameObject);
+        }
+        triggerType = DialogueTrigger.TriggerType.Interaction;
     }
     void CanPurchase()
     {
@@ -374,8 +385,25 @@ public class DialogueManager : MonoBehaviour
             moneyText.text = moneyAmount.ToString();
             story.ChoosePathString("Purchased");
             // Debug.Log("Item purchased");
-            powerupSpawner.SpawnPowerUp();
-            Destroy(powerupSpawner.gameObject);
+            if (triggerType == DialogueTrigger.TriggerType.PurchaseInteraction)
+            {
+                powerupSpawner.SpawnPowerUp();
+                Destroy(powerupSpawner.gameObject);
+            }
+            else if (triggerType == DialogueTrigger.TriggerType.PermanentPurchaseInteraction)
+            {
+                spriteRenderer.enabled = false; // hide the item in the scene
+                if (!SaveData.Active.data.permanentCollectedItems.Contains(permanentItemName))
+                {
+                    Debug.Log("saving dis shit");
+                    SaveData.Active.data.permanentCollectedItems.Add(permanentItemName);
+                    // Debug.Log("Added " + permanentItemName + " to permanent collected items.");
+                }
+                else
+                {
+                    Debug.Log("Item " + permanentItemName + " already in permanent collected items.");
+                }
+            }
         }
         else
         {

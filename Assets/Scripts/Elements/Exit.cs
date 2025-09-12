@@ -6,11 +6,19 @@ using MrCloak.Systems;
 using MrCloak.Utilities.Extensions;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MrCloak.Elements
 {
     public class Exit : MonoBehaviour
     {
+        public enum ExitType
+        {
+            Normal,
+            Unlocked,
+            SpecialKey
+        }
+        public ExitType exitType = ExitType.Normal;
         public OverworldNode node;
         public EventReference soundEffect;
 
@@ -18,8 +26,13 @@ namespace MrCloak.Elements
         public CanvasGroup promptCanvasGroup; // Assign the canvas group of the UI prompt
         public TextMeshProUGUI promptText; // Assign your TMP text field
         public string message = "Find the key first!";
+        public string unlockedMessage = "[E] Enter";
         public float fadeDuration = 0.5f;
         private TMP_Text moneyText;
+        public string keyName = "Key";
+        private bool isPlayerInRange = false;
+        [SerializeField] private Sprite[] exitCutsceneFrames;
+        private CutsceneManager cutsceneManager;
 
         private void Start()
         {
@@ -30,17 +43,48 @@ namespace MrCloak.Elements
             promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
             Transform promptTextTransform = interactGroup.Find("Interact Prompt");
             promptText = promptTextTransform.GetComponent<TextMeshProUGUI>();
+            cutsceneManager = FindFirstObjectByType<CutsceneManager>();
+        }
+
+        void Update()
+        {
+            if (exitType == ExitType.Unlocked || (exitType == ExitType.SpecialKey && SaveData.Active.data.permanentCollectedItems.Contains(keyName)))
+            {
+                if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
+                {
+                    SaveData.Active.data.revealedNodes.Add(node);
+                    SaveData.Active.data.animate.Clear();
+                    SaveData.Active.data.animate.Add(node);
+                    SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
+                    SaveSystem.instance.Save(false);
+
+                    Time.timeScale = 0f;
+                    CompleteLevel().DontAwait();
+                    if (SteamIntegration.Instance != null)
+                        SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");
+                }
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
+            isPlayerInRange = true;
             if (!other.gameObject.TryGetComponent(out PlayerController player)) return;
-            if (!player.foundKey)
+            if ((exitType == ExitType.Normal && !player.foundKey) || (exitType == ExitType.SpecialKey && !SaveData.Active.data.permanentCollectedItems.Contains(keyName)))
             {
                 if (promptCanvasGroup == null) return;
 
                 promptCanvasGroup.gameObject.SetActive(true);
                 promptText.text = message;
+                StopAllCoroutines();
+                StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+            }
+            else if (exitType == ExitType.Unlocked || (exitType == ExitType.SpecialKey && SaveData.Active.data.permanentCollectedItems.Contains(keyName)))
+            {
+                if (promptCanvasGroup == null) return;
+
+                promptCanvasGroup.gameObject.SetActive(true);
+                promptText.text = unlockedMessage;
                 StopAllCoroutines();
                 StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
             }
@@ -61,16 +105,29 @@ namespace MrCloak.Elements
 
         public async Awaitable CompleteLevel()
         {
+            if (cutsceneManager != null && exitCutsceneFrames != null)
+            {
+                ChangeCutsceneImages();
+            }
             RuntimeManager.PlayOneShot(soundEffect);
             await FindFirstObjectByType<CutsceneManager>().PlayExitCutscene();
             await TransitionController.LoadWithTransition(gameObject.scene, "Overworld");
         }
         private void OnTriggerExit2D(Collider2D other)
         {
+            isPlayerInRange = false;
+
             if (promptCanvasGroup == null) return;
 
             StopAllCoroutines();
             StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
+        }
+        private void ChangeCutsceneImages()
+        {
+            for (int i = 0; i < exitCutsceneFrames.Length && i < cutsceneManager.cutsceneFrames6.Length; i++)
+            {
+                cutsceneManager.cutsceneFrames6[i] = exitCutsceneFrames[i];
+            }
         }
     }
 }

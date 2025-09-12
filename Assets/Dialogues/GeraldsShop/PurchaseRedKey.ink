@@ -21,7 +21,7 @@ The Red Key is 500 coins. Buy it?
 
 == Purchased ==
 You bought the red key
-#anim GeraldCloseLeftHand
+#anim GeraldCloseLeftHandEmpty
 -> END
 
 == NotEnoughMoney ==

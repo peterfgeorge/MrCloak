@@ -21,7 +21,7 @@ The Blue Key is 750 coins. Buy it?
 
 == Purchased ==
 You bought the blue key
-#anim GeraldCloseRightHand
+#anim GeraldCloseRightHandEmpty
 -> END
 
 == NotEnoughMoney ==

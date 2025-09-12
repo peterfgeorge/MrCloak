@@ -1,11 +1,13 @@
 using UnityEngine;
 using MrCloak.Player;
+using MrCloak.Saving;
 
 public class DialogueTrigger : MonoBehaviour
 {
     public TextAsset inkJSON;
     public Animator animator;
     public bool triggerOnce = true;
+    public bool deleteUponPurchase = true;
     private collectiblePickup collectiblePickup;
     public int itemCost = 0;
     public enum TriggerType
@@ -13,9 +15,11 @@ public class DialogueTrigger : MonoBehaviour
         Light,
         BoxCollider,
         Interaction,
-        PurchaseInteraction
+        PurchaseInteraction,
+        PermanentPurchaseInteraction
     }
     [SerializeField] private TriggerType triggerType;
+    public TextAsset secondaryInkJSON;
     GameObject player;
     PlayerController playerController;
     private bool wasAlerted = false;
@@ -76,12 +80,47 @@ public class DialogueTrigger : MonoBehaviour
         }
     }
 
+    public void TriggerFromPermanentPurchaseInteraction()
+    {
+        if (triggerType == TriggerType.PermanentPurchaseInteraction)
+        {
+            collectiblePickup = GetComponent<collectiblePickup>();
+            collectiblePickup.InstantHidePrompt();
+            DialogueManager.Instance.powerupSpawner = GetComponent<CoinSpawner>();
+            DialogueManager.Instance.permanentItemName = gameObject.name;
+            DialogueManager.Instance.spriteRenderer = GetComponent<SpriteRenderer>();
+            DialogueManager.Instance.triggerType = triggerType;
+
+            if (SaveData.Active.data.permanentCollectedItems.Contains(gameObject.name))
+            {
+                TriggerSecondaryDialogue();
+            }
+            else
+            {
+                TriggerDialogue();
+            }
+        }
+    }
+
     public void TriggerDialogue()
     {
         playerController.CantMove();
         DialogueManager.Instance.animator = animator;
         DialogueManager.Instance.itemCost = itemCost;
         DialogueManager.Instance.StartDialogue(inkJSON);
+
+        if (triggerOnce)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void TriggerSecondaryDialogue()
+    {
+        playerController.CantMove();
+        DialogueManager.Instance.animator = animator;
+        DialogueManager.Instance.itemCost = itemCost;
+        DialogueManager.Instance.StartDialogue(secondaryInkJSON);
 
         if (triggerOnce)
         {
