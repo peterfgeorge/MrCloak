@@ -48,6 +48,7 @@ public class DialogueManager : MonoBehaviour
     public CoinSpawner powerupSpawner;
     public string permanentItemName; // Name of the permanent item to add to SaveData
     public SpriteRenderer spriteRenderer;
+    public bool deleteUponPurchase = true;
 
     void Awake()
     {
@@ -369,9 +370,18 @@ public class DialogueManager : MonoBehaviour
         textbox.SetActive(false);
         dialogueActive = false;
         playerController.CanMove();
-        if (triggerType == DialogueTrigger.TriggerType.PermanentPurchaseInteraction)
+        if (triggerType == DialogueTrigger.TriggerType.PermanentPurchaseInteraction && deleteUponPurchase)
         {
             Destroy(spriteRenderer.gameObject);
+        }
+        // this makes it so you can't retrigger specific box collider dialogues
+        // the deleteUponPurchase bool is being reused here for convenience
+        else if (triggerType == DialogueTrigger.TriggerType.BoxCollider && deleteUponPurchase)
+        {
+            if (!SaveData.Active.data.oneTimeDialogues.Contains(permanentItemName))
+            {
+                SaveData.Active.data.oneTimeDialogues.Add(permanentItemName);
+            }
         }
         triggerType = DialogueTrigger.TriggerType.Interaction;
     }

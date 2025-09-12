@@ -24,6 +24,7 @@ namespace MrCloak.Saving
             [Header("Player Data")]
             public int currentMoneyAmount;
             public List<string> permanentCollectedItems = new List<string>();
+            public List<string> oneTimeDialogues = new List<string>();
         }
     }
 

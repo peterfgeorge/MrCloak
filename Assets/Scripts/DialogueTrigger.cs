@@ -28,6 +28,21 @@ public class DialogueTrigger : MonoBehaviour
     {
         player = GameObject.Find("Player");
         playerController = player.GetComponent<PlayerController>();
+
+        if (deleteUponPurchase && triggerType == TriggerType.PermanentPurchaseInteraction)
+        {
+            if (SaveData.Active.data.permanentCollectedItems.Contains(gameObject.name))
+            {
+                Destroy(gameObject);
+            }
+        }
+        else if (deleteUponPurchase && triggerType == TriggerType.BoxCollider)
+        {
+            if (SaveData.Active.data.oneTimeDialogues.Contains(gameObject.name))
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
     void Update()
@@ -47,6 +62,12 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (triggerType == TriggerType.BoxCollider && other.CompareTag("Player"))
         {
+            if (deleteUponPurchase)
+            {
+                DialogueManager.Instance.permanentItemName = gameObject.name;
+                DialogueManager.Instance.deleteUponPurchase = deleteUponPurchase;
+                DialogueManager.Instance.triggerType = triggerType;
+            }
             TriggerDialogue();
         }
     }
@@ -90,6 +111,7 @@ public class DialogueTrigger : MonoBehaviour
             DialogueManager.Instance.permanentItemName = gameObject.name;
             DialogueManager.Instance.spriteRenderer = GetComponent<SpriteRenderer>();
             DialogueManager.Instance.triggerType = triggerType;
+            DialogueManager.Instance.deleteUponPurchase = deleteUponPurchase;
 
             if (SaveData.Active.data.permanentCollectedItems.Contains(gameObject.name))
             {
