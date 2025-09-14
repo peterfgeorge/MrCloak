@@ -1,5 +1,8 @@
+using System.Collections.Generic;
 using System.Linq;
+using MrCloak.Saving;
 using Sirenix.OdinInspector;
+using TMPro;
 using Unity.Properties;
 using UnityEngine;
 
@@ -13,6 +16,8 @@ namespace MrCloak.Overworld
         public string title = "Unnamed level";
         
         public string path = "Scenes/Levels/Main Area Levels/Level 1-1";
+
+        public List<OverworldNode> leadsTo = new();
 
         private void OnValidate()
         {
@@ -35,6 +40,11 @@ namespace MrCloak.Overworld
         public static implicit operator string(OverworldNode node)
         {
             return node.id;
+        }
+
+        public void SetLevelLabel(TMP_Text target)
+        {
+            target.text = $"{title}\n{leadsTo.Where(node => SaveData.Active.data.revealedNodes.Contains(node))}{leadsTo.Count}";
         }
     }
 }

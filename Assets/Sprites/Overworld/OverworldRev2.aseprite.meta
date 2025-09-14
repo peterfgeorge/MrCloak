@@ -8,7 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
-  importerVersion: 1
+  importerVersion: 2
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -188,7 +188,7 @@ ScriptedImporter:
     uvTransform: {x: 1868, y: 2412}
   - name: player reference
     originalName: 
-    pivot: {x: -10.833335, y: 11.062498}
+    pivot: {x: 0.49999952, y: -0.06250441}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -207,9 +207,35 @@ ScriptedImporter:
     edges: []
     tessellationDetail: 0
     uvTransform: {x: 3249, y: 2412}
+  - name: campfire
+    originalName: 
+    pivot: {x: 0.49999952, y: 0}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 3249
+      y: 2436
+      width: 6
+      height: 5
+    spriteID: aede903f2fed77a76a9759e50614cebb
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 3249, y: 2436}
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
+    uuid:
+      value0: 4287466680
+      value1: 0
+      value2: 0
+      value3: 0
     guid: -7500616
     name: Layer 1
     layerFlags: 3
@@ -228,6 +254,11 @@ ScriptedImporter:
     linkedCells: []
     parentIndex: -1
   - layerIndex: 1
+    uuid:
+      value0: 3463815116
+      value1: 0
+      value2: 0
+      value3: 0
     guid: -831152180
     name: Props
     layerFlags: 3
@@ -246,6 +277,11 @@ ScriptedImporter:
     linkedCells: []
     parentIndex: -1
   - layerIndex: 2
+    uuid:
+      value0: 236781599
+      value1: 0
+      value2: 0
+      value3: 0
     guid: 236781599
     name: Overworld Nodes
     layerFlags: 3
@@ -264,6 +300,11 @@ ScriptedImporter:
     linkedCells: []
     parentIndex: -1
   - layerIndex: 3
+    uuid:
+      value0: 1396340770
+      value1: 0
+      value2: 0
+      value3: 0
     guid: 1396340770
     name: player reference
     layerFlags: 3
@@ -274,11 +315,34 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 1330
-        y: 1023
+        x: 1194
+        y: 1201
         width: 12
         height: 16
       spriteId: 3736063b08e6f910cb75a6083afa75fe
+    linkedCells: []
+    parentIndex: -1
+  - layerIndex: 4
+    uuid:
+      value0: 1946219319
+      value1: 0
+      value2: 0
+      value3: 0
+    guid: 0
+    name: campfire
+    layerFlags: 3
+    layerType: 0
+    blendMode: 0
+    cells:
+    - name: campfire
+      frameIndex: 0
+      additiveSortOrder: 0
+      cellRect:
+        x: 1197
+        y: 1200
+        width: 6
+        height: 5
+      spriteId: aede903f2fed77a76a9759e50614cebb
     linkedCells: []
     parentIndex: -1
   platformSettings:
