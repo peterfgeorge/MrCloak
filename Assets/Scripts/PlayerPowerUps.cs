@@ -30,8 +30,8 @@ public class PlayerPowerUps : MonoBehaviour
             }
             else if (powerUpType == PowerUpType.Invisibility)
             {
-                Debug.Log("Invisibility activated!");
-                // Invisibility will be implemented here when we create it
+                Debug.Log("Invisibility Cloak activated!");
+                InvisibilityCloak();
             }
             actionInProgress = true;
         }
@@ -48,4 +48,18 @@ public class PlayerPowerUps : MonoBehaviour
         playerController.CanMove();
     }
 
+    private void InvisibilityCloak()
+    {
+        Debug.Log("Invisibility effect triggered!");
+        player.GetComponent<Rigidbody2D>().excludeLayers |= LayerMask.GetMask("Ignore Raycast");
+        GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.6f);
+        Invoke("RemoveInvisibility", 5f); // Invisibility lasts for 5 seconds
+    }
+    private void RemoveInvisibility()
+    {
+        Debug.Log("Invisibility effect ended!");
+        player.GetComponent<Rigidbody2D>().excludeLayers &= ~LayerMask.GetMask("Ignore Raycast");
+        GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
+        actionInProgress = false;
+    }
 }

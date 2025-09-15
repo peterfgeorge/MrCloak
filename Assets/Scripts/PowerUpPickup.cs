@@ -1,5 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.UI;
 
 public class PowerUpPickup : MonoBehaviour
 {
@@ -37,7 +38,7 @@ public class PowerUpPickup : MonoBehaviour
         s.Join(transform.DOScale(1f, growDuration).SetEase(Ease.OutBack));
 
         // Bob animation
-        s.Append(transform.DOMoveY(startPos.y, 0.1f)); // Snap back
+        //s.Append(transform.DOMoveY(startPos.y, 0.1f)); // Snap back
         s.Append(transform.DOMoveY(startPos.y + bobDistance, bobDuration).SetLoops(bobLoops * 2, LoopType.Yoyo));
 
         // Start homing when finished
@@ -65,19 +66,22 @@ public class PowerUpPickup : MonoBehaviour
         homing = false;
 
         // Fade out + destroy
-        var sr = GetComponent<SpriteRenderer>();
+        var sr = GetComponentInChildren<SpriteRenderer>();
         if (sr != null)
         {
             sr.DOFade(0f, 0.2f).OnComplete(() =>
             {
                 PowerUpManager.Instance.OnCollected(this);
                 Destroy(gameObject);
+                // Debug.Log("GameObject name: " + sr.gameObject.name);
             });
         }
         else
         {
             PowerUpManager.Instance.OnCollected(this);
             Destroy(gameObject);
+            // Debug.Log("GameObject name: " + sr.gameObject.name);
+
         }
     }
 }

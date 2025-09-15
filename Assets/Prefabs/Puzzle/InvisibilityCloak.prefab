@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 5265023341057116615}
   - component: {fileID: -6311564177952064361}
   m_Layer: 0
-  m_Name: InvisibleCloak
+  m_Name: InvisibilityCloak
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -141,6 +141,7 @@ MonoBehaviour:
   maxHomingSpeed: 15
   collectDistance: 0.5
   targetPos: {x: 0, y: 0, z: 0}
+  powerUpUIName: InvisibilityCloak
 --- !u!1 &4981563346483332495
 GameObject:
   m_ObjectHideFlags: 0

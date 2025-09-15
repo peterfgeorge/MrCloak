@@ -1,6 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
-
+using UnityEngine.UI;
 public class PowerUpManager : MonoBehaviour
 {
     public static PowerUpManager Instance;
@@ -16,6 +16,10 @@ public class PowerUpManager : MonoBehaviour
     private Camera mainCam;
 
     public PowerUpPickup activePowerUp;
+    private PowerUpUI powerUpUI;
+    private string powerUpUIName;
+    private Image emptyImage;
+    private Image fullImage;
 
     void Awake()
     {
@@ -27,6 +31,7 @@ public class PowerUpManager : MonoBehaviour
     {
         mainCam = GameObject.Find("Cinemachine Brain").GetComponent<Camera>();
         playerSprite = GameObject.Find("PlayerSprite");
+        powerUpUI = GetComponent<PowerUpUI>();
     }
 
     void Update()
@@ -59,6 +64,7 @@ public class PowerUpManager : MonoBehaviour
             Debug.LogWarning("No prefab found for PowerUpType: " + type);
             return;
         }
+        powerUpUIName = prefab.name;
 
         // If a powerup is already active, despawn it
         // if (activePowerUp != null)
@@ -91,16 +97,35 @@ public class PowerUpManager : MonoBehaviour
     {
         Debug.Log("PowerUp collected: " + powerUp);
 
-        // Example: find child named "BlowhornWhite" and set it active
-        Transform child = transform.Find("BlowhornWhite"); // searches direct children only
-        if (child != null)
+        string white = "White";
+        string darkBlue = "DarkBlue";
+
+        
+        Transform whiteChild = null;
+        Transform darkBlueChild = null;
+        Debug.Log("PowerUpUIName: " + powerUpUIName);
+
+        if (powerUpType == PowerUpType.Blowhorn)
         {
-            child.gameObject.SetActive(true);
+            whiteChild = transform.Find("Blowhorn" + white);
+            darkBlueChild = transform.Find("Blowhorn" + darkBlue);
         }
-        else
+        else if (powerUpType == PowerUpType.Invisibility)
         {
-            Debug.LogWarning("Child 'BlowhornWhite' not found!");
+            whiteChild = transform.Find("InvisibilityCloak" + white);
+            darkBlueChild = transform.Find("InvisibilityCloak" + darkBlue);
+            Debug.Log("Invisibility powerup collected");
         }
+         // searches direct children only
+        if (whiteChild != null)
+        {
+            whiteChild.gameObject.SetActive(true);
+        }
+
+        emptyImage = whiteChild.GetComponent<Image>();
+        fullImage = darkBlueChild.GetComponent<Image>();
+
+        SetPowerUpUIImages(emptyImage, fullImage);
 
         // Clear active powerup reference
         if (activePowerUp == powerUp)
@@ -116,5 +141,12 @@ public class PowerUpManager : MonoBehaviour
             Destroy(activePowerUp.gameObject);
             activePowerUp = null;
         }
+    }
+
+    private void SetPowerUpUIImages(Image emptyImage, Image fullImage)
+    {
+        Debug.Log("Setting PowerUp UI Images");
+        powerUpUI.emptyImage = emptyImage;
+        powerUpUI.fullImage = fullImage;
     }
 }
