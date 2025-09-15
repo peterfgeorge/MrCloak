@@ -2,6 +2,7 @@ using MrCloak.Enemies;
 using MrCloak.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using MrCloak.Saving;
 
 public class PlayerPowerUps : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class PlayerPowerUps : MonoBehaviour
         animator = GetComponent<Animator>();
         player = transform.parent.gameObject;
         playerController = player.GetComponent<PlayerController>();
+        powerUpType = SaveData.Active.data.currentPowerUp;
     }
 
     void Update()

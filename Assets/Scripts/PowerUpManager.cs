@@ -1,6 +1,7 @@
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.UI;
+using MrCloak.Saving;
 public class PowerUpManager : MonoBehaviour
 {
     public static PowerUpManager Instance;
@@ -32,6 +33,14 @@ public class PowerUpManager : MonoBehaviour
         mainCam = GameObject.Find("Cinemachine Brain").GetComponent<Camera>();
         playerSprite = GameObject.Find("PlayerSprite");
         powerUpUI = GetComponent<PowerUpUI>();
+
+        if (SaveData.Active.data.currentPowerUp != PowerUpType.None)
+        {
+            powerUpType = SaveData.Active.data.currentPowerUp;
+            GameObject prefab = GetPrefab(powerUpType);
+            powerUpUIName = prefab.name;
+            OnCollected(null);
+        }
     }
 
     void Update()
@@ -146,7 +155,7 @@ public class PowerUpManager : MonoBehaviour
     private void SetPowerUpUIImages(Image emptyImage, Image fullImage)
     {
         Debug.Log("Setting PowerUp UI Images");
-        powerUpUI.emptyImage = emptyImage;
-        powerUpUI.fullImage = fullImage;
+        powerUpUI.emptyImage = fullImage;
+        powerUpUI.fullImage = emptyImage; // I know it's flipped but this is what works here
     }
 }

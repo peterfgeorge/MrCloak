@@ -30,6 +30,7 @@ namespace MrCloak.Elements
         public float fadeDuration = 0.5f;
         private TMP_Text moneyText;
         public string keyName = "Key";
+        public bool keepPowerupsOnExit = false;
         private bool isPlayerInRange = false;
         [SerializeField] private Sprite[] exitCutsceneFrames;
         private CutsceneManager cutsceneManager;
@@ -52,12 +53,7 @@ namespace MrCloak.Elements
             {
                 if (isPlayerInRange && Keyboard.current.eKey.wasPressedThisFrame)
                 {
-                    SaveData.Active.data.revealedNodes.Add(node);
-                    SaveData.Active.data.animate.Clear();
-                    SaveData.Active.data.animate.Add(node);
-                    SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
-                    SaveSystem.instance.Save(false);
-
+                    OnExitSave();
                     Time.timeScale = 0f;
                     CompleteLevel().DontAwait();
                     if (SteamIntegration.Instance != null)
@@ -90,12 +86,7 @@ namespace MrCloak.Elements
             }
             else
             {
-                SaveData.Active.data.revealedNodes.Add(node);
-                SaveData.Active.data.animate.Clear();
-                SaveData.Active.data.animate.Add(node);
-                SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
-                SaveSystem.instance.Save(false);
-
+                OnExitSave();
                 Time.timeScale = 0f;
                 CompleteLevel().DontAwait();
                 if (SteamIntegration.Instance != null)
@@ -128,6 +119,20 @@ namespace MrCloak.Elements
             {
                 cutsceneManager.cutsceneFrames6[i] = exitCutsceneFrames[i];
             }
+        }
+        private void OnExitSave()
+        {
+            SaveData.Active.data.revealedNodes.Add(node);
+            SaveData.Active.data.animate.Clear();
+            SaveData.Active.data.animate.Add(node);
+            SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
+            if (keepPowerupsOnExit)
+                SaveData.Active.data.currentPowerUp = FindFirstObjectByType<PlayerPowerUps>().powerUpType;
+            else
+            {
+                SaveData.Active.data.currentPowerUp = PowerUpType.None;
+            }
+            SaveSystem.instance.Save(false);
         }
     }
 }
