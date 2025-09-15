@@ -133,7 +133,7 @@ namespace MrCloak.Player
                 deathLightTimer += Time.deltaTime;
                 if (deathLightTimer > 0.1f)
                 {
-                    GameOver().DontAwait();
+                    // GameOver().DontAwait(); this has been taken out of the game, was only in gamejam version
                 }
             }
             else if (lightTimer > 0)
@@ -239,7 +239,8 @@ namespace MrCloak.Player
             {
                 // GameOver().DontAwait();
                 LargeHenchman.ChasingHenchmen.Clear();
-                GameOver().DontAwait();
+                string causeOfDeath = collision.gameObject.name;
+                GameOver(causeOfDeath).DontAwait();
             }
             else if (collision.gameObject.tag.Equals("Key"))
             {
@@ -249,12 +250,31 @@ namespace MrCloak.Player
             }
         }
 
-        private async Awaitable GameOver()
+        private async Awaitable GameOver(string causeOfDeath)
         {
             if (_dead) return;
             _dead = true;
             deathFeedback.PlayFeedbacks();
-            await FindFirstObjectByType<CutsceneManager>().PlayGameOverCutscene();
+            GameObject cutsceneManager = FindFirstObjectByType<CutsceneManager>().gameObject;
+
+            if (causeOfDeath.Contains("FlashlightGuy") || causeOfDeath.Contains("LanternGuy"))
+            {
+                cutsceneManager.GetComponent<CutsceneManager>().deathCutsceneFrames = cutsceneManager.GetComponent<CutsceneManager>().flashlightGuyDeathFrames;
+            }
+            else if (causeOfDeath.Contains("Wizard"))
+            {
+                cutsceneManager.GetComponent<CutsceneManager>().deathCutsceneFrames = cutsceneManager.GetComponent<CutsceneManager>().wizardDeathFrames;
+            }
+            else if (causeOfDeath.Contains("Fireball"))
+            {
+                cutsceneManager.GetComponent<CutsceneManager>().deathCutsceneFrames = cutsceneManager.GetComponent<CutsceneManager>().fireballDeathFrames;
+            }
+            else
+            {
+                cutsceneManager.GetComponent<CutsceneManager>().deathCutsceneFrames = cutsceneManager.GetComponent<CutsceneManager>().henchmanDeathFrames;
+            }
+
+            await cutsceneManager.GetComponent<CutsceneManager>().PlayGameOverCutscene();
             await AwaitableExtensions.Delay(1000);
             await TransitionController.LoadWithTransition(gameObject.scene, gameObject.scene);
         }
