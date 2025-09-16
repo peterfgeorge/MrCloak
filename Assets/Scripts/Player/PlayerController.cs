@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Codice.Client.BaseCommands;
 using FMODUnity;
 using MoreMountains.Feedbacks;
 using MrCloak.Enemies;
@@ -52,6 +53,13 @@ namespace MrCloak.Player
         [SerializeField, ReadOnly]
         private List<LightDetection> _lights = new();
         public bool foundKey = false;
+        public Dictionary<string, int> chestKeys = new Dictionary<string, int>
+        {
+            { "Gold", 0 },
+            { "Silver", 0 },
+            { "Bronze", 0 },
+            { "Special", 0 }
+        };
 
         private bool _wasInLight;
         public bool guardsHaveBeenAlerted = false;
