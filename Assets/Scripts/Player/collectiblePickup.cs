@@ -11,7 +11,8 @@ namespace MrCloak.Player
         {
             Normal,
             PushBox,
-            Dialogue
+            Dialogue,
+            LockedChest
         }
         [SerializeField] private ObjectType objectType;
 
@@ -30,6 +31,8 @@ namespace MrCloak.Player
 
         private bool isPlayerInRange = false;
         private bool isFading = false;
+        private PlayerController player;
+        public string unlockedMessage = "[E] Unlock Chest";
 
         private void Start()
         {
@@ -43,6 +46,7 @@ namespace MrCloak.Player
             promptCanvasGroup = interactGroup.GetComponent<CanvasGroup>();
             Transform promptTextTransform = interactGroup.Find("Interact Prompt");
             promptText = promptTextTransform.GetComponent<TextMeshProUGUI>();
+            player = GameObject.Find("Player").GetComponent<PlayerController>();
 
             if (promptCanvasGroup != null)
             {
@@ -83,12 +87,31 @@ namespace MrCloak.Player
         private void OnTriggerEnter2D(Collider2D other)
         {
             // Debug.Log("Trigger entered: " + gameObject.name);
-            if (other.CompareTag("Player") && !pushBox)
+            if (other.CompareTag("Player") && objectType.Equals(ObjectType.LockedChest)) {
+                CoinType coinType = GetComponent<Chest>().coinType;
+                string coinTypeStr = coinType.ToString();
+                if (player.chestKeys[coinTypeStr] > 0)
+                {
+                    Debug.Log($"Player has {player.chestKeys[coinTypeStr]} {coinTypeStr} keys. Chest can be unlocked.");
+                    onPickup = new UnityEvent();
+                    onPickup.AddListener(GetComponent<Chest>().Open);
+                    isPlayerInRange = true;
+                    promptText.text = unlockedMessage;
+                    Debug.Log("prompt text set to: " + promptText.text);
+                    ShowPromptUnlockable();
+                }
+                else
+                {
+                    ShowPrompt();
+                }
+            }
+            else if (other.CompareTag("Player") && !pushBox)
             {
                 // Debug.Log("Player entered range: " + gameObject.name);
                 isPlayerInRange = true;
                 ShowPrompt();
             }
+            
         }
 
         private void OnTriggerExit2D(Collider2D other)
@@ -112,7 +135,15 @@ namespace MrCloak.Player
             promptText.text = message;
             StopAllCoroutines();
             StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
-            // Debug.Log("Showing prompt");
+        }
+
+        private void ShowPromptUnlockable()
+        {
+            if (promptCanvasGroup == null) return;
+
+            promptCanvasGroup.gameObject.SetActive(true);
+            StopAllCoroutines();
+            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
         }
 
         private void HidePrompt()
