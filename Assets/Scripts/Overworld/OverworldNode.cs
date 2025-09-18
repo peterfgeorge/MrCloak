@@ -42,9 +42,9 @@ namespace MrCloak.Overworld
             return node.id;
         }
 
-        public void SetLevelLabel(TMP_Text target)
+        public string GetLevelLabel()
         {
-            target.text = $"{title}\n{leadsTo.Where(node => SaveData.Active.data.revealedNodes.Contains(node))}{leadsTo.Count}";
+            return $"{title}\n{leadsTo.Where(node => SaveData.Active.data.revealedNodes.Contains(node))}{leadsTo.Count}";
         }
     }
 }
