@@ -1,4 +1,6 @@
 using UnityEngine;
+using Pathfinding;
+using System;
 
 public class Spider : MonoBehaviour
 {
@@ -7,11 +9,12 @@ public class Spider : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Transform target;
-    [SerializeField] private Transform home;
 
     [Header("Settings")]
     [SerializeField] private float chaseRange = 5f;
-    [SerializeField] private float attackRange = 1f;
+    [SerializeField] private float attackRange = 3f;
+    [SerializeField] private float eatRange = .3f;
+
     [SerializeField] private LayerMask targetLayer;
 
 
@@ -23,23 +26,38 @@ public class Spider : MonoBehaviour
     Vector2 origin;
     Vector2 direction;
     RaycastHit2D hit;
-    private bool playerInSight;
-
-    // Or remove the Raycast if not needed:
-
-
+    private bool targetInSight;
+    private GameObject spiderTarget;
+    private IAstarAI spiderAi;
+    private Seeker seeker;
+    private AIDestinationSetter aITarget;
+    private Vector2 velocity;
+    public float chaseSpeed = 5.5f;
+    public float attackSpeed = 10f;
+    private Vector2 home;
+    private AnimatorClipInfo[] startIdleAnim;
+    string startAnimName;
+    private bool flippedAtStart = false;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponentInChildren<Animator>();
         polyCollider = GetComponentInChildren<PolygonCollider2D>();
+        spiderAi = GetComponent<IAstarAI>();
+        seeker = GetComponent<Seeker>();
+        aITarget = GetComponent<AIDestinationSetter>();
     }
     private void Start()
     {
         player = GameObject.Find("Player");
         playerFeet = GameObject.Find("Player/Feet pos");
-        Debug.DrawRay(origin, direction * 10, Color.red, 100f);
+        home = transform.position;
+
+        startIdleAnim = animator.GetCurrentAnimatorClipInfo(0);
+        startAnimName = startIdleAnim[0].clip.name;
+        if (transform.eulerAngles.y == 180)
+            flippedAtStart = true;
     }
 
     private void Update()
@@ -76,43 +94,67 @@ public class Spider : MonoBehaviour
 
     private void Chasing()
     {
-        // Move toward target
-        // transform.position = Vector3.MoveTowards(transform.position, target.position, 3f * Time.deltaTime);
+        Debug.Log("Chasing");
 
-        // float distance = Vector3.Distance(transform.position, target.position);
-
-        // if (distance <= attackRange)
-        // {
-        //     ChangeState(SpiderState.Attacking);
-        // }
-        // else if (distance > chaseRange * 2f) // lost target
-        // {
-        //     ChangeState(SpiderState.Returning);
-        // }
+        if (Vector3.Distance(spiderTarget.transform.position, transform.position) < attackRange)
+        {
+            animator.SetBool("Attacking", true);
+            spiderAi.maxSpeed = attackSpeed;
+            ChangeState(SpiderState.Attacking);
+            return;
+        }
+        else if (Vector3.Distance(spiderTarget.transform.position, transform.position) > chaseRange)
+        {
+            spiderAi.destination = home;
+            spiderAi.maxSpeed = 3f;
+            ChangeState(SpiderState.Returning);
+            return;
+        }
     }
 
     private void Returning()
     {
         // Go back home
-        transform.position = Vector3.MoveTowards(transform.position, home.position, 3f * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, home, 3f * Time.deltaTime);
 
-        if (Vector3.Distance(transform.position, home.position) < 0.1f)
+        if (Vector3.Distance(transform.position, home) < 0.1f)
+        {
+            aITarget.target = null;
+            spiderAi.destination = transform.position;
+            spiderAi.maxSpeed = 0;
+            spiderAi.canMove = false;
+            
+            animator.SetFloat("XSpeed", 0);
+            animator.SetFloat("YSpeed", 0);
+            animator.Play(startAnimName);
+
+            if (flippedAtStart)
+                transform.eulerAngles = new Vector3(0, 180, 0);
+            else
+                transform.eulerAngles = Vector3.zero;
+
             ChangeState(SpiderState.Idle);
+        }
     }
 
     private void Attacking()
     {
         // Play attack animation, then go to eating
         Debug.Log("Spider attacks!");
-        ChangeState(SpiderState.Eating);
+        if (Vector3.Distance(spiderTarget.transform.position, transform.position) < eatRange)
+        {
+            Destroy(spiderTarget);
+            animator.SetBool("Attacking", false);
+            ChangeState(SpiderState.Eating);
+            return;
+        }
     }
 
     private void Eating()
     {
         // Play eating animation, restore health, etc.
         Debug.Log("Spider eats...");
-        // After eating, return home
-        ChangeState(SpiderState.Returning);
+        
     }
 
     private void ChangeState(SpiderState newState)
@@ -123,14 +165,16 @@ public class Spider : MonoBehaviour
 
     private void AnimConditionsUpdate()
     {
-        Debug.Log("linear velocity " + rb.linearVelocityX);
-        float xSpeed = rb.linearVelocityX;
-        float ySpeed = rb.linearVelocityY;
+        if (currentState == SpiderState.Idle) return;
 
-        animator.SetFloat("XSpeed", rb.linearVelocityX);
-        animator.SetFloat("YSpeed", rb.linearVelocityY);
+        velocity = spiderAi.velocity;
+        float xSpeed = velocity.x;
+        float ySpeed = velocity.y;
 
-        if (xSpeed > ySpeed)
+        animator.SetFloat("XSpeed", Mathf.Abs(xSpeed));
+        animator.SetFloat("YSpeed", ySpeed);
+
+        if (Math.Abs(xSpeed) > Math.Abs(ySpeed))
         {
             animator.SetBool("XGreater", true);
         }
@@ -138,47 +182,64 @@ public class Spider : MonoBehaviour
         {
             animator.SetBool("XGreater", false);
         }
+
+        if (xSpeed < -0.4f)
+        {
+            transform.eulerAngles = Vector3.zero;
+        }
+        else if (xSpeed > 0.4f)
+        {
+            transform.eulerAngles = new Vector3(0, 180, 0);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        Debug.Log("Trigger entered by " + other.name);
+        if ((other.CompareTag("Player") || other.CompareTag("Enemy")) && (currentState != SpiderState.Attacking && currentState != SpiderState.Eating))
         {
-            playerInSight = true;
+            spiderTarget = other.gameObject;
+            aITarget.target = spiderTarget.transform;
+            targetInSight = true;
         }
     }
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            playerInSight = false;
+            targetInSight = false;
         }
     }
     private void RaycastTrigger()
     {
-        if (!playerInSight) return;
+        if (!targetInSight) return;
 
         Debug.Log("RaycastTrigger");
 
         origin = transform.position;
-        direction = (playerFeet.transform.position - transform.position).normalized;
+        direction = (spiderTarget.transform.position - transform.position).normalized;
         hit = Physics2D.Raycast(origin, direction, Mathf.Infinity, targetLayer);
 
 
         if (hit.collider != null)
         {
             Debug.Log("Hit " + hit.collider.name);
-            if (hit.collider.CompareTag("Player"))
+            if (hit.collider.CompareTag("Player") || hit.collider.CompareTag("Enemy"))
             {
                 Debug.DrawRay(origin, direction * 10, Color.red);
                 if (currentState == SpiderState.Idle)
+                {
+                    spiderAi.maxSpeed = chaseSpeed;
+                    spiderAi.canMove = true;
+                    aITarget.target = spiderTarget.transform;
                     ChangeState(SpiderState.Chasing);
-                Debug.Log("Player Spotted!");
+                }
+                Debug.Log("Target Spotted!");
             }
             else
             {
                 Debug.DrawRay(origin, direction * 10, Color.yellow);
-                Debug.Log("Player not in sight");
+                Debug.Log("Target not in sight");
             }
         }
         else
