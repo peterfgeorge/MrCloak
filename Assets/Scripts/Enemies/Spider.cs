@@ -5,6 +5,8 @@ using System;
 public class Spider : MonoBehaviour
 {
     private enum SpiderState { Idle, Chasing, Returning, Attacking, Eating }
+    public enum IdleStartState { Front, Back, Left, Right }
+
     private SpiderState currentState = SpiderState.Idle;
 
     [Header("References")]
@@ -14,8 +16,8 @@ public class Spider : MonoBehaviour
     [SerializeField] private float chaseRange = 5f;
     [SerializeField] private float attackRange = 3f;
     [SerializeField] private float eatRange = .3f;
-
     [SerializeField] private LayerMask targetLayer;
+    [SerializeField] private IdleStartState idleStartState = IdleStartState.Front;
 
 
     private Rigidbody2D rb;
@@ -54,10 +56,29 @@ public class Spider : MonoBehaviour
         playerFeet = GameObject.Find("Player/Feet pos");
         home = transform.position;
 
-        startIdleAnim = animator.GetCurrentAnimatorClipInfo(0);
-        startAnimName = startIdleAnim[0].clip.name;
-        if (transform.eulerAngles.y == 180)
+        if (idleStartState == IdleStartState.Front)
+        {
+            animator.Play("SpiderIdleFront");
+            startAnimName = "SpiderIdleFront";
+        }
+        else if (idleStartState == IdleStartState.Back)
+        {
+            animator.Play("SpiderIdleBack");
+            startAnimName = "SpiderIdleBack";
+        }
+        else if (idleStartState == IdleStartState.Left)
+        {
+            animator.Play("SpiderIdleSide");
+            startAnimName = "SpiderIdleSide";
+            transform.eulerAngles = Vector3.zero;
+        }
+        else if (idleStartState == IdleStartState.Right)
+        {
+            animator.Play("SpiderIdleSide");
+            startAnimName = "SpiderIdleSide";
+            transform.eulerAngles = new Vector3(0, 180, 0);
             flippedAtStart = true;
+        }
     }
 
     private void Update()
@@ -143,7 +164,10 @@ public class Spider : MonoBehaviour
         Debug.Log("Spider attacks!");
         if (Vector3.Distance(spiderTarget.transform.position, transform.position) < eatRange)
         {
-            Destroy(spiderTarget);
+            if (!spiderTarget.CompareTag("Player"))
+            {
+                Destroy(spiderTarget);
+            }
             animator.SetBool("Attacking", false);
             ChangeState(SpiderState.Eating);
             return;

@@ -20,6 +20,7 @@ namespace MrCloak.Systems
         public Sprite[] flashlightGuyDeathFrames;
         public Sprite[] wizardDeathFrames;
         public Sprite[] fireballDeathFrames;
+        public Sprite[] spiderDeathFrames;
         void Start()
         {
             deathCutsceneFrames = henchmanDeathFrames;

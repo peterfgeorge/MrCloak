@@ -277,6 +277,10 @@ namespace MrCloak.Player
             {
                 cutsceneManager.GetComponent<CutsceneManager>().deathCutsceneFrames = cutsceneManager.GetComponent<CutsceneManager>().fireballDeathFrames;
             }
+            else if (causeOfDeath.Contains("Spider"))
+            {
+                cutsceneManager.GetComponent<CutsceneManager>().deathCutsceneFrames = cutsceneManager.GetComponent<CutsceneManager>().spiderDeathFrames;
+            }
             else
             {
                 cutsceneManager.GetComponent<CutsceneManager>().deathCutsceneFrames = cutsceneManager.GetComponent<CutsceneManager>().henchmanDeathFrames;

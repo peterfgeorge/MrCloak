@@ -328,11 +328,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   chaseRange: 10
-  attackRange: 3.5
+  attackRange: 4
   eatRange: 0.3
   targetLayer:
     serializedVersion: 2
     m_Bits: 1664
+  idleStartState: 0
   chaseSpeed: 5.5
   attackSpeed: 10
 --- !u!50 &6952578978148680537
