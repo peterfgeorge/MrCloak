@@ -81,13 +81,14 @@ namespace MrCloak.Overworld
 
         public void SetNode(OverworldUINode node)
         {
+            if (_node == node) return;
             if(_node != null)
                 _node.Blur();
             
+            if(node != null)
+                node.Select();
             _node = node;
             
-            if(_node != null)
-                _node.Select();
         }
     }
 }

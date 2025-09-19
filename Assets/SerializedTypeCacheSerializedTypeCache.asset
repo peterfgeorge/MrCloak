@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fefde4db42c52154592e5217dbf32391, type: 3}
+  m_Name: SerializedTypeCacheSerializedTypeCache
+  m_EditorClassIdentifier: 
+  <SerializedTypeCache>k__BackingField:
+    <TypesWithAttribute>k__BackingField: []
+    <MethodsWithAttribute>k__BackingField:
+    - <AttributeType>k__BackingField:
+        <TypeStoreIndex>k__BackingField: 0
+      <Matches>k__BackingField:
+      - <DeclaringType>k__BackingField:
+          <TypeStoreIndex>k__BackingField: 1
+        <MethodName>k__BackingField: Clear
+        <BindingFlags>k__BackingField: 24
+    <PropertiesWithAttribute>k__BackingField: []
+    <FieldsWithAttribute>k__BackingField: []
+    <TypesDerivedFromType>k__BackingField:
+    - <ParentType>k__BackingField:
+        <TypeStoreIndex>k__BackingField: 12
+      <DerivedTypes>k__BackingField:
+      - <TypeStoreIndex>k__BackingField: 2
+      - <TypeStoreIndex>k__BackingField: 3
+      - <TypeStoreIndex>k__BackingField: 4
+      - <TypeStoreIndex>k__BackingField: 5
+      - <TypeStoreIndex>k__BackingField: 6
+      - <TypeStoreIndex>k__BackingField: 7
+      - <TypeStoreIndex>k__BackingField: 8
+      - <TypeStoreIndex>k__BackingField: 9
+      - <TypeStoreIndex>k__BackingField: 10
+      - <TypeStoreIndex>k__BackingField: 11
+    <TypeStore>k__BackingField:
+      <SerializedTypeAqns>k__BackingField:
+      - MrCloak.Utilities.CleanupAttribute, SimplicityJam.Main, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      - MrCloak.EventBus.EventBus`1, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      - MrCloak.Events.FireballHitEvent, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      - MrCloak.Events.LightBulletHitEvent, SimplicityJam.Main, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      - MrCloak.Events.SwitchToggleEvent, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      - MrCloak.Events.EnemyChaseEvent, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      - MrCloak.Events.PlayerInLightEvent, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      - MrCloak.Events.PlayerChaseStartEvent, SimplicityJam.Main, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      - MrCloak.Events.ProjectileHitEvent, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      - MrCloak.Events.LightLevelChangedEvent, SimplicityJam.Main, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      - MrCloak.Events.PlayerChaseStopEvent, SimplicityJam.Main, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
+      - MrCloak.Events.HenchmanAlertEvent, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
+      - MrCloak.EventBus.IEvent, SimplicityJam.Main, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null

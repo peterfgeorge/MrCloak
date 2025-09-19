@@ -1,6 +1,9 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
+using MrCloak.Overworld;
+using Sirenix.OdinInspector;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Collections.LowLevel.Unsafe.NotBurstCompatible;
@@ -41,6 +44,12 @@ namespace MrCloak.Saving
             Application.wantsToQuit -= SaveOnQuit;
             Save();
             return true;
+        }
+
+        [ContextMenu("Unlock All")]
+        public void UnlockAll()
+        {
+            SaveData.Active.data.revealedNodes.AddRange(OverworldUINode.allNodes.Select(node => node.node.id).Except(SaveData.Active.data.revealedNodes));
         }
 
         public void Load()

@@ -44,7 +44,7 @@ namespace MrCloak.Overworld
 
         public string GetLevelLabel()
         {
-            return $"{title}\n{leadsTo.Where(node => SaveData.Active.data.revealedNodes.Contains(node))}{leadsTo.Count}";
+            return $"{title}\n{leadsTo.Count(node => SaveData.Active.data.revealedNodes.Contains(node))}/{leadsTo.Count}";
         }
     }
 }
