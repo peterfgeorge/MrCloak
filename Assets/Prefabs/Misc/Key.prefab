@@ -177,6 +177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   keyPickupFeedback: {fileID: 4233067225316119149}
+  keyType: 0
 --- !u!1 &5701133589242633112
 GameObject:
   m_ObjectHideFlags: 0
@@ -308,7 +309,7 @@ MonoBehaviour:
         m_Calls: []
   DebugActive: 0
   FeedbacksList:
-  - rid: 3113217987437658231
+  - rid: 4652172745616130154
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   StopFeedbacksOnDisable: 0
@@ -316,11 +317,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3113217987437658231
-      type: {class: FModPlayOneShot, ns: Utilities, asm: SimplicityJam.Main}
+    - rid: 4652172745616130154
+      type: {class: MMF_FMod, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: -1146972068
+        UniqueID: 895357182
         Label: Event
         ChannelMode: 0
         Channel: 0
