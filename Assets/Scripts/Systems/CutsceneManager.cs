@@ -13,10 +13,25 @@ namespace MrCloak.Systems
 
         public Sprite frame1;
         public Sprite frame2;
+        public Sprite[] deathCutsceneFrames;
 
         public Sprite[] cutsceneFrames6;
+        public Sprite[] henchmanDeathFrames;
+        public Sprite[] flashlightGuyDeathFrames;
+        public Sprite[] wizardDeathFrames;
+        public Sprite[] fireballDeathFrames;
+        public Sprite[] spiderDeathFrames;
+        void Start()
+        {
+            deathCutsceneFrames = henchmanDeathFrames;
+            frame1 = deathCutsceneFrames[0];
+            frame2 = deathCutsceneFrames[1];
+        }
         public async Awaitable PlayGameOverCutscene()
         {
+            frame1 = deathCutsceneFrames[0];
+            frame2 = deathCutsceneFrames[1];
+            
             Time.timeScale = 0f; // Pause game time
             gameOverCutsceneImage.gameObject.SetActive(true);
             gameOverCutsceneImageInverted.gameObject.SetActive(true);
@@ -46,7 +61,7 @@ namespace MrCloak.Systems
             await WaitRealtime(.25f);
             SetAlpha(gameOverCutsceneImageInverted, 0f);
             SetAlpha(gameOverCutsceneImage, 1f);
-        
+
             await FadeImage(whiteFlashImage, 1f, 0f, 0.25f);
 
             // Fade to black

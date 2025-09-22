@@ -1,20 +1,25 @@
 using UnityEngine;
 using MrCloak.Player;
+using MrCloak.Saving;
 
 public class DialogueTrigger : MonoBehaviour
 {
     public TextAsset inkJSON;
     public Animator animator;
     public bool triggerOnce = true;
+    public bool deleteUponPurchase = true;
     private collectiblePickup collectiblePickup;
     public int itemCost = 0;
     public enum TriggerType
     {
         Light,
         BoxCollider,
-        Interaction
+        Interaction,
+        PurchaseInteraction,
+        PermanentPurchaseInteraction
     }
     [SerializeField] private TriggerType triggerType;
+    public TextAsset secondaryInkJSON;
     GameObject player;
     PlayerController playerController;
     private bool wasAlerted = false;
@@ -23,6 +28,21 @@ public class DialogueTrigger : MonoBehaviour
     {
         player = GameObject.Find("Player");
         playerController = player.GetComponent<PlayerController>();
+
+        if (deleteUponPurchase && triggerType == TriggerType.PermanentPurchaseInteraction)
+        {
+            if (SaveData.Active.data.permanentCollectedItems.Contains(gameObject.name))
+            {
+                Destroy(gameObject);
+            }
+        }
+        else if (deleteUponPurchase && triggerType == TriggerType.BoxCollider)
+        {
+            if (SaveData.Active.data.oneTimeDialogues.Contains(gameObject.name))
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
     void Update()
@@ -42,6 +62,12 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (triggerType == TriggerType.BoxCollider && other.CompareTag("Player"))
         {
+            if (deleteUponPurchase)
+            {
+                DialogueManager.Instance.permanentItemName = gameObject.name;
+                DialogueManager.Instance.deleteUponPurchase = deleteUponPurchase;
+                DialogueManager.Instance.triggerType = triggerType;
+            }
             TriggerDialogue();
         }
     }
@@ -64,6 +90,39 @@ public class DialogueTrigger : MonoBehaviour
             TriggerDialogue();
         }
     }
+    public void TriggerFromPurchaseInteraction()
+    {
+        if (triggerType == TriggerType.PurchaseInteraction)
+        {
+            collectiblePickup = GetComponent<collectiblePickup>();
+            collectiblePickup.InstantHidePrompt();
+            DialogueManager.Instance.powerupSpawner = GetComponent<CoinSpawner>();
+            TriggerDialogue();
+        }
+    }
+
+    public void TriggerFromPermanentPurchaseInteraction()
+    {
+        if (triggerType == TriggerType.PermanentPurchaseInteraction)
+        {
+            collectiblePickup = GetComponent<collectiblePickup>();
+            collectiblePickup.InstantHidePrompt();
+            DialogueManager.Instance.powerupSpawner = GetComponent<CoinSpawner>();
+            DialogueManager.Instance.permanentItemName = gameObject.name;
+            DialogueManager.Instance.spriteRenderer = GetComponent<SpriteRenderer>();
+            DialogueManager.Instance.triggerType = triggerType;
+            DialogueManager.Instance.deleteUponPurchase = deleteUponPurchase;
+
+            if (SaveData.Active.data.permanentCollectedItems.Contains(gameObject.name))
+            {
+                TriggerSecondaryDialogue();
+            }
+            else
+            {
+                TriggerDialogue();
+            }
+        }
+    }
 
     public void TriggerDialogue()
     {
@@ -71,6 +130,19 @@ public class DialogueTrigger : MonoBehaviour
         DialogueManager.Instance.animator = animator;
         DialogueManager.Instance.itemCost = itemCost;
         DialogueManager.Instance.StartDialogue(inkJSON);
+
+        if (triggerOnce)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    public void TriggerSecondaryDialogue()
+    {
+        playerController.CantMove();
+        DialogueManager.Instance.animator = animator;
+        DialogueManager.Instance.itemCost = itemCost;
+        DialogueManager.Instance.StartDialogue(secondaryInkJSON);
 
         if (triggerOnce)
         {

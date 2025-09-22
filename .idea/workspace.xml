@@ -4,12 +4,119 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e7628ae9-5277-414b-bf1c-fa60c4a35404" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Plugins/Facepunch.Steamworks.2.4.1/Unity/Facepunch.Steamworks.Posix.dll.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/Facepunch.Steamworks.2.4.1/Unity/Facepunch.Steamworks.Posix.dll.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Overworld/Node.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Overworld/Node.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Overworld.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Overworld.unity" afterDir="false" />
+    <list default="true" id="1491d31c-ed1b-4215-a199-90e90304f2ff" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Assets/Rooms/Decors.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Rooms/Decors.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Utilities/Feel Additiional Feedbacks/FModPlayOneShot.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Utilities/Feel Additiional Feedbacks/FModPlayOneShot.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/Door Blue Opening Animation.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/Door Blue Opening Animation.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/Door Opening Animation.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/Door Opening Animation.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/Door Red Opening Animation.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/Door Red Opening Animation.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakFireball.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakFireball.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakFlashlight.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakFlashlight.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakSpider.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakSpider.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakWhite.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakWhite.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakWizard.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Animations/deathOfMrCloakWizard.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/OverworldBrush.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/OverworldBrush.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel3.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel3.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel4.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel4.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel5.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel5.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel6.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/barrel6.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/chest.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/chest.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/fallenPillar.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/fallenPillar.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/grave1.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/grave1.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/grave2.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/grave2.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/grave3.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/grave3.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/rope-piece.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/rope-piece.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Decorations/woodenBox.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Decorations/woodenBox.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Flashlight Guy/flashlightGuy 1.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Flashlight Guy/flashlightGuy 1.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Flashlight Guy/flashlightGuy.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Flashlight Guy/flashlightGuy.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Lantern Guy/lanternguy.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Lantern Guy/lanternguy.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Large Henchman/largeHenchman 1.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Large Henchman/largeHenchman 1.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Large Henchman/largeHenchman.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Large Henchman/largeHenchman.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Spider/spider.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Spider/spider.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Wizard/WizardShooting.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Wizard/WizardShooting.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Wizard/wizard 1.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Wizard/wizard 1.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Enemies/Wizard/wizard.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Enemies/Wizard/wizard.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Lights/Lighthouse.ase.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Lights/Lighthouse.ase.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Lights/Lighthouse4.ase.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Lights/Lighthouse4.ase.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Lights/campfireDying.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Lights/campfireDying.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Lights/campfireExtraFrame.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Lights/campfireExtraFrame.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Lights/lighthouse2.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Lights/lighthouse2.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Lights/lighthouse3.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Lights/lighthouse3.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Lights/turret3.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Lights/turret3.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/Note.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/Note.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/bigNote.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/bigNote.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/book.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/book.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/chest.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/chest.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/chestLargeOpening.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/chestLargeOpening.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/chestOpening 1.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/chestOpening 1.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/chestOpening.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/chestOpening.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/chestPowerUpOpening.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/chestPowerUpOpening.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/chestSmallOpening.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/chestSmallOpening.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/coinBronze.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/coinBronze.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/coinGold.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/coinGold.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/coinSilver.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/coinSilver.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/keyBronze.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/keyBronze.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/keyGold.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/keyGold.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/keySilver.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/keySilver.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Misc/smallDoor.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Misc/smallDoor.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Overworld.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Overworld.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Overworld/overworldCampfire.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Overworld/overworldCampfire.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Overworld/overworldTorchSide.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Overworld/overworldTorchSide.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Overworld/overworldTorchTopBottom.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Overworld/overworldTorchTopBottom.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Player/MrCloakRun.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Player/MrCloakRun.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Player/Player.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Player/Player.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Player/blowhornAnim.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Player/blowhornAnim.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Player/pushPullMrCloak.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Player/pushPullMrCloak.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Puzzle/blowhorn.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Puzzle/blowhorn.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Puzzle/invisibleCape.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Puzzle/invisibleCape.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Puzzle/puzzleButton.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Puzzle/puzzleButton.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Puzzle/puzzleDoor.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Puzzle/puzzleDoor.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Puzzle/puzzleDoorSideways.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Puzzle/puzzleDoorSideways.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Shop/geraldsShop.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Shop/geraldsShop.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Shop/keyBlue.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Shop/keyBlue.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Shop/keyRed.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Shop/keyRed.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Shop/sideTable.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Shop/sideTable.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Shop/treasureMap.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Shop/treasureMap.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/MurkwellBasin/MurkwellBasinTiles3-test.ase.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/MurkwellBasin/MurkwellBasinTiles3-test.ase.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/MurkwellBasin/MurkwellBasinTiles3.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/MurkwellBasin/MurkwellBasinTiles3.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/TheBlackMaw/BlackMawTiles2.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/TheBlackMaw/BlackMawTiles2.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeon-doors.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeon-doors.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeon-doors2.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeon-doors2.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeonv3.ase.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeonv3.ase.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeonv4.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilemapDungeonv4.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilesetv3-addOn.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Tiles/Tilemap v3/tilesetv3-addOn.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/Alert.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/Alert.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/Cursor.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/Cursor.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/Slider Empty.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/Slider Empty.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/Slider Fill.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/Slider Fill.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/Slider Handle.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/Slider Handle.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIBarSimple.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIBarSimple.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIBlowhornWhite.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIBlowhornWhite.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIBook.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIBook.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIBox.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIBox.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIBox2.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIBox2.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIBox3.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIBox3.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIBoxBig.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIBoxBig.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UICoinsBox.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UICoinsBox.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIDialogueBox.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIDialogueBox.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIInvisibleCape.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIInvisibleCape.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIInvisibleCapeDarkBlue.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIInvisibleCapeDarkBlue.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIKey.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIKey.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIKeyFilled.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIKeyFilled.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIMap.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIMap.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIRoll.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIRoll.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIRollWhite.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIRollWhite.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UISettings.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UISettings.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UISettingsBars.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UISettingsBars.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/UIX.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/UIX.aseprite.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/UI/coinUI.aseprite.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/UI/coinUI.aseprite.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Packages/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/manifest.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Packages/packages-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Packages/packages-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/InkSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/InkSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectVersion.txt" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectVersion.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,58 +124,68 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="master" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;FColor04&quot;
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "FColor04"
   }
-}</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/FColor04/MrCloak.git&quot;,
-    &quot;accountId&quot;: &quot;91be71ff-4c12-4d52-a2e6-a2387eaf6a33&quot;
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/FColor04/MrCloak.git",
+    "accountId": "4a00afe0-f7d4-4da7-b1d7-4c55b539d287"
   }
-}</component>
-  <component name="ProjectColorInfo">{
-  &quot;customColor&quot;: &quot;&quot;,
-  &quot;associatedIndex&quot;: 5
-}</component>
-  <component name="ProjectId" id="32KazCW5NheUvJjVzthStM2jadI" />
+}]]></component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/FMOD/addons/ResonanceAudio/Scripts/FmodResonanceAudio.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/FMOD/src/FMODEventPlayable.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/Editor/Core/MMF_FeedbackInspector.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/Editor/Core/MMF_FeedbackInspectorStyle.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/Editor/Core/MMF_PlayerCopy.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/Editor/Core/MMF_PlayerEditor.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Core/MMF_Player/MMF_Feedback.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Core/MMF_Player/MMF_FeedbackAttributes.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Feedbacks/MMF_Animation.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Feedbacks/MMF_AnimationCrossfade.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Feedbacks/MMF_AudioFilterDistortion.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Feedbacks/MMF_AudioFilterEcho.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Feedbacks/MMF_AudioFilterHighPass.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacks/Feedbacks/MMF_Feedbacks.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacksForThirdParty/MMTools/Feedbacks/MMF_Fade.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Feel/MMFeedbacks/MMFeedbacksForThirdParty/MMTools/MMRadio/MMF_FeedbackBase.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Utilities/Feel Additiional Feedbacks/FModPlayOneShot.cs" root0="SKIP_HIGHLIGHTING" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 7
+}]]></component>
+  <component name="ProjectId" id="333JJC9OM5sO7grvAq5u0veTmfk" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;ui-refactor&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="e7628ae9-5277-414b-bf1c-fa60c4a35404" name="Changes" comment="" />
-      <created>1757171980319</created>
+      <changelist id="1491d31c-ed1b-4215-a199-90e90304f2ff" name="Changes" comment="" />
+      <created>1758539751417</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1757171980319</updated>
-      <workItem from="1757171980324" duration="1000" />
-      <workItem from="1757256995692" duration="2998000" />
-      <workItem from="1757353857797" duration="4213000" />
+      <updated>1758539751417</updated>
+      <workItem from="1758539756521" duration="1527000" />
     </task>
     <servers />
   </component>

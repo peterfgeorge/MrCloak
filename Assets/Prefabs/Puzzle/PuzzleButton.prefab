@@ -123,6 +123,7 @@ MonoBehaviour:
   puzzleDoors:
   - {fileID: 0}
   - {fileID: 0}
+  lights: []
   animator: {fileID: 7195683442830570043}
   rumbleFeedback: {fileID: 0}
 --- !u!1 &8941775433140424625
@@ -201,7 +202,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -6270356590820844003, guid: dc76b92085da5664a9dd11c11a271803, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

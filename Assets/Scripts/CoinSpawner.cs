@@ -10,7 +10,7 @@ public class CoinSpawner : MonoBehaviour
 
     [Header("Coin Chest Settings")]
     [SerializeField] public CoinType spawnType = CoinType.Gold;
-    [SerializeField] public int coinsToSpawn = 5;
+    public int coinsToSpawn = 5;
     public float spawnInterval = 0.1f;
 
     [Header("PowerUp Chest Settings")]
