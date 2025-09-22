@@ -27,9 +27,19 @@ namespace MrCloak.Overworld
             _typewriter = label.GetComponent<TypewriterByCharacter>();
         }
 
+        #if UNITY_EDITOR
+        private void OnValidate()
+        {
+            label.SetText(node.GetLevelLabel());
+        }
+#endif
+        
         private void OnEnable()
         {
+            label.SetText(node.GetLevelLabel());
             allNodes.Add(this);
+            if(Application.isPlaying)
+                label.SetText("");
         }
 
         private void OnDisable()
