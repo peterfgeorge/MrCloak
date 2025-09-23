@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using MrCloak.Events;
 using MrCloak.Overworld;
 using Sirenix.OdinInspector;
 using Unity.Collections;
@@ -59,10 +60,6 @@ namespace MrCloak.Saving
             
             SaveData.Active = defaultModel != null ? Instantiate(defaultModel) : ScriptableObject.CreateInstance<SaveData>();
 
-            // if (PlayerPrefs.HasKey("mrcloak"))
-            // {
-            //     JsonSerialization.FromJsonOverride(Encoding.UTF8.GetString(Convert.FromBase64String(PlayerPrefs.GetString("mrcloak"))), ref SaveData.Active.data);
-            // }
             unsafe
             {
                 if (File.Exists(SaveFilePath))
@@ -85,6 +82,7 @@ namespace MrCloak.Saving
             }
 
             EnsureTheresDefaultSave();
+            EventBus.EventBus<SaveDataLoadedEvent>.Publish(new SaveDataLoadedEvent());
         }
 
         private void EnsureTheresDefaultSave()

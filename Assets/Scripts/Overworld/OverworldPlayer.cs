@@ -1,6 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using MrCloak.EventBus;
+using MrCloak.Events;
+using MrCloak.Saving;
 using MrCloak.Utilities.Extensions;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -12,9 +15,10 @@ namespace MrCloak.Overworld
     [RequireComponent(typeof(Rigidbody2D))]
     public class OverworldPlayer : MonoBehaviour
     {
-        public float radius = 3;
-        public ContactFilter2D mask;
-        public float speed = 0.5f;
+        public SpriteRenderer       sprite;
+        public float                radius = 3;
+        public ContactFilter2D      mask;
+        public float                speed = 0.5f;
         public InputActionReference move;
         public InputActionReference confirm;
 
@@ -35,6 +39,20 @@ namespace MrCloak.Overworld
             focusCamera.gameObject.SetActive(true);
             zoomedCamera.gameObject.SetActive(true);
             camera.Prioritize();
+            EventBinding<SaveDataLoadedEvent>.Create(OnLoaded).Bind(this);
+            if(SaveData.Active != null)
+                OnLoaded();
+        }
+
+        private void OnLoaded()
+        {
+            var lastVisitedNode = SaveData.Active?.data?.lastVisitedNode;
+            if (!string.IsNullOrWhiteSpace(lastVisitedNode))
+            {
+                var node = OverworldUINode.allNodes.Find(node => node.node.id == lastVisitedNode);
+                if(node != null)
+                    transform.position = node.transform.position;
+            }
         }
 
         private void OnEnable()
@@ -45,7 +63,7 @@ namespace MrCloak.Overworld
 
         private void Update()
         {
-            if (confirm.action.WasPerformedThisFrame() && _node != null)
+            if (confirm.action.WasPerformedThisFrame() && _node != null && _node.discovered)
             {
                 StartCoroutine(Transition());
             }
@@ -58,19 +76,31 @@ namespace MrCloak.Overworld
             yield return new WaitForSeconds(0.5f);
             zoomedCamera.Follow = _node.transform;
             zoomedCamera.Prioritize();
-            TransitionController.levelName = _node.node.title;
+            SaveData.Active.data.lastVisitedNode = _node.node.id;
+            TransitionController.levelName       = _node.node.title;
             TransitionController.LoadWithTransition(gameObject.scene, _node.node.path, "Overworld Transition").DontAwait();
         }
+
+        public void FocusOn(Transform transform)
+        {
+            focusCamera.Follow = transform;
+            focusCamera.Prioritize();
+        }
+
+        public void FocusOnPlayer() => camera.Prioritize();
 
         private void FixedUpdate()
         {
             var moveVector = move.action.ReadValue<Vector2>();
 
             _rigidbody2D.linearVelocity = moveVector * speed;
-            if (Mathf.Abs(moveVector.x) > 0.05f)
+            if (Mathf.Abs(moveVector.x) > 0.35f)
+            {
                 _animator.Play("SideRun");
+                sprite.flipX = moveVector.x < 0;
+            }
             else if (Mathf.Abs(moveVector.y) > 0.05f)
-                _animator.Play("Run");
+                _animator.Play("Front Run");
             else
                 _animator.Play("Idle");
 

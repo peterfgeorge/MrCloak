@@ -4,12 +4,13 @@ using System.Linq;
 using Febucci.UI;
 using MrCloak.Saving;
 using Sirenix.OdinInspector;
+using Sirenix.Serialization;
 using TMPro;
 using UnityEngine;
 
 namespace MrCloak.Overworld
 {
-    [ExecuteAlways]
+    [ExecuteAlways, RequireComponent(typeof(OverworldUINodeDebug))]
     public class OverworldUINode : MonoBehaviour
     {
         [Required]
@@ -17,8 +18,13 @@ namespace MrCloak.Overworld
 
         public GameObject selectedGraphic;
 
-        public  TMP_Text              label;
-        private TypewriterByCharacter _typewriter;
+        public bool discovered;
+        
+        public  TMP_Text                    label;
+        public  GameObject                  campfire;
+        public  GameObject                  offCampfire;
+        public  List<ActivationInstruction> lights = new();
+        private TypewriterByCharacter       _typewriter;
         
         public static List<OverworldUINode> allNodes = new ();
 
@@ -27,7 +33,7 @@ namespace MrCloak.Overworld
             _typewriter = label.GetComponent<TypewriterByCharacter>();
         }
 
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         private void OnValidate()
         {
             label.SetText(node.GetLevelLabel());
@@ -38,8 +44,10 @@ namespace MrCloak.Overworld
         {
             label.SetText(node.GetLevelLabel());
             allNodes.Add(this);
-            if(Application.isPlaying)
+            if (Application.isPlaying)
+            {
                 label.SetText("");
+            }
         }
 
         private void OnDisable()
@@ -51,7 +59,7 @@ namespace MrCloak.Overworld
         {
             if (!Application.isPlaying) return;
             selectedGraphic.SetActive(true);
-            _typewriter.ShowText(node.GetLevelLabel());
+            _typewriter.ShowText(discovered ? node.GetLevelLabel() : "???");
         }
         
         public void Blur()
@@ -60,5 +68,26 @@ namespace MrCloak.Overworld
             selectedGraphic.SetActive(false);
             _typewriter.ShowText("");
         }
+
+        public void UpdateDiscovered(bool lightsOn = true)
+        {
+            if(campfire != null)
+                campfire.SetActive(discovered);
+            if(offCampfire != null)
+                offCampfire.SetActive(!discovered);
+            foreach (var instruction in lights)
+            {
+                instruction.light.SetActive(lightsOn);
+            }
+        }
+    }
+
+    [Serializable]
+    public class ActivationInstruction
+    {
+        [HorizontalGroup]
+        public GameObject light;
+        [HorizontalGroup]
+        public float      time;
     }
 }

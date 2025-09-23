@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Level 1-3
   m_EditorClassIdentifier: 
+  id: GlobalObjectId_V1-3-bf1c504dba986844da90bff68b283166-11400000-0
   title: Level 1-3   Trial by Flame
   path: Scenes/Levels/Main Area Levels/Level 1-3
+  leadsTo:
+  - {fileID: 11400000, guid: e446476625de22f41b45aa366012b2d7, type: 2}
+  - {fileID: 11400000, guid: 18a277cadd383014d82240b56c894ead, type: 2}

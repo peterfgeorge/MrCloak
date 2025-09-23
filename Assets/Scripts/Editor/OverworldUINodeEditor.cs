@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace MrCloak.Editor
 {
-    [CustomEditor(typeof(OverworldUINode))]
+    [CustomEditor(typeof(OverworldUINodeDebug))]
     public class OverworldUINodeEditor : UnityEditor.Editor
     {
         public static bool EnableButtons;

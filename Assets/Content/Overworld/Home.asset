@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Home
   m_EditorClassIdentifier: 
+  id: GlobalObjectId_V1-3-be2a717fa6487ed4482dacc46180449b-11400000-0
   title: Level 1-1   First Descent
   path: Scenes/Levels/Main Area Levels/Level 1-1
+  leadsTo:
+  - {fileID: 11400000, guid: 07bb5fb825038b946b6401e0470b30b3, type: 2}
+  - {fileID: 11400000, guid: bf1c504dba986844da90bff68b283166, type: 2}

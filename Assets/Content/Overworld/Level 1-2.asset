@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Level 1-2
   m_EditorClassIdentifier: 
+  id: GlobalObjectId_V1-3-07bb5fb825038b946b6401e0470b30b3-11400000-0
   title: Level 1-2   Silent Between the Beams
   path: Scenes/Levels/Main Area Levels/Level 1-2
+  leadsTo:
+  - {fileID: 11400000, guid: e446476625de22f41b45aa366012b2d7, type: 2}
+  - {fileID: 11400000, guid: 11d00a18cdd03054384c297055de489a, type: 2}
