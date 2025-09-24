@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -54,13 +55,16 @@ public class IntroCutsceneManager : MonoBehaviour
 
     private GameObject currentImageObject;
     private GameObject nextImageObject;
+    private TMP_Text message;
     private AudioSource audioSource;
     private int currentImageIndex = 0;
+    private int currentDialogueIndex = 0;
 
     void Start()
     {
         currentImageObject = transform.GetChild(0).gameObject;
         nextImageObject = transform.GetChild(1).gameObject;
+        message = transform.GetChild(2).GetComponent<TMP_Text>();
 
         audioSource = GetComponent<AudioSource>();
         audioSource.Play();
@@ -112,11 +116,19 @@ public class IntroCutsceneManager : MonoBehaviour
         currentImageObject.GetComponent<Image>().sprite = nextImageObject.GetComponent<Image>().sprite;
         currentImageObject.GetComponent<Image>().color = nextImageObject.GetComponent<Image>().color;
         nextImageObject.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
+
+        string tempMessage = cutsceneImages[currentImageIndex].dialogueLines[currentDialogueIndex].text;
+        int fontSize = cutsceneImages[currentImageIndex].dialogueLines[currentDialogueIndex].fontSize;
+        TextAlignment alignment = cutsceneImages[currentImageIndex].dialogueLines[currentDialogueIndex].alignment;
+        int curImageIndex = currentImageIndex;
+
         if (currentImageIndex + 1 < cutsceneImages.Count)
         {
             nextImageObject.GetComponent<Image>().sprite = cutsceneImages[currentImageIndex + 1].sprite;
             currentImageIndex++;
         }
+
+        StartCoroutine(PlayDialogue(curImageIndex));
 
         float time = 0f;
         while (time < duration)
@@ -124,6 +136,8 @@ public class IntroCutsceneManager : MonoBehaviour
             time += Time.deltaTime;
             yield return null;
         }
+
+        currentDialogueIndex = 0;
         if (transitionToBlack)
         {
             StartCoroutine(FadeOutImage(currentImageObject, 1f));
@@ -132,7 +146,7 @@ public class IntroCutsceneManager : MonoBehaviour
         {
             StartCoroutine(FadeInImage(nextImageObject, 1f));
         }
-        
+
 
         yield return null;
     }
@@ -163,6 +177,78 @@ public class IntroCutsceneManager : MonoBehaviour
         img.color = finalColor;
 
         StartCoroutine(FadeInImage(nextImageObject, 1f));
+        yield return null;
+    }
+
+    IEnumerator PlayDialogue(int curImageIndex)
+    {
+        currentDialogueIndex = 0;
+
+        while (currentDialogueIndex < cutsceneImages[curImageIndex].dialogueLines.Count)
+        {
+            Debug.Log("Starting dialogue line: " +
+                cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].text);
+
+            // Wait until TypeSentence finishes before continuing
+            yield return StartCoroutine(TypeSentence(curImageIndex));
+
+            currentDialogueIndex++;
+        }
+
+        Debug.Log("All dialogue finished for image " + curImageIndex);
+    }
+
+    IEnumerator TypeSentence(int curImageIndex = 0)
+    {
+        string sentence = cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].text;
+        int totalChars = cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].text.Length;
+        float time = 0f;
+        float duration = cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].duration;
+        int fontSize = cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].fontSize;
+        TextAlignment alignment = cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].alignment;
+
+        if (fontSize != 0)
+            message.fontSize = fontSize;
+
+        if (alignment == TextAlignment.Center)
+            message.alignment = TextAlignmentOptions.Center;
+        else if (alignment == TextAlignment.Right)
+            message.alignment = TextAlignmentOptions.Right;
+        else if (alignment == TextAlignment.Left)
+            message.alignment = TextAlignmentOptions.Left;
+
+        for (int i = 0; i <= totalChars; i++)
+        {
+            // Visible portion
+            string visible = sentence.Substring(0, i);
+
+            // Hidden portion (make it invisible but still take up space)
+            string hidden = "";
+            if (i < totalChars)
+                hidden = "<color=#00000000>" + sentence.Substring(i) + "</color>";
+
+            message.text = visible + hidden;
+
+            if (i > 0)
+            {
+                if (sentence[i - 1] == ',' || sentence[i - 1] == '.' && !visible.Contains("Mr"))
+                {
+                    yield return new WaitForSeconds(0.5f);
+                }
+                else
+                {
+                    yield return new WaitForSeconds(0.05f); // adjust typing speed
+                }
+            }
+        }
+
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            yield return null;
+        }
+
+        Debug.Log("Finished typing sentence");
         yield return null;
     }
 }
