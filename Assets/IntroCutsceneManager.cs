@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -28,7 +29,7 @@ public class CutsceneImage
     [Header("Dialogue/Text")]
     public List<DialogueLine> dialogueLines = new List<DialogueLine>();
 
-    [Header("Timing")]
+    [Header("Image Duration")]
     public float duration = 3f;
 
     [Header("Animation")]
@@ -55,6 +56,7 @@ public class IntroCutsceneManager : MonoBehaviour
 
     private GameObject currentImageObject;
     private GameObject nextImageObject;
+    private GameObject mrCloakFalling;
     private TMP_Text message;
     private AudioSource audioSource;
     private int currentImageIndex = 0;
@@ -65,6 +67,8 @@ public class IntroCutsceneManager : MonoBehaviour
         currentImageObject = transform.GetChild(0).gameObject;
         nextImageObject = transform.GetChild(1).gameObject;
         message = transform.GetChild(2).GetComponent<TMP_Text>();
+        mrCloakFalling = transform.GetChild(3).gameObject;
+        mrCloakFalling.SetActive(false);
 
         audioSource = GetComponent<AudioSource>();
         audioSource.Play();
@@ -81,31 +85,77 @@ public class IntroCutsceneManager : MonoBehaviour
 
     private IEnumerator FadeInImage(GameObject imageObject, float duration)
     {
-        Image img = imageObject.GetComponent<Image>();
-        if (img == null) yield break;
-
-        Color startColor = img.color;
-        startColor.a = 0f;
-        img.color = startColor;
-
-        float time = 0f;
-        while (time < duration)
+        if (cutsceneImages[currentImageIndex].animation == CutsceneAnim.Fall) // For readability this code is doing the same thing as the else block but also starts the fall animation
         {
-            time += Time.deltaTime;
-            float t = time / duration;
-            Color c = img.color;
-            c.a = Mathf.Lerp(0f, 1f, t);
-            img.color = c;
+            Image img = imageObject.GetComponent<Image>();
+            if (img == null) yield break;
+
+            Color startColor = img.color;
+            startColor.a = 0f;
+            img.color = startColor;
+
+            // Start fall animation 8 to 5.5 in scale over 2 seconds
+            mrCloakFalling.SetActive(true);
+            mrCloakFalling.transform.localScale = new Vector3(8f, 8f, 8f);
+            Vector3 startScale = new Vector3(8f, 8f, 8f);
+            Vector3 endScale = new Vector3(5.5f, 5.5f, 5.5f);
+            float animDuration = 2f;
+            float time = 0f;
+
+            while (time < animDuration)
+            {
+                float t = time / animDuration;
+                mrCloakFalling.transform.localScale = Vector3.Lerp(startScale, endScale, t);
+
+                Color c = img.color;
+                c.a = Mathf.Lerp(0f, 1f, t);
+                img.color = c;
+
+                if (mrCloakFalling.transform.localScale.x < 5.6)
+                {
+                    mrCloakFalling.transform.localScale = endScale;
+                    break;
+                }
+
+                time += Time.deltaTime;
+                yield return null;
+            }
+            Color finalColor = img.color;
+            finalColor.a = 0f;
+            img.color = finalColor;
+            mrCloakFalling.transform.localScale = endScale;
+            mrCloakFalling.SetActive(false);
+            StartCoroutine(SwapImagesAndWait());
+        }
+        else
+        {
+            Image img = imageObject.GetComponent<Image>();
+            if (img == null) yield break;
+
+            Color startColor = img.color;
+            startColor.a = 0f;
+            img.color = startColor;
+
+            float time = 0f;
+            while (time < duration)
+            {
+                time += Time.deltaTime;
+                float t = time / duration;
+                Color c = img.color;
+                c.a = Mathf.Lerp(0f, 1f, t);
+                img.color = c;
+                yield return null;
+            }
+
+            // Ensure it ends at full alpha
+            Color finalColor = img.color;
+            finalColor.a = 1f;
+            img.color = finalColor;
+
+            StartCoroutine(SwapImagesAndWait());
             yield return null;
         }
-
-        // Ensure it ends at full alpha
-        Color finalColor = img.color;
-        finalColor.a = 1f;
-        img.color = finalColor;
-
-        StartCoroutine(SwapImagesAndWait());
-        yield return null;
+        
     }
 
     private IEnumerator SwapImagesAndWait()
@@ -117,9 +167,6 @@ public class IntroCutsceneManager : MonoBehaviour
         currentImageObject.GetComponent<Image>().color = nextImageObject.GetComponent<Image>().color;
         nextImageObject.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
 
-        string tempMessage = cutsceneImages[currentImageIndex].dialogueLines[currentDialogueIndex].text;
-        int fontSize = cutsceneImages[currentImageIndex].dialogueLines[currentDialogueIndex].fontSize;
-        TextAlignment alignment = cutsceneImages[currentImageIndex].dialogueLines[currentDialogueIndex].alignment;
         int curImageIndex = currentImageIndex;
 
         if (currentImageIndex + 1 < cutsceneImages.Count)
@@ -128,24 +175,53 @@ public class IntroCutsceneManager : MonoBehaviour
             currentImageIndex++;
         }
 
-        StartCoroutine(PlayDialogue(curImageIndex));
+        // if (cutsceneImages[curImageIndex].animation == CutsceneAnim.Fall)
+        // {
+        //     // Start fall animation 8 to 5.5 in scale over 2 seconds
+        //     mrCloakFalling.SetActive(true);
+        //     mrCloakFalling.transform.localScale = new Vector3(8f, 8f, 8f);
+        //     Vector3 startScale = new Vector3(8f, 8f, 8f);
+        //     Vector3 endScale = new Vector3(5.5f, 5.5f, 5.5f);
+        //     float animDuration = 2f;
+        //     float elapsed = 0f;
 
-        float time = 0f;
-        while (time < duration)
-        {
-            time += Time.deltaTime;
-            yield return null;
-        }
+        //     while (elapsed < animDuration)
+        //     {
+        //         float t = elapsed / animDuration;
+        //         mrCloakFalling.transform.localScale = Vector3.Lerp(startScale, endScale, t);
+        //         elapsed += Time.deltaTime;
+        //         yield return null;
+        //     }
+        //     mrCloakFalling.transform.localScale = endScale;
+        //     mrCloakFalling.SetActive(false);
+        //     StartCoroutine(SwapImagesAndWait());
+        // }
+        // else
+        // {
+            if (cutsceneImages[curImageIndex].dialogueLines.Count > 0)
+            {
+                yield return StartCoroutine(PlayDialogue(curImageIndex));
+            }
 
-        currentDialogueIndex = 0;
-        if (transitionToBlack)
-        {
-            StartCoroutine(FadeOutImage(currentImageObject, 1f));
-        }
-        else
-        {
-            StartCoroutine(FadeInImage(nextImageObject, 1f));
-        }
+
+            float time = 0f;
+            while (time < duration)
+            {
+                time += Time.deltaTime;
+                yield return null;
+            }
+
+            currentDialogueIndex = 0;
+            if (transitionToBlack)
+            {
+                StartCoroutine(FadeOutImage(currentImageObject, .5f));
+            }
+            else
+            {
+                StartCoroutine(FadeInImage(nextImageObject, .5f));
+            }
+        //}
+        
 
 
         yield return null;
@@ -200,6 +276,7 @@ public class IntroCutsceneManager : MonoBehaviour
 
     IEnumerator TypeSentence(int curImageIndex = 0)
     {
+        message.text = "";
         string sentence = cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].text;
         int totalChars = cutsceneImages[curImageIndex].dialogueLines[currentDialogueIndex].text.Length;
         float time = 0f;
@@ -233,11 +310,11 @@ public class IntroCutsceneManager : MonoBehaviour
             {
                 if (sentence[i - 1] == ',' || sentence[i - 1] == '.' && !visible.Contains("Mr"))
                 {
-                    yield return new WaitForSeconds(0.5f);
+                    yield return new WaitForSeconds(0.3f);
                 }
                 else
                 {
-                    yield return new WaitForSeconds(0.05f); // adjust typing speed
+                    yield return new WaitForSeconds(0.04f); // adjust typing speed
                 }
             }
         }

@@ -736,6 +736,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 435470347}
   m_CullTransparentMesh: 1
+--- !u!1 &797095086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 797095087}
+  - component: {fileID: 797095089}
+  - component: {fileID: 797095088}
+  m_Layer: 5
+  m_Name: MrCloakFalling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &797095087
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797095086}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 8, y: 8, z: 8}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1557332523}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -7.2, y: 116}
+  m_SizeDelta: {x: 14.400001, y: 26.880001}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &797095088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797095086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 7125499378245644118, guid: 72a7b9b7791e612459d599ab2e81bf87, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &797095089
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797095086}
+  m_CullTransparentMesh: 1
 --- !u!1 &940501820
 GameObject:
   m_ObjectHideFlags: 0
@@ -819,6 +894,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 154313425600950207, guid: 4990d4c7e4533e54a9f6e83ebad86b6c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1181495758200427469, guid: 4990d4c7e4533e54a9f6e83ebad86b6c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1061,6 +1140,7 @@ RectTransform:
   - {fileID: 940501821}
   - {fileID: 435470348}
   - {fileID: 225644673}
+  - {fileID: 797095087}
   m_Father: {fileID: 989746729}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1088,9 +1168,9 @@ MonoBehaviour:
     - text: In the town of Dravneth. Resting below the mountains.
       typeOut: 1
       fontSize: 12
-      alignment: 0
-      duration: 3
-    duration: 5
+      alignment: 1
+      duration: 2.5
+    duration: 0
     animation: 0
   - sprite: {fileID: -5378349578090560726, guid: 077d3c22953ca7c4b84fe394b63b8523, type: 3}
     transitionToBlack: 1
@@ -1099,14 +1179,14 @@ MonoBehaviour:
     - text: There was Mr. Cloak
       typeOut: 1
       fontSize: 12
-      alignment: 0
-      duration: 3
+      alignment: 1
+      duration: 1.5
     - text: He lived in the shadows so much, he practically was one
       typeOut: 1
       fontSize: 12
-      alignment: 0
-      duration: 3
-    duration: 7
+      alignment: 1
+      duration: 2
+    duration: 0
     animation: 0
   - sprite: {fileID: 2790754142105542727, guid: 49e7f76346be1c941a72545da7ff859f, type: 3}
     transitionToBlack: 0
@@ -1114,21 +1194,21 @@ MonoBehaviour:
     dialogueLines:
     - text: There had always been rumors of a labyrinth that existed under the town.
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 1
     - text: But anyone who claimed they were going to set out to find the labyrinth
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
-    duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 1
+    duration: 0
     animation: 0
   - sprite: {fileID: 5742513272670606684, guid: a4ffef2c283de164c9471b9d7f8b7b1e, type: 3}
     transitionToBlack: 0
     sfx: {fileID: 0}
     dialogueLines: []
-    duration: 3
+    duration: 1
     animation: 0
   - sprite: {fileID: 753984731132447504, guid: 75fedb586ce3b33459f2a14f61dfcf21, type: 3}
     transitionToBlack: 1
@@ -1136,10 +1216,10 @@ MonoBehaviour:
     dialogueLines:
     - text: "Never came back\u2026"
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
-    duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 1
+    duration: 0
     animation: 0
   - sprite: {fileID: 1695475168428397367, guid: cfc6361d5d3271f44b774ca9fa6d0cfa, type: 3}
     transitionToBlack: 1
@@ -1148,15 +1228,15 @@ MonoBehaviour:
     - text: Mr. Cloak was determined to be the first one to find the labyrinth, and
         map it out,
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 0.5
     - text: to prove its existence once and for all to the townspeople.
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
-    duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 1.5
+    duration: 0
     animation: 0
   - sprite: {fileID: 7536387641481563179, guid: dcd8e1fc38f3c5c4db113f0e269f19de, type: 3}
     transitionToBlack: 1
@@ -1164,15 +1244,15 @@ MonoBehaviour:
     dialogueLines:
     - text: But how was Mr. Cloak going to get down to the fabled labyrinth?
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 2
     - text: He decided the best way was to grab his handy shovel and start digging
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
-    duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 2
+    duration: 0
     animation: 0
   - sprite: {fileID: -7471973716721730208, guid: 88c0241d490f2bb4c8ec823a810430dd, type: 3}
     transitionToBlack: 0
@@ -1180,10 +1260,10 @@ MonoBehaviour:
     dialogueLines:
     - text: So he dug
       typeOut: 1
-      fontSize: 24
+      fontSize: 12
       alignment: 0
-      duration: 3
-    duration: 3
+      duration: 1.5
+    duration: 0
     animation: 0
   - sprite: {fileID: 7373233433713520650, guid: 1f7121574b29fba43a1cd1cec65e3682, type: 3}
     transitionToBlack: 0
@@ -1191,10 +1271,10 @@ MonoBehaviour:
     dialogueLines:
     - text: "and dug\u2026"
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
-    duration: 3
+      fontSize: 12
+      alignment: 1
+      duration: 1.5
+    duration: 0
     animation: 0
   - sprite: {fileID: -1533946577021960543, guid: 83b6885159b782149b5f6d33937f5346, type: 3}
     transitionToBlack: 1
@@ -1202,60 +1282,60 @@ MonoBehaviour:
     dialogueLines:
     - text: "and dug\u2026"
       typeOut: 1
-      fontSize: 24
-      alignment: 0
-      duration: 3
-    duration: 3
+      fontSize: 12
+      alignment: 2
+      duration: 1
+    duration: 1.5
     animation: 0
-  - sprite: {fileID: 0}
+  - sprite: {fileID: 1178413582087335600, guid: 2c770c3596cb0424bb3f516811b48a79, type: 3}
     transitionToBlack: 1
     sfx: {fileID: 0}
     dialogueLines:
     - text: Until...
       typeOut: 1
-      fontSize: 24
-      alignment: 0
+      fontSize: 12
+      alignment: 1
       duration: 3
-    duration: 3
+    duration: 0
     animation: 0
   - sprite: {fileID: -4891426875107608381, guid: fc869470e400ed74f8719d40a21afe4d, type: 3}
     transitionToBlack: 0
     sfx: {fileID: 0}
     dialogueLines: []
-    duration: 3
+    duration: 1
     animation: 0
   - sprite: {fileID: -6219114267213838567, guid: b7a8687d2a5efa14bbc461161f1132f7, type: 3}
-    transitionToBlack: 1
+    transitionToBlack: 0
     sfx: {fileID: 0}
     dialogueLines: []
-    duration: 3
+    duration: 1
     animation: 0
   - sprite: {fileID: -5796483440199376885, guid: 4464874d99c206649b919bd66d7d0a00, type: 3}
     transitionToBlack: 1
     sfx: {fileID: 0}
     dialogueLines: []
-    duration: 3
+    duration: 1
     animation: 0
   - sprite: {fileID: 7077810499487042274, guid: 86b3fa97eb8a47b4188043936ef80957, type: 3}
     transitionToBlack: 1
     sfx: {fileID: 0}
     dialogueLines: []
-    duration: 3
+    duration: 2.5
     animation: 0
   - sprite: {fileID: 626920311550243813, guid: e12671024e21d644d9327495d8d60f06, type: 3}
     transitionToBlack: 0
     sfx: {fileID: 0}
     dialogueLines: []
     duration: 3
-    animation: 0
-  - sprite: {fileID: 0}
+    animation: 1
+  - sprite: {fileID: 1178413582087335600, guid: 2c770c3596cb0424bb3f516811b48a79, type: 3}
     transitionToBlack: 0
     sfx: {fileID: 0}
     dialogueLines:
     - text: But now what?
       typeOut: 1
-      fontSize: 24
-      alignment: 0
+      fontSize: 12
+      alignment: 1
       duration: 3
     duration: 3
     animation: 0
