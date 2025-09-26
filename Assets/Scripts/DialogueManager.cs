@@ -168,20 +168,27 @@ public class DialogueManager : MonoBehaviour
 
     IEnumerator TypeSentence(string sentence)
     {
-        message.text = "";
-        foreach (char letter in sentence.ToCharArray())
+        isTyping = true;
+
+        int totalChars = sentence.Length;
+
+        for (int i = 0; i <= totalChars; i++)
         {
-            message.text += letter;
-            yield return null;
+            // Visible portion
+            string visible = sentence.Substring(0, i);
+
+            // Hidden portion (make it invisible but still take up space)
+            string hidden = "";
+            if (i < totalChars)
+                hidden = "<color=#00000000>" + sentence.Substring(i) + "</color>";
+
+            message.text = visible + hidden;
+
+            yield return new WaitForSeconds(0f); // adjust typing speed
         }
-        // CharacterScript tempSpeaker = GameObject.FindObjectOfType<CharacterScript>();
-        // if (tempSpeaker.isTalking)
-        // {
-        //     SetAnimation("Idle");
-        // }
+
         Debug.Log("Finished typing sentence");
         isTyping = false;
-        yield return null;
     }
 
     /*** Tag Parser ***/
