@@ -25,6 +25,8 @@ public class CoinManager : MonoBehaviour
 
     private Queue<Coin> pool = new Queue<Coin>();
     private List<Coin> activeCoins = new List<Coin>();
+    private bool isVerticalChest = false;
+    private bool facingLeft = true;
 
     void Awake()
     {
@@ -88,6 +90,20 @@ public class CoinManager : MonoBehaviour
         coin.gameObject.SetActive(true);
         coin.transform.position = position;
         coin.Initialize(spawner);
+        activeCoins.Add(coin);
+        return coin;
+    }
+
+    public Coin SpawnCoin(Vector3 position, CoinType type, CoinSpawner spawner, bool isVertical, bool left)
+    {
+        if (!coinPools.ContainsKey(type) || coinPools[type].Count == 0) return null;
+
+        Coin coin = coinPools[type].Dequeue();
+        coin.gameObject.SetActive(true);
+        coin.transform.position = position;
+        isVerticalChest = isVertical;
+        facingLeft = left;
+        coin.Initialize(spawner, isVerticalChest, facingLeft);
         activeCoins.Add(coin);
         return coin;
     }

@@ -11,6 +11,7 @@ public class CoinSpawnerEditor : Editor
 
         // Draw the toggle
         spawner.isPowerUpChest = EditorGUILayout.Toggle("PowerUp Chest", spawner.isPowerUpChest);
+        spawner.isVerticalChest = EditorGUILayout.Toggle("Vertical Chest", spawner.isVerticalChest);
 
         // If NOT a PowerUp Chest → show coin fields
         if (!spawner.isPowerUpChest)

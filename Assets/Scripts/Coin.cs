@@ -20,6 +20,8 @@ public class Coin : MonoBehaviour
     private bool homing;
     private float groundY;
     private SpriteRenderer sr;
+    private bool isVerticalChest = false;
+    private bool facingLeft = true;
 
     void Awake()
     {
@@ -31,14 +33,38 @@ public class Coin : MonoBehaviour
         // Start tiny, scale up smoothly
         transform.localScale = Vector3.zero;
         transform.DOScale(1f, 0.3f);
-
-        // Kick upward
         velocity = new Vector2(0, initialUpVelocity);
-
+        
         // Record ground (spawner collider Y)
         groundY = spawner.GetGroundY();
         homing = false;
         sr.color = Color.white;
+    }
+
+    public void Initialize(CoinSpawner spawner, bool isVerticalChest, bool facingLeft)
+    {
+        this.isVerticalChest = isVerticalChest;
+        this.facingLeft = facingLeft;
+        {
+            // Start tiny, scale up smoothly
+            transform.localScale = Vector3.zero;
+            transform.DOScale(1f, 0.3f);
+
+            // Kick upward
+            if (!isVerticalChest)
+            {
+                velocity = new Vector2(0, initialUpVelocity);
+            }
+            else
+            {
+                velocity = new Vector2(facingLeft ? -initialUpVelocity/4 : initialUpVelocity/4, initialUpVelocity);
+            }
+
+            // Record ground (spawner collider Y)
+            groundY = spawner.GetGroundYVertical(transform.position.y);
+            homing = false;
+            sr.color = Color.white;
+        }
     }
 
     public void ManagedUpdate(Vector3 uiWorldPos)

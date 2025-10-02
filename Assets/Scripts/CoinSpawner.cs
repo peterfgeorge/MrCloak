@@ -6,7 +6,8 @@ public class CoinSpawner : MonoBehaviour
     public static CoinSpawner Instance;
 
     [Header("Chest Type")]
-    public bool isPowerUpChest = false;   // Toggle in inspector
+    public bool isPowerUpChest = false;
+    public bool isVerticalChest = false;
 
     [Header("Coin Chest Settings")]
     [SerializeField] public CoinType spawnType = CoinType.Gold;
@@ -17,11 +18,24 @@ public class CoinSpawner : MonoBehaviour
     [SerializeField] public PowerUpType powerUpType = PowerUpType.Blowhorn;
 
     private Collider2D col;
+    private float minX, maxX, minY, maxY;
+    bool facingLeft = true;
 
     void Awake()
     {
         Instance = this;
-        col = GetComponent<Collider2D>();
+        col = GetComponent<BoxCollider2D>();
+        minX = col.bounds.min.x;
+        maxX = col.bounds.max.x;
+        minY = col.bounds.min.y;
+        maxY = col.bounds.max.y;
+
+        float parentYRotation = transform.parent.eulerAngles.y;
+
+        if (Mathf.Abs(parentYRotation - 180f) < 0.01f)
+        {
+            facingLeft = false;
+        }
     }
 
     void Start()
@@ -38,9 +52,20 @@ public class CoinSpawner : MonoBehaviour
     {
         for (int i = 0; i < coinsToSpawn; i++)
         {
-            float randomX = Random.Range(col.bounds.min.x, col.bounds.max.x);
-            Vector3 spawnPos = new Vector3(randomX, col.bounds.max.y, 0f);
-            CoinManager.Instance.SpawnCoin(spawnPos, spawnType, this);
+            if (!isVerticalChest)
+            {
+                float randomX = Random.Range(minX, maxX);
+                Vector3 spawnPos = new Vector3(randomX, maxY, 0f);
+                CoinManager.Instance.SpawnCoin(spawnPos, spawnType, this);
+            }
+            else
+            {
+                float width = maxX - minX;
+                float randomX = Random.Range(minX + width / 3, maxX - width / 3);
+                float randomY = Random.Range(minY, maxY);
+                Vector3 spawnPos = new Vector3(randomX, randomY, 0f);
+                CoinManager.Instance.SpawnCoin(spawnPos, spawnType, this, isVerticalChest, facingLeft);
+            }
             yield return new WaitForSeconds(spawnInterval);
         }
     }
@@ -59,7 +84,12 @@ public class CoinSpawner : MonoBehaviour
 
     public float GetGroundY()
     {
-        return col.bounds.min.y;
+        return minY;
+    }
+
+    public float GetGroundYVertical(float coinY)
+    {
+        return minY  + (coinY - minY) / 2f;
     }
 
 }
