@@ -70,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -108,7 +108,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -136,12 +136,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_0
       rect:
         serializedVersion: 2
-        x: 30
+        x: 0
         y: 0
-        width: 24
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -158,12 +158,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_1
       rect:
         serializedVersion: 2
-        x: 94
+        x: 63
         y: 0
-        width: 31
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -180,12 +180,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_2
       rect:
         serializedVersion: 2
-        x: 158
+        x: 126
         y: 0
-        width: 26
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -202,12 +202,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_3
       rect:
         serializedVersion: 2
-        x: 204
-        y: 21
-        width: 19
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 189
+        y: 0
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -224,12 +224,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_4
       rect:
         serializedVersion: 2
-        x: 218
+        x: 252
         y: 0
-        width: 26
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -246,12 +246,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_5
       rect:
         serializedVersion: 2
-        x: 263
+        x: 315
         y: 0
-        width: 47
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -268,12 +268,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_6
       rect:
         serializedVersion: 2
-        x: 321
+        x: 378
         y: 0
-        width: 75
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -290,12 +290,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_7
       rect:
         serializedVersion: 2
-        x: 398
+        x: 441
         y: 0
-        width: 72
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -312,12 +312,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_8
       rect:
         serializedVersion: 2
-        x: 473
+        x: 504
         y: 0
-        width: 49
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -334,12 +334,12 @@ TextureImporter:
       name: mrCloakDiggingAnim_9
       rect:
         serializedVersion: 2
-        x: 519
-        y: 21
-        width: 19
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 567
+        y: 0
+        width: 63
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -352,55 +352,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: mrCloakDiggingAnim_10
-      rect:
-        serializedVersion: 2
-        x: 524
-        y: 0
-        width: 35
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2914a1d0eb34aad30800000000000000
-      internalID: 4443438465897087378
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: mrCloakDiggingAnim_11
-      rect:
-        serializedVersion: 2
-        x: 566
-        y: 0
-        width: 55
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: eb7fa4a418a74f6a0800000000000000
-      internalID: -6416368873380317250
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2f959a2e20a1ce44cb14c6edcd082814
     internalID: 0
     vertices: []
     indices: 
@@ -409,7 +365,17 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      mrCloakDiggingAnim_0: -8778074481942186935
+      mrCloakDiggingAnim_1: -9215520973005738370
+      mrCloakDiggingAnim_2: 4623213707901715965
+      mrCloakDiggingAnim_3: 2527385787200650817
+      mrCloakDiggingAnim_4: -6917596768811905451
+      mrCloakDiggingAnim_5: -8978532767725979553
+      mrCloakDiggingAnim_6: 5726203736474179567
+      mrCloakDiggingAnim_7: -1885128629531579449
+      mrCloakDiggingAnim_8: -8556892240687652248
+      mrCloakDiggingAnim_9: 1058023010560658907
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

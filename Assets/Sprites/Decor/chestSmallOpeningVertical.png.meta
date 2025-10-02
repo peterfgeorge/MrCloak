@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -114,10 +114,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 13
-        height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 28
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -134,12 +134,12 @@ TextureImporter:
       name: chestSmallOpeningVertical_1
       rect:
         serializedVersion: 2
-        x: 27
+        x: 28
         y: 0
-        width: 14
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 28
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -156,12 +156,12 @@ TextureImporter:
       name: chestSmallOpeningVertical_2
       rect:
         serializedVersion: 2
-        x: 55
+        x: 56
         y: 0
-        width: 18
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 28
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -178,12 +178,12 @@ TextureImporter:
       name: chestSmallOpeningVertical_3
       rect:
         serializedVersion: 2
-        x: 83
+        x: 84
         y: 0
-        width: 23
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 28
+        height: 35
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -200,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3fa8a0a7359f467479f7df38e6c01891
     internalID: 0
     vertices: []
     indices: 
@@ -209,7 +209,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      chestSmallOpeningVertical_0: 7751701172618586756
+      chestSmallOpeningVertical_1: -1152677559484520328
+      chestSmallOpeningVertical_2: 8999419847137814099
+      chestSmallOpeningVertical_3: 3733351449660401696
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
