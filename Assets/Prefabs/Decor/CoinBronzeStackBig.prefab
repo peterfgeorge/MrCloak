@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 6746226385033325593}
   - component: {fileID: 3232563315132538345}
   - component: {fileID: 8547709575518035452}
+  - component: {fileID: 2365360997977794553}
+  - component: {fileID: 2856018014801498686}
   m_Layer: 0
   m_Name: CoinBronzeStackBig
   m_TagString: Untagged
@@ -28,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 17.644495, y: -2.8422074, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -122,7 +124,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.029699922}
+  m_Offset: {x: -0.038790584, y: -0.13549344}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -132,5 +134,35 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.6428986, y: 1.2573993}
+  m_Size: {x: 1.254988, y: 0.7072722}
   m_EdgeRadius: 0
+--- !u!114 &2365360997977794553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5990135054016835791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7c812b3305c49448f750531fe09c2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2856018014801498686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5990135054016835791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f39a3ceaf0a6d140950dc983e2be794, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isPowerUpChest: 0
+  isVerticalChest: 0
+  spawnType: 2
+  coinsToSpawn: 15
+  spawnInterval: 0.1
+  powerUpType: 1
