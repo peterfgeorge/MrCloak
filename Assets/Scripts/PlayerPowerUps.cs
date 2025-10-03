@@ -11,6 +11,7 @@ public class PlayerPowerUps : MonoBehaviour
     private Animator animator;
     private GameObject player;
     private PlayerController playerController;
+    public GameObject currentHole;
     void Start()
     {
         powerUpType = PowerUpType.None;
@@ -63,5 +64,13 @@ public class PlayerPowerUps : MonoBehaviour
         player.GetComponent<Rigidbody2D>().excludeLayers &= ~LayerMask.GetMask("Ignore Raycast");
         GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 1f);
         actionInProgress = false;
+    }
+
+    private void Dig()
+    {
+        if (currentHole != null)
+        {
+            currentHole.GetComponent<CheckpointHole>().ChangeHoleSprite();
+        }
     }
 }
