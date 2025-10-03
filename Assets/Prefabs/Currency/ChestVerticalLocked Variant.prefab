@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 136499065600392414, guid: 9a1d1f9c6c258f741b41dbb12b25ca41, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 50.404037
+      value: -19.96
       objectReference: {fileID: 0}
     - target: {fileID: 136499065600392414, guid: 9a1d1f9c6c258f741b41dbb12b25ca41, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.11249474
+      value: 4.8529024
       objectReference: {fileID: 0}
     - target: {fileID: 136499065600392414, guid: 9a1d1f9c6c258f741b41dbb12b25ca41, type: 3}
       propertyPath: m_LocalPosition.z
@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 928636324222803274, guid: 9a1d1f9c6c258f741b41dbb12b25ca41, type: 3}
+      propertyPath: openedSprite
+      value: 
+      objectReference: {fileID: 6443687661949084498, guid: a3ace9b906bb1b546a166bb6a8855cda, type: 3}
     - target: {fileID: 2845380874947722012, guid: 9a1d1f9c6c258f741b41dbb12b25ca41, type: 3}
       propertyPath: m_Name
       value: ChestVerticalLocked Variant

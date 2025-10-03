@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPowerUpChest: 0
+  isVerticalChest: 0
   spawnType: 0
   coinsToSpawn: 50
   spawnInterval: 0.03
@@ -191,7 +192,7 @@ GameObject:
   - component: {fileID: 3072689699087455926}
   m_Layer: 0
   m_Name: ChestLarge
-  m_TagString: Untagged
+  m_TagString: Chest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -224,6 +225,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5094643ee886af46a0b95e4e238258c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coinType: 0
+  locked: 0
+  opened: 0
+  openedSprite: {fileID: -1375805224, guid: 8da0d7086d0e323439175da57a3e1af9, type: 3}
 --- !u!114 &5370056586452865700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,6 +265,7 @@ MonoBehaviour:
   onRelease:
     m_PersistentCalls:
       m_Calls: []
+  unlockedMessage: '[E] Unlock Chest'
 --- !u!70 &6285176635897059683
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

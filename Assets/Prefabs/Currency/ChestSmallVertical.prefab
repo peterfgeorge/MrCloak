@@ -229,7 +229,7 @@ GameObject:
   - component: {fileID: 5009931061110505989}
   m_Layer: 0
   m_Name: ChestSmallVertical
-  m_TagString: Untagged
+  m_TagString: Chest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -264,6 +264,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coinType: 2
   locked: 0
+  opened: 0
+  openedSprite: {fileID: 3733351449660401696, guid: 777e4bb631d63ba40b4cfd7e46cb2971, type: 3}
 --- !u!114 &6941791901349281498
 MonoBehaviour:
   m_ObjectHideFlags: 0

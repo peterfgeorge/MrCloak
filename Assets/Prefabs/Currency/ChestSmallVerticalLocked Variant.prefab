@@ -10,11 +10,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 123765215761737033, guid: 153d080516a3fcf43b48a96dcac4d4ff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 47.83834
+      value: -16.16
       objectReference: {fileID: 0}
     - target: {fileID: 123765215761737033, guid: 153d080516a3fcf43b48a96dcac4d4ff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.003077127
+      value: 4.8529024
       objectReference: {fileID: 0}
     - target: {fileID: 123765215761737033, guid: 153d080516a3fcf43b48a96dcac4d4ff, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52,6 +52,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: ChestSmallVerticalLocked Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 5868443448499229553, guid: 153d080516a3fcf43b48a96dcac4d4ff, type: 3}
+      propertyPath: locked
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868443448499229553, guid: 153d080516a3fcf43b48a96dcac4d4ff, type: 3}
+      propertyPath: openedSprite
+      value: 
+      objectReference: {fileID: 3733351449660401696, guid: 777e4bb631d63ba40b4cfd7e46cb2971, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

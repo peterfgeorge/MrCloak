@@ -54,6 +54,8 @@ public class CheckpointHole : MonoBehaviour
         {
             holeDug = true;
             collectiblePickup.message = "[E] Go in hole >:)";
+            collectiblePickup.onPickup.RemoveAllListeners();
+            collectiblePickup.onPickup.AddListener(this.PlayerDig); // ADD WHEN READY
         }
     }
     public void PlayerDig()

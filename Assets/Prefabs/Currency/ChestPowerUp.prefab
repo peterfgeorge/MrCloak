@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPowerUpChest: 0
+  isVerticalChest: 0
   spawnType: 0
   coinsToSpawn: 50
   spawnInterval: 0.03
@@ -224,6 +225,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5094643ee886af46a0b95e4e238258c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coinType: 0
+  locked: 0
+  opened: 0
+  openedSprite: {fileID: -801232029, guid: ca932077b22cb8342868a96c49c761e0, type: 3}
 --- !u!114 &5287111408480777502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,6 +265,7 @@ MonoBehaviour:
   onRelease:
     m_PersistentCalls:
       m_Calls: []
+  unlockedMessage: '[E] Unlock Chest'
 --- !u!70 &1866342787542636228
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

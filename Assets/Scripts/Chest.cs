@@ -10,6 +10,9 @@ public class Chest : MonoBehaviour
 
     public bool locked = false;
     private PlayerController player;
+    public bool opened = false;
+
+    private CapsuleCollider2D capsuleCollider2D;
 
     void Start()
     {
@@ -18,6 +21,12 @@ public class Chest : MonoBehaviour
         player = GameObject.Find("Player").GetComponent<PlayerController>();
         coinSpawner = GetComponentInChildren<CoinSpawner>();
         coinType = coinSpawner.spawnType;
+        capsuleCollider2D = GetComponent<CapsuleCollider2D>();
+
+        if (opened)
+        {
+            AlreadyOpened();
+        }
     }
 
     public void Open()
@@ -35,11 +44,28 @@ public class Chest : MonoBehaviour
         }
     }
 
-  void OnTriggerEnter2D(Collider2D collision)
-  {
+    void OnTriggerEnter2D(Collider2D collision)
+    {
         if (collision.CompareTag("Player") && locked)
         {
-            
+
         }
-  }
+    }
+
+    private void AlreadyOpened()
+    {
+        collectiblePickup.enabled = false;
+        capsuleCollider2D.enabled = false;
+
+        animator.SetTrigger("Open");
+
+        animator.Update(0f);
+
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+        animator.Play(stateInfo.fullPathHash, 0, 1f);
+        animator.Update(0f);
+
+        // animator.speed = 0f;
+    }
 }
