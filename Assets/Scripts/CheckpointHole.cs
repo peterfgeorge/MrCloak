@@ -2,6 +2,9 @@ using UnityEngine;
 using System.Collections;
 using MrCloak.Player;
 using FMOD;
+using MrCloak.Saving;
+using UnityEngine.SceneManagement;
+using System.Linq;
 
 public class CheckpointHole : MonoBehaviour
 {
@@ -50,12 +53,10 @@ public class CheckpointHole : MonoBehaviour
             currentSpriteIndex++;
             currentSprite.sprite = sprites[currentSpriteIndex];
         }
-        else
+
+        if (currentSpriteIndex == sprites.Length - 1)
         {
-            holeDug = true;
-            collectiblePickup.message = "[E] Go in hole >:)";
-            collectiblePickup.onPickup.RemoveAllListeners();
-            collectiblePickup.onPickup.AddListener(this.PlayerDig); // ADD WHEN READY
+            AddCheckpoint();
         }
     }
     public void PlayerDig()
@@ -74,5 +75,21 @@ public class CheckpointHole : MonoBehaviour
             playerSprite.GetComponent<PlayerPowerUps>().currentHole = gameObject;
             playerAnimator.Play("PlayerDig");
         }
+    }
+
+    public void AddCheckpoint()
+    {
+        holeDug = true;
+        collectiblePickup.message = "[E] Go in hole >:)";
+        collectiblePickup.onPickup.RemoveAllListeners();
+        // collectiblePickup.onPickup.AddListener(this.PlayerDig); // ADD WHEN READY
+
+        Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
+            .Select(i => SceneManager.GetSceneAt(i))
+            .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
+
+        var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
+        //UnityEngine.Debug.Log("current level" + currentLevel.levelName);
+        currentLevel.AddCheckpoint(this, currentLevel);
     }
 }

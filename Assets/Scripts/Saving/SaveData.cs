@@ -26,7 +26,8 @@ namespace MrCloak.Saving
             public List<string> permanentCollectedItems = new List<string>();
             public List<string> oneTimeDialogues = new List<string>();
             public PowerUpType currentPowerUp = PowerUpType.None;
-            //[Header("Level Data")]
+            [Header("Level Data")]
+            public List<LevelData> levels = new();
         }
     }
 

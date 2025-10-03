@@ -11,6 +11,7 @@ using MrCloak.Utilities.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using MrCloak.Saving;
 
 namespace MrCloak.Player
 {
@@ -82,6 +83,8 @@ namespace MrCloak.Player
             animator = playerSprite.GetComponent<Animator>();
             previousMoveSpeed = moveSpeed;
             previousRollSpeed = rollSpeed;
+
+            LevelData.RegisterIfNeeded(gameObject.scene, SaveData.Active.data); // this should probably be moved to a game manager script
         }
 
         private void OnEnable()

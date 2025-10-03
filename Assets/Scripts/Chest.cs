@@ -52,7 +52,7 @@ public class Chest : MonoBehaviour
         }
     }
 
-    private void AlreadyOpened()
+    public void AlreadyOpened()
     {
         collectiblePickup.enabled = false;
         capsuleCollider2D.enabled = false;
