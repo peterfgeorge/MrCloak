@@ -5,6 +5,9 @@ using MrCloak.Utilities.Extensions;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using MrCloak.Saving;
+using UnityEngine.SceneManagement;
+using log4net.Core;
 
 namespace MrCloak.Overworld
 {
@@ -22,12 +25,12 @@ namespace MrCloak.Overworld
         public CinemachineVirtualCameraBase focusCamera;
         public CinemachineVirtualCameraBase zoomedCamera;
 
-        private readonly List<Collider2D> _results = new ();
+        private readonly List<Collider2D> _results = new();
         private Rigidbody2D _rigidbody2D;
 
         private OverworldUINode _node;
         private Animator _animator;
-        
+
         private void Awake()
         {
             _animator = GetComponent<Animator>();
@@ -59,6 +62,12 @@ namespace MrCloak.Overworld
             zoomedCamera.Follow = _node.transform;
             zoomedCamera.Prioritize();
             TransitionController.levelName = _node.node.title;
+            Debug.Log("Node name: " + _node.node.path);
+            string levelName = GetLastPathSegment(_node.node.path);
+            Debug.Log("Level Name: " + levelName);
+            var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelName);
+            if(currentLevel != null)
+                currentLevel.UpdateOnLevelEntry(currentLevel);
             TransitionController.LoadWithTransition(gameObject.scene, _node.node.path, "Overworld Transition").DontAwait();
         }
 
@@ -81,13 +90,23 @@ namespace MrCloak.Overworld
 
         public void SetNode(OverworldUINode node)
         {
-            if(_node != null)
+            if (_node != null)
                 _node.Blur();
-            
+
             _node = node;
-            
-            if(_node != null)
+
+            if (_node != null)
                 _node.Select();
+        }
+        
+        public static string GetLastPathSegment(string path)
+        {
+            if (string.IsNullOrEmpty(path)) return path;
+
+            int lastSlash = path.LastIndexOf('/');
+            if (lastSlash < 0) return path; // no slash found, return whole string
+
+            return path.Substring(lastSlash + 1);
         }
     }
 }

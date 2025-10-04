@@ -22,6 +22,7 @@ public class CheckpointHole : MonoBehaviour
     private Vector2 leftHolePosition;
     private Vector2 rightHolePosition;
     private collectiblePickup collectiblePickup;
+    public CheckpointHole endingHole;
     void Start()
     {
         currentSprite = GetComponentInChildren<SpriteRenderer>();
@@ -35,6 +36,13 @@ public class CheckpointHole : MonoBehaviour
         playerRb = player.GetComponent<Rigidbody2D>();
 
         collectiblePickup = GetComponent<collectiblePickup>();
+
+        //if the checkpoint has been gotten, make it so the hole is shown and prompt is updated with a reusable method
+
+        // if (endingHole == null)
+        // {
+        //     endingHole = GameObject.Find("HomeHole").GetComponent<CheckpointHole>();
+        // }
     }
 
     // Update is called once per frame

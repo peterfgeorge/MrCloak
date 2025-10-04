@@ -15,7 +15,7 @@ public class CoinUI : MonoBehaviour
 
     private float baseScale;
 
-    private int coinCount;
+    public int coinCount;
 
     void Awake()
     {
@@ -26,8 +26,8 @@ public class CoinUI : MonoBehaviour
 
     void Start()
     {
-        coinCount = SaveData.Active.data.currentMoneyAmount;
-        coinText.text = coinCount.ToString();
+        // coinCount = SaveData.Active.data.currentMoneyAmount; This is now controlled by Level data
+        // coinText.text = coinCount.ToString();
     }
 
     public void AddCoins(int amount)

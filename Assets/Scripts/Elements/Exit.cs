@@ -7,6 +7,8 @@ using MrCloak.Utilities.Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using System.Linq;
 
 namespace MrCloak.Elements
 {
@@ -89,8 +91,8 @@ namespace MrCloak.Elements
                 OnExitSave();
                 Time.timeScale = 0f;
                 CompleteLevel().DontAwait();
-                if (SteamIntegration.Instance != null)
-                    SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");
+                // if (SteamIntegration.Instance != null)
+                    // SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");
             }
         }
 
@@ -126,6 +128,15 @@ namespace MrCloak.Elements
             SaveData.Active.data.animate.Clear();
             SaveData.Active.data.animate.Add(node);
             SaveData.Active.data.currentMoneyAmount = int.Parse(moneyText.text);
+
+            
+            Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
+            .Select(i => SceneManager.GetSceneAt(i))
+            .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
+            var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
+            currentLevel.UpdateLevelOnExit(currentLevel);
+
+
             if (keepPowerupsOnExit)
                 SaveData.Active.data.currentPowerUp = FindFirstObjectByType<PlayerPowerUps>().powerUpType;
             else

@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.Assertions.Must;
 
 namespace MrCloak.Saving
 {
@@ -12,8 +13,6 @@ namespace MrCloak.Saving
     {
         [Header("Level Info")]
         public string levelName;
-
-        public bool beatenLevel = false;
 
         public int tempMoney = SaveData.Active.data.currentMoneyAmount;
 
@@ -37,13 +36,18 @@ namespace MrCloak.Saving
         /// Gathers spawn, chests, and checkpoints from the scene.
         /// </summary>
         public static void RegisterIfNeeded(Scene scene, SaveData.Data saveData)
-        {Debug.Log("in hereeeeeeeeeeeeeeeeeeeee");
-            if (saveData == null)  return;
+        {
+            Debug.Log("in hereeeeeeeeeeeeeeeeeeeee");
+            if (saveData == null) return;
             string sceneName = scene.name;
 
             // Already tracked?
             if (saveData.levels.Exists(l => l.levelName == sceneName))
+            {
+                Debug.Log("Level already exists");
                 return;
+            }
+                
 
             // --- Gather scene info ---
 
@@ -69,7 +73,11 @@ namespace MrCloak.Saving
                 levelName = sceneName,
                 // originalSpawnPoint = spawn,
                 chestsDiscovered = chests,
-                checkpoints = checkpoints
+                tempChestsDiscovered = chests
+                    .Select(c => new ChestData(c)) // use a copy constructor or manual clone
+                    .ToList(),
+                checkpoints = checkpoints,
+                tempMoney = SaveData.Active.data.currentMoneyAmount
             };
 
             saveData.levels.Add(newLevel);
@@ -93,6 +101,7 @@ namespace MrCloak.Saving
                     checkpointName = checkpoint.name,
                     position = checkpoint.transform.position
                 });
+                // Add in method if its the first checkpoint to be put in the list, reveal the home hole
             }
 
             UpdateChestsOnSave(currentLevel);
@@ -101,7 +110,7 @@ namespace MrCloak.Saving
             GameObject gameSystems = GameObject.Find("Game Systems");
             GameObject coinCounter = gameSystems.transform.Find("Canvas/Gameplay Group/Coins/Coin Counter").gameObject;
             moneyText = coinCounter.GetComponent<TMP_Text>();
-            SaveData.Active.data.currentMoneyAmount = int.Parse(moneyText.text);
+            tempMoney = int.Parse(moneyText.text);
 
             // Save to disk
             SaveSystem.instance.Save(false);
@@ -122,12 +131,30 @@ namespace MrCloak.Saving
             }
         }
 
+        public void UpdateLevelOnExit(LevelData currentLevel)
+        {
+            var chestObjects = GameObject.FindObjectsByType<Chest>(FindObjectsSortMode.None);
+            foreach (var chest in chestObjects)
+            {
+                var chestTempData = currentLevel.tempChestsDiscovered.Find(c => c.chestName == chest.name);
+                var chestData = currentLevel.chestsDiscovered.Find(c => c.chestName == chest.name);
+
+                if (chestData != null && chest.opened)
+                {
+                    Debug.Log("this chest has been opened");
+                    chestTempData.opened = true;
+                    chestData.opened = true;
+                }
+            }
+            currentLevel.checkpoints = new(); // clear checkpoints list
+        }
+
         public void UpdateOnLevelLoad(GameObject player, LevelData currentLevel)
         {
             // Grab all chest objects in the scene
             var chestObjects = GameObject.FindObjectsByType<Chest>(FindObjectsSortMode.None);
 
-            foreach (var chestData in chestsDiscovered)
+            foreach (var chestData in currentLevel.tempChestsDiscovered)
             {
                 // Find the scene chest that matches this chestData
                 var chestObject = chestObjects.FirstOrDefault(c => c.name == chestData.chestName);
@@ -149,15 +176,67 @@ namespace MrCloak.Saving
                 player.transform.position = new Vector2(lastCheckpoint.position.x, lastCheckpoint.position.y + 1.5f);
                 Debug.Log("player pos updated to " + lastCheckpoint.position);
             }
+
+            if (currentLevel != null)
+            {
+                GameObject gameSystems = GameObject.Find("Game Systems");
+                GameObject coinCounter = gameSystems.transform.Find("Canvas/Gameplay Group/Coins/Coin Counter").gameObject;
+                moneyText = coinCounter.GetComponent<TMP_Text>();
+                Debug.Log("Temp Money: " + currentLevel.tempMoney.ToString());
+                moneyText.text = currentLevel.tempMoney.ToString();
+                coinCounter.GetComponent<CoinUI>().coinCount = currentLevel.tempMoney;
+                Debug.Log("Money text: " + moneyText.text);
+            }
+        }
+
+        public void UpdateOnLevelEntry(LevelData currentLevel)
+        {
+            if (!SaveData.Active.data.levels.Exists(l => l.levelName == currentLevel.levelName))
+            {
+                Debug.Log("Level doesn't exist yet");
+                return;
+            }
+            var chestObjects = GameObject.FindObjectsByType<Chest>(FindObjectsSortMode.None); // updates chests in level to be opened if they were on a previous completed run of the level
+
+            foreach (var chestData in currentLevel.chestsDiscovered)
+            {
+                // Find the scene chest that matches this chestData
+                var chestObject = chestObjects.FirstOrDefault(c => c.name == chestData.chestName);
+
+                if (chestObject != null)
+                {
+                    chestObject.opened = chestData.opened;
+
+                    if (chestData.opened)
+                    {
+                        chestObject.AlreadyOpened();
+                    }
+                }
+
+                var chestTempDataObject = tempChestsDiscovered.FirstOrDefault(c => c.chestName == chestData.chestName);
+                chestTempDataObject.opened = chestData.opened; // updates the tempchests list to the correct opened values from the permanent chests list
+            }
+
+            tempMoney = SaveData.Active.data.currentMoneyAmount;
+            currentLevel.checkpoints = new(); // clear checkpoints list
         }
 
     }
 
-    [Serializable]
+    [System.Serializable]
     public class ChestData
     {
         public string chestName;
         public bool opened;
+
+        // copy constructor
+        public ChestData(ChestData other)
+        {
+            chestName = other.chestName;
+            opened = other.opened;
+        }
+
+        public ChestData() {} // empty constructor if Unity needs it
     }
 
     [Serializable]
