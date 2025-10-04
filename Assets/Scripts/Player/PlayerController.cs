@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Codice.Client.BaseCommands;
 using FMODUnity;
 using MoreMountains.Feedbacks;
 using MrCloak.Enemies;
@@ -12,6 +11,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using MrCloak.Saving;
+using UnityEngine.SceneManagement;
 
 namespace MrCloak.Player
 {
@@ -85,6 +85,11 @@ namespace MrCloak.Player
             previousRollSpeed = rollSpeed;
 
             LevelData.RegisterIfNeeded(gameObject.scene, SaveData.Active.data); // this should probably be moved to a game manager script
+            Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
+                .Select(i => SceneManager.GetSceneAt(i))
+                .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
+            var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
+            currentLevel.UpdateOnLevelLoad(gameObject, currentLevel);
         }
 
         private void OnEnable()

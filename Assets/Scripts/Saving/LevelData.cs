@@ -13,11 +13,16 @@ namespace MrCloak.Saving
         [Header("Level Info")]
         public string levelName;
 
+        public bool beatenLevel = false;
+
+        public int tempMoney = SaveData.Active.data.currentMoneyAmount;
+
         // [Header("Player Spawn")]
         // public Vector3 originalSpawnPoint;
 
         [Header("Chests")]
-        public List<ChestData> chests = new();
+        public List<ChestData> chestsDiscovered = new();
+        public List<ChestData> tempChestsDiscovered = new();
 
         [Header("Checkpoints (in order)")]
         public List<CheckpointData> checkpoints = new();
@@ -26,9 +31,6 @@ namespace MrCloak.Saving
 
         void Start()
         {
-            GameObject gameSystems = GameObject.Find("Game Systems");
-            GameObject coinCounter = gameSystems.transform.Find("Canvas/Gameplay Group/Coins/Coin Counter").gameObject;
-            moneyText = coinCounter.GetComponent<TMP_Text>();
         }
         /// <summary>
         /// Registers a scene into SaveData if it isn't already present.
@@ -66,7 +68,7 @@ namespace MrCloak.Saving
             {
                 levelName = sceneName,
                 // originalSpawnPoint = spawn,
-                chests = chests,
+                chestsDiscovered = chests,
                 checkpoints = checkpoints
             };
 
@@ -84,39 +86,48 @@ namespace MrCloak.Saving
                 return;
             }
 
-            currentLevel.checkpoints.Add(new CheckpointData
+            if (!currentLevel.checkpoints.Any(c => c.checkpointName == checkpoint.name))
             {
-                checkpointName = checkpoint.name,
-                position = checkpoint.transform.position
-            });
+                currentLevel.checkpoints.Add(new CheckpointData
+                {
+                    checkpointName = checkpoint.name,
+                    position = checkpoint.transform.position
+                });
+            }
+
+            UpdateChestsOnSave(currentLevel);
 
             // Update money text
-            SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
+            GameObject gameSystems = GameObject.Find("Game Systems");
+            GameObject coinCounter = gameSystems.transform.Find("Canvas/Gameplay Group/Coins/Coin Counter").gameObject;
+            moneyText = coinCounter.GetComponent<TMP_Text>();
+            SaveData.Active.data.currentMoneyAmount = int.Parse(moneyText.text);
 
             // Save to disk
             SaveSystem.instance.Save(false);
         }
 
-        public void UpdateChestsOnSave()
+        public void UpdateChestsOnSave(LevelData currentLevel)
         {
             var chestObjects = GameObject.FindObjectsByType<Chest>(FindObjectsSortMode.None);
             foreach (var chest in chestObjects)
             {
-                var chestData = chests.Find(c => c.chestName == chest.name);
+                var chestData = tempChestsDiscovered.Find(c => c.chestName == chest.name);
 
-                if (chestData != null)
+                if (chestData != null && chest.opened)
                 {
+                    Debug.Log("this chest has been opened");
                     chestData.opened = true;
                 }
             }
         }
 
-        public void UpdateChestsOnLoad()
+        public void UpdateOnLevelLoad(GameObject player, LevelData currentLevel)
         {
             // Grab all chest objects in the scene
             var chestObjects = GameObject.FindObjectsByType<Chest>(FindObjectsSortMode.None);
 
-            foreach (var chestData in chests)
+            foreach (var chestData in chestsDiscovered)
             {
                 // Find the scene chest that matches this chestData
                 var chestObject = chestObjects.FirstOrDefault(c => c.name == chestData.chestName);
@@ -130,6 +141,13 @@ namespace MrCloak.Saving
                         chestObject.AlreadyOpened();
                     }
                 }
+            }
+
+            if (currentLevel.checkpoints.Count > 0)
+            {
+                var lastCheckpoint = currentLevel.checkpoints[currentLevel.checkpoints.Count - 1];
+                player.transform.position = new Vector2(lastCheckpoint.position.x, lastCheckpoint.position.y + 1.5f);
+                Debug.Log("player pos updated to " + lastCheckpoint.position);
             }
         }
 
@@ -146,6 +164,6 @@ namespace MrCloak.Saving
     public class CheckpointData
     {
         public string checkpointName;
-        public Vector3 position;
+        public Vector2 position;
     }
 }

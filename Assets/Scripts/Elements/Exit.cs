@@ -56,8 +56,8 @@ namespace MrCloak.Elements
                     OnExitSave();
                     Time.timeScale = 0f;
                     CompleteLevel().DontAwait();
-                    if (SteamIntegration.Instance != null)
-                        SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");
+                    // if (SteamIntegration.Instance != null)
+                    //     SteamIntegration.Instance.UnlockAchievement("PLAY_GAME"); we shouldn't have achievements for the demo version of the game
                 }
             }
         }
@@ -125,7 +125,7 @@ namespace MrCloak.Elements
             SaveData.Active.data.revealedNodes.Add(node);
             SaveData.Active.data.animate.Clear();
             SaveData.Active.data.animate.Add(node);
-            SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
+            SaveData.Active.data.currentMoneyAmount = int.Parse(moneyText.text);
             if (keepPowerupsOnExit)
                 SaveData.Active.data.currentPowerUp = FindFirstObjectByType<PlayerPowerUps>().powerUpType;
             else

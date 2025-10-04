@@ -1,3 +1,4 @@
+using FMOD;
 using MrCloak.Player;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ public class Chest : MonoBehaviour
 
     private CapsuleCollider2D capsuleCollider2D;
 
-    void Start()
+    void Awake()
     {
         animator = GetComponentInChildren<Animator>();
         collectiblePickup = GetComponent<collectiblePickup>();
@@ -22,7 +23,9 @@ public class Chest : MonoBehaviour
         coinSpawner = GetComponentInChildren<CoinSpawner>();
         coinType = coinSpawner.spawnType;
         capsuleCollider2D = GetComponent<CapsuleCollider2D>();
-
+    }
+    void Start()
+    {
         if (opened)
         {
             AlreadyOpened();
@@ -36,11 +39,12 @@ public class Chest : MonoBehaviour
             player.chestKeys[coinType.ToString()]--;
             locked = false;
         }
-        Debug.Log("Chest opened!");
+        //Debug.Log("Chest opened!");
         if (animator != null)
         {
             animator.SetTrigger("Open");
             Destroy(collectiblePickup);
+            opened = true;
         }
     }
 
@@ -54,8 +58,10 @@ public class Chest : MonoBehaviour
 
     public void AlreadyOpened()
     {
-        collectiblePickup.enabled = false;
-        capsuleCollider2D.enabled = false;
+        if (collectiblePickup != null)
+            collectiblePickup.enabled = false;
+        if(capsuleCollider2D != null)
+            capsuleCollider2D.enabled = false;
 
         animator.SetTrigger("Open");
 
