@@ -101,6 +101,7 @@ public class CheckpointHole : MonoBehaviour
 
     public void AddCheckpoint()
     {
+        playerAnimator.Play("PlayerIdle");
         Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
             .Select(i => SceneManager.GetSceneAt(i))
             .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
@@ -110,11 +111,13 @@ public class CheckpointHole : MonoBehaviour
         currentLevel.AddCheckpoint(this, currentLevel);
 
         ConvertToOpenHole(currentLevel);
+        ShovelUsed();
     }
 
     public void ConvertToOpenHole(LevelData currentLevel)
     {
         holeDug = true;
+        collectiblePickup.objectType = collectiblePickup.ObjectType.Normal;
         collectiblePickup.onPickup.RemoveAllListeners();
         collectiblePickup.message = "[E] Enter hole >:)";
         collectiblePickup.onPickup.AddListener(this.EnterHoleWrapper);
@@ -145,6 +148,13 @@ public class CheckpointHole : MonoBehaviour
         {
             endingHole = homeHole.GetComponent<CheckpointHole>();
         }
+    }
+
+    public void ShovelUsed()
+    {
+        player.GetComponent<PlayerController>().hasShovel = false;
+        GameObject gameplayGroup = GameObject.Find("Gameplay Group");
+        gameplayGroup.GetComponentInChildren<ShovelUI>()?.ShovelUsed();
     }
 
     public void EnterHoleWrapper()

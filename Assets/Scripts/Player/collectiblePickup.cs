@@ -12,9 +12,10 @@ namespace MrCloak.Player
             Normal,
             PushBox,
             Dialogue,
-            LockedChest
+            LockedChest,
+            CheckpointHole
         }
-        [SerializeField] private ObjectType objectType;
+        public ObjectType objectType;
 
         [Header("UI Prompt Settings")]
         public CanvasGroup promptCanvasGroup; // Assign the canvas group of the UI prompt
@@ -62,6 +63,12 @@ namespace MrCloak.Player
             {
                 // Debug.Log("Picked up collectible: " + gameObject.name);
                 UIFadeUtils.InstantHide(promptCanvasGroup);
+
+                if (objectType == ObjectType.CheckpointHole && !player.hasShovel)
+                {
+                    return;
+                }
+
                 onPickup?.Invoke();
 
                 if (objectType == ObjectType.PushBox)
@@ -73,6 +80,7 @@ namespace MrCloak.Player
                 {
                     isPlayerInRange = false;
                 }
+
             }
             if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox && !objectType.Equals(ObjectType.Dialogue) && isPlayerInRange)
             {
@@ -87,7 +95,8 @@ namespace MrCloak.Player
         private void OnTriggerEnter2D(Collider2D other)
         {
             // Debug.Log("Trigger entered: " + gameObject.name);
-            if (other.CompareTag("Player") && objectType.Equals(ObjectType.LockedChest)) {
+            if (other.CompareTag("Player") && objectType.Equals(ObjectType.LockedChest))
+            {
                 CoinType coinType = GetComponent<Chest>().coinType;
                 string coinTypeStr = coinType.ToString();
                 if (player.chestKeys[coinTypeStr] > 0)
@@ -104,6 +113,10 @@ namespace MrCloak.Player
                 {
                     ShowPrompt();
                 }
+            }
+            else if (objectType == ObjectType.CheckpointHole && !player.hasShovel)
+            {
+                return;
             }
             else if (other.CompareTag("Player") && !pushBox)
             {

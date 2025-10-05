@@ -54,6 +54,7 @@ namespace MrCloak.Player
         [SerializeField, ReadOnly]
         private List<LightDetection> _lights = new();
         public bool foundKey = false;
+        public bool hasShovel = false;
         public Dictionary<string, int> chestKeys = new Dictionary<string, int>
         {
             { "Gold", 0 },
@@ -264,6 +265,12 @@ namespace MrCloak.Player
                 Destroy(collision.gameObject);
                 foundKey = true;
                 Debug.Log("Found Key!");
+            }
+            else if (collision.gameObject.tag.Equals("Shovel") && !hasShovel)
+            {
+                Destroy(collision.gameObject);
+                hasShovel = true;
+                Debug.Log("Found Shovel!");
             }
         }
 
