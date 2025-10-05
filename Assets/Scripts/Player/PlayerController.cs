@@ -89,7 +89,7 @@ namespace MrCloak.Player
                 .Select(i => SceneManager.GetSceneAt(i))
                 .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
             var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
-            if(currentLevel != null)
+            if (currentLevel != null)
                 currentLevel.UpdateOnLevelLoad(gameObject, currentLevel); // updates chests and player location to be correct if players gotten a checkpoint
         }
 
@@ -322,6 +322,24 @@ namespace MrCloak.Player
             moveSpeed = previousMoveSpeed;
             canRoll = true;
             canFlip = true;
+        }
+
+        public void DisableHitboxes()
+        {
+            Collider2D[] colliders = GetComponentsInChildren<Collider2D>(true);
+            foreach (var col in colliders)
+            {
+                col.enabled = false;
+            }
+        }
+        
+        public void EnableHitboxes()
+        {
+            Collider2D[] colliders = GetComponentsInChildren<Collider2D>(true);
+            foreach (var col in colliders)
+            {
+                col.enabled = true;
+            }
         }
     }
 }

@@ -1,10 +1,10 @@
 using UnityEngine;
-using System.Collections;
 using MrCloak.Player;
-using FMOD;
 using MrCloak.Saving;
 using UnityEngine.SceneManagement;
 using System.Linq;
+using System.Collections;
+using MoreMountains.Feedbacks;
 
 public class CheckpointHole : MonoBehaviour
 {
@@ -23,6 +23,7 @@ public class CheckpointHole : MonoBehaviour
     private Vector2 rightHolePosition;
     private collectiblePickup collectiblePickup;
     public CheckpointHole endingHole;
+    private MMF_Player rumbleFeedback;
     void Start()
     {
         currentSprite = GetComponentInChildren<SpriteRenderer>();
@@ -37,12 +38,24 @@ public class CheckpointHole : MonoBehaviour
 
         collectiblePickup = GetComponent<collectiblePickup>();
 
-        //if the checkpoint has been gotten, make it so the hole is shown and prompt is updated with a reusable method
+        rumbleFeedback = GameObject.Find("DiggingFeedback").GetComponent<MMF_Player>();
 
-        // if (endingHole == null)
-        // {
-        //     endingHole = GameObject.Find("HomeHole").GetComponent<CheckpointHole>();
-        // }
+        Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
+            .Select(i => SceneManager.GetSceneAt(i))
+            .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
+
+        var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
+        if (currentLevel != null && currentLevel.checkpoints != null)
+        {
+            // check if any checkpoint in this level matches the current checkpoint’s name
+            bool hasCheckpoint = currentLevel.checkpoints
+                .Any(cp => cp.checkpointName == this.name);
+
+            if (hasCheckpoint)
+            {
+                ConvertToOpenHole(currentLevel);
+            }
+        }
     }
 
     // Update is called once per frame
@@ -73,11 +86,12 @@ public class CheckpointHole : MonoBehaviour
         {
             if (player.transform.position.x < transform.position.x)
             {
+                player.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
                 player.transform.position = leftHolePosition;
             }
             else
             {
-                player.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+                player.transform.rotation = Quaternion.Euler(0f, -180f, 0f);
                 player.transform.position = rightHolePosition;
             }
             playerSprite.GetComponent<PlayerPowerUps>().currentHole = gameObject;
@@ -87,11 +101,6 @@ public class CheckpointHole : MonoBehaviour
 
     public void AddCheckpoint()
     {
-        holeDug = true;
-        collectiblePickup.message = "[E] Go in hole >:)";
-        collectiblePickup.onPickup.RemoveAllListeners();
-        // collectiblePickup.onPickup.AddListener(this.PlayerDig); // ADD WHEN READY
-
         Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
             .Select(i => SceneManager.GetSceneAt(i))
             .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
@@ -99,5 +108,200 @@ public class CheckpointHole : MonoBehaviour
         var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
         //UnityEngine.Debug.Log("current level" + currentLevel.levelName);
         currentLevel.AddCheckpoint(this, currentLevel);
+
+        ConvertToOpenHole(currentLevel);
+    }
+
+    public void ConvertToOpenHole(LevelData currentLevel)
+    {
+        holeDug = true;
+        collectiblePickup.onPickup.RemoveAllListeners();
+        collectiblePickup.message = "[E] Enter hole >:)";
+        collectiblePickup.onPickup.AddListener(this.EnterHoleWrapper);
+
+        currentSprite.sprite = sprites[sprites.Length - 1];
+
+        GameObject homeHole = Resources
+            .FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go.name == "HomeHole");
+
+        if (homeHole != null)
+        {
+            // Activate it if inactive
+            if (!homeHole.activeSelf)
+            {
+                homeHole.SetActive(true);
+
+                // Move it to the last checkpoint
+                if (currentLevel != null && currentLevel.checkpoints.Count > 0)
+                {
+                    var lastCheckpoint = currentLevel.checkpoints[currentLevel.checkpoints.Count - 1];
+                    homeHole.GetComponent<CheckpointHole>().endingHole = GameObject.Find(lastCheckpoint.checkpointName).GetComponent<CheckpointHole>();
+                }
+            }
+        }
+
+        if (endingHole == null)
+        {
+            endingHole = homeHole.GetComponent<CheckpointHole>();
+        }
+    }
+
+    public void EnterHoleWrapper()
+    {
+        StartCoroutine(EnterHole());
+    }
+
+    public IEnumerator EnterHole()
+    {
+        UnityEngine.Debug.Log("Entered Hole >:)");
+
+        playerController.CantMove();
+        playerController.DisableHitboxes();
+
+        if (player.transform.position.x < transform.position.x)
+        {
+            player.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+        }
+        else
+        {
+            player.transform.rotation = Quaternion.Euler(0f, -180f, 0f);
+        }
+
+        playerAnimator.Play("PlayerCrouch");
+        yield return new WaitForSeconds(0.1f);
+        playerAnimator.Play("PlayerJump");
+
+        Vector3 startPos = player.transform.position;
+        Vector3 targetPos = new Vector3(transform.position.x, transform.position.y, startPos.z); 
+        float landingOffset = .3f; // how much lower the player lands relative to start
+
+        float parabolaHeight = 1.2f;        // max height above start
+        float parabolaDuration = 0.7f;    // total jump time
+        float elapsed = 0f;
+        float fadeStartTime = 0f;
+
+        bool playedJump2 = false;
+        bool playedFall = false;
+        bool fadingOut = false;
+
+        while (elapsed < parabolaDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / parabolaDuration);
+
+            // Parabola function: rise then fall
+            float height = 4 * parabolaHeight * t * (1 - t);
+
+            // Apply landing offset so player ends lower
+            float yPos = startPos.y + height - landingOffset * t; 
+
+            // X movement
+            float xLerp = Mathf.Lerp(startPos.x, transform.position.x, t);
+
+            player.transform.position = new Vector3(xLerp, yPos, startPos.z);
+
+            // Switch to Jump2 animation near top
+            if (!playedJump2 && t > 0.45f && t < 0.55f)
+            {
+                playerAnimator.Play("PlayerJump2");
+                playedJump2 = true;
+            }
+
+            // Switch to Fall animation and start fade-out
+            if (!playedFall && t > 0.6f)
+            {
+                playerAnimator.Play("PlayerFall");
+                playedFall = true;
+
+                fadeStartTime = elapsed;
+                fadingOut = true;
+            }
+
+            // Fade out as before
+            if (fadingOut)
+            {
+                float fadeElapsed = elapsed - fadeStartTime;
+                float fadeDuration = parabolaDuration - fadeStartTime;
+
+                float alpha = 1f - Mathf.Clamp01(fadeElapsed / fadeDuration);
+                SetSpriteAlpha(playerSprite, alpha);
+            }
+
+            yield return null;
+        }
+
+        // Ensure fully invisible at end
+        SetSpriteAlpha(playerSprite, 0f);
+
+        // ----------------------------
+        // MOVE TOWARDS NEXT HOLE
+        // ----------------------------
+        yield return new WaitForSeconds(.5f);
+
+        float travelSpeed = 7f;
+        Vector3 endingHolePos = endingHole.transform.position;
+        while (Vector3.Distance(player.transform.position, endingHolePos) > 0.05f)
+        {
+            player.transform.position = Vector3.MoveTowards(player.transform.position, endingHolePos, travelSpeed * Time.deltaTime);
+            if (!rumbleFeedback.IsPlaying )
+            {
+                rumbleFeedback.PlayFeedbacks();
+            }
+            yield return null;
+        }
+
+        rumbleFeedback.StopFeedbacks();
+        yield return new WaitForSeconds(0.1f);
+
+        // ----------------------------
+        // EXIT JUMP SEQUENCE
+        // ----------------------------
+        Vector3 exitStartPos = endingHole.transform.position;
+        Vector3 exitTargetPos = exitStartPos + new Vector3(0f, 2f, 0f); // a bit above hole
+        float exitHeight = 1.4f;
+        float exitDuration = .8f;
+        float exitElapsed = 0f;
+
+        // Play "PlayerJump" as he bursts upward
+        playerAnimator.Play("PlayerJump");
+
+        while (exitElapsed < exitDuration)
+        {
+            exitElapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(exitElapsed / exitDuration);
+
+            // Parabola upwards then down
+            float height = 4 * exitHeight * t * (1 - t);
+            float yPos = exitStartPos.y + height;
+
+            player.transform.position = new Vector3(exitStartPos.x, yPos, exitStartPos.z);
+
+            // Fade in sprite as he emerges
+            float alpha = Mathf.Clamp01(t * 2f); // faster fade
+            SetSpriteAlpha(playerSprite, alpha);
+
+            // Switch to fall animation near the descent
+            if (t > 0.6f && playerAnimator.GetCurrentAnimatorStateInfo(0).IsName("PlayerJump"))
+            {
+                playerAnimator.Play("PlayerFall");
+            }
+
+            yield return null;
+        }
+        playerAnimator.Play("PlayerIdle");
+        playerController.CanMove();
+        playerController.EnableHitboxes();
+    }
+    
+    private void SetSpriteAlpha(GameObject spriteObj, float alpha)
+    {
+        var sr = spriteObj.GetComponent<SpriteRenderer>();
+        if (sr != null)
+        {
+            Color c = sr.color;
+            c.a = Mathf.Clamp01(alpha);
+            sr.color = c;
+        }
     }
 }

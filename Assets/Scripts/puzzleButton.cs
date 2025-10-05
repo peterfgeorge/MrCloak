@@ -9,11 +9,11 @@ public class puzzleButton : MonoBehaviour
     public List<GameObject> lights = new List<GameObject>();
     private List<GameObject> collisions = new List<GameObject>();
     public Animator animator;
-    public MMF_Player rumbleFeedback;
+    private MMF_Player rumbleFeedback;
 
     void Start()
     {
-
+        rumbleFeedback = GameObject.Find("DoorFeedback").GetComponent<MMF_Player>();
     }
 
 
