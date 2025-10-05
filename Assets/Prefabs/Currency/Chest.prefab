@@ -52,7 +52,6 @@ MonoBehaviour:
   coinType: 0
   locked: 0
   opened: 0
-  openedSprite: {fileID: 128550922, guid: 9d9579bb47f0bd440bf05fe079d46812, type: 3}
 --- !u!114 &1949184805881416311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -302,9 +301,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: -759849165
+  m_SortingLayer: 4
+  m_SortingOrder: 0
   m_Sprite: {fileID: -6834524911116659543, guid: 6e99cc1f86df06f4cae42e9d671c36c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
