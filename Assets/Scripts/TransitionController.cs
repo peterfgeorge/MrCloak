@@ -125,7 +125,7 @@ namespace MrCloak
             {
                 group.DOKill();
                 group.alpha = 1;
-                await AwaitableExtensions.Delay(1000);;
+                await AwaitableExtensions.Delay(1000);
                 await group.DOFade(0f, duration).SetUpdate(true).AsyncWaitForCompletion();
                 return;
             }

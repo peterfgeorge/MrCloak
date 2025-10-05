@@ -25,6 +25,7 @@ namespace MrCloak.Saving
             public int currentMoneyAmount;
             public List<string> permanentCollectedItems = new List<string>();
             public List<string> oneTimeDialogues = new List<string>();
+            public List<string> oneTimeCutscenes = new List<string>();
             public PowerUpType currentPowerUp = PowerUpType.None;
             [Header("Level Data")]
             public List<LevelData> levels = new();

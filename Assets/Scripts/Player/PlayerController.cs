@@ -19,7 +19,7 @@ namespace MrCloak.Player
     {
         public float moveSpeed = 5f;
         public float rollSpeed = 8f;
-        private float previousMoveSpeed;
+        public float previousMoveSpeed;
         private float previousRollSpeed;
         private float acceleration = 35f;
         private float deceleration = 95f;

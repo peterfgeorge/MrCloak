@@ -73,4 +73,14 @@ public class PlayerPowerUps : MonoBehaviour
             currentHole.GetComponent<CheckpointHole>().ChangeHoleSprite();
         }
     }
+
+    private void PlayerCanMove()
+    {
+        if (playerController.previousMoveSpeed <= 0)
+        {
+            playerController.previousMoveSpeed = 6f;
+        }
+        playerController.CanMove();
+        playerController.EnableHitboxes();
+    }
 }
