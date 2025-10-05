@@ -36,6 +36,8 @@ namespace MrCloak
         private Material _materialCopy;
         
         public static string levelName;
+
+        private bool newScene = false;
         
         public static void Reset()
         {
@@ -70,15 +72,29 @@ namespace MrCloak
                 rectTransform.anchorMax = new Vector2(_animatedProgress, 0);
                 rectTransform.anchoredPosition = new Vector2(8, 0);
             }
+            if (newScene)
+            {
+                Debug.Log("Group alpha: " + group.alpha);
+            }
         }
 
         private async Awaitable ShowTransition()
         {
+            if (feedback != null)
+                feedback.PlayFeedbacks();
+
+            // Fallback: if no material assigned, do simple fade-to-black
+            if (targetMaterial == null)
+            {
+                await group.DOFade(1f, duration).SetUpdate(true).AsyncWaitForCompletion();
+                return;
+            }
+
+            // --- normal material transition ---
             CheckMaterial();
             _animatedProgress = 0;
-            if(feedback != null)
-                feedback.PlayFeedbacks();
             group.DOFade(1f, 0.2f).SetUpdate(true);
+
             while (fadeProgress <= 1)
             {
                 fadeProgress += Time.unscaledDeltaTime / duration;
@@ -104,27 +120,39 @@ namespace MrCloak
 
         private async Awaitable HideTransition()
         {
+            // Fallback: if no material assigned, fade back from black
+            if (targetMaterial == null)
+            {
+                group.DOKill();
+                group.alpha = 1;
+                await AwaitableExtensions.Delay(1000);;
+                await group.DOFade(0f, duration).SetUpdate(true).AsyncWaitForCompletion();
+                return;
+            }
+
+            // --- normal material transition ---
             CheckMaterial();
             await AwaitableExtensions.Delay(150);
             ReportProgress(1);
 
             await AwaitableExtensions.WaitUntil(() => _animatedProgress >= 1, CancellationToken.None);
-            
+
             while (fadeProgress >= 0)
             {
                 fadeProgress -= Time.unscaledDeltaTime / duration;
                 _materialCopy.SetFloat("_Progress", 1f - fadeProgress);
                 await Awaitable.NextFrameAsync();
             }
+
             if (levelNameTypewriter != null)
             {
                 levelNameTypewriter.StartDisappearingText();
                 await AwaitableExtensions.Delay(500);
             }
-            ReportProgress(1);
-            await group.DOFade(0f, 0.2f);
-        }
 
+            ReportProgress(1);
+            await group.DOFade(0f, 0.2f).SetUpdate(true).AsyncWaitForCompletion();
+        }
         public void ReportProgress(float progress) => this.progress = Mathf.Max(progress, this.progress);
 
         public static async Awaitable LoadWithTransition(LoadedScene currentScene, SceneReference nextScene, string transitionKey = "Transition")
@@ -163,8 +191,11 @@ namespace MrCloak
                 }
             }
 
-            instance.camera.gameObject.SetActive(false);
+            if (instance.targetMaterial == null)
+                instance.group.alpha = 1f;
+
             await instance.HideTransition();
+            instance.camera.gameObject.SetActive(false);
             _disable = false;
         }
 

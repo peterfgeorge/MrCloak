@@ -5,6 +5,10 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using MrCloak.Utilities.Extensions;
+using MrCloak.UI;
+using MrCloak;
+
 
 [Serializable]
 public class DialogueLine
@@ -65,6 +69,7 @@ public class IntroCutsceneManager : MonoBehaviour
     private AudioSource audioSource;
     private int currentImageIndex = 0;
     private int currentDialogueIndex = 0;
+    public string introCutscene = "Scenes/Cutscenes/IntroCutscene";
 
     void Start()
     {
@@ -479,6 +484,8 @@ public class IntroCutsceneManager : MonoBehaviour
         mrCloakFalling.SetActive(false);
 
         mrCloakTitleText.GetComponent<TMP_Text>().alpha = 1f;
+        yield return new WaitForSeconds(3f);
+        TransitionController.LoadWithTransition(gameObject.scene, introCutscene, "Intro Transition").DontAwait();
 
         yield return null;
     }
