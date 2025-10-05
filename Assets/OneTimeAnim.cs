@@ -54,6 +54,6 @@ public class OneTimeAnim : MonoBehaviour
         // Unfreeze animation
         playerAnimator.speed = 1f;
 
-        // SaveData.Active.data.oneTimeCutscenes.Add(gameObject.name);
+        SaveData.Active.data.oneTimeCutscenes.Add(gameObject.name);
     }
 }
