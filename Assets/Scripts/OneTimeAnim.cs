@@ -29,6 +29,7 @@ public class OneTimeAnim : MonoBehaviour
     {
         player = GameObject.Find("Player");
         playerController = player.GetComponent<PlayerController>();
+        HasShovel();
         playerAnimator = player.GetComponentInChildren<Animator>();
         playerController.CantMove();
         playerController.DisableHitboxes();
@@ -55,5 +56,12 @@ public class OneTimeAnim : MonoBehaviour
         playerAnimator.speed = 1f;
 
         SaveData.Active.data.oneTimeCutscenes.Add(gameObject.name);
+    }
+    public void HasShovel()
+    {
+        playerController.hasShovel = true;
+        Debug.Log("Key found! Updating UI...");
+        GameObject gameplayGroup = GameObject.Find("Gameplay Group");
+        gameplayGroup.GetComponentInChildren<ShovelUI>()?.ShovelAcquired();
     }
 }
