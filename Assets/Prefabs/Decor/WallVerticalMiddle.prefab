@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2309275484919313707}
   - component: {fileID: 8332261884888525699}
   - component: {fileID: 111896070393462421}
-  m_Layer: 0
+  - component: {fileID: 6651644792723757282}
+  m_Layer: 10
   m_Name: WallVerticalMiddle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134,3 +135,56 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.49443245, y: 4.6087046}
   m_EdgeRadius: 0
+--- !u!114 &6651644792723757282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2278097054035791536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ShadowGroup: 0
+  m_Priority: 0
+  m_ComponentVersion: 5
+  m_HasRenderer: 0
+  m_UseRendererSilhouette: 1
+  m_CastsShadows: 1
+  m_SelfShadows: 0
+  m_AlphaCutoff: 0.1
+  m_ApplyToSortingLayers: 000000007373f3c431440f9fc97efa5b339fb5d2bda108541346bda86d85dbc6272d711b
+  m_ShapePath:
+  - {x: -0.5625, y: -2.5624998, z: 0}
+  - {x: -0.5625, y: 2.5625, z: 0}
+  - {x: 0.5625, y: 2.5625, z: 0}
+  - {x: 0.5625, y: -2.5624998, z: 0}
+  m_ShapePathHash: 0
+  m_InstanceId: 0
+  m_ShadowShape2DComponent: {fileID: 111896070393462421}
+  m_ShadowShape2DProvider:
+    rid: 7374005708954533913
+  m_ShadowCastingSource: 2
+  m_ShadowMesh:
+    m_Mesh: {fileID: 0}
+    m_LocalBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.51249695, y: 2.512497, z: 0}
+    m_EdgeProcessing: 1
+    m_TrimEdge: 0.05
+    m_FlipX: 0
+    m_FlipY: 0
+    m_InitialTrim: 0.05
+  m_CastingOption: 2
+  m_PreviousTrimEdge: 0
+  m_PreviousEdgeProcessing: -1
+  m_PreviousShadowCastingSource: -1
+  m_PreviousShadowShape2DSource: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 7374005708954533913
+      type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data: 

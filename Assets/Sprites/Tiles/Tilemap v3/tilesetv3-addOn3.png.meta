@@ -1,0 +1,299 @@
+fileFormatVersion: 2
+guid: a6323288e2b23c440af079e5cf1df218
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8824393193191082345
+    second: tilesetv3-addOn3_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tilesetv3-addOn3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: 11}
+        - {x: -48, y: -48}
+        - {x: 48, y: -48}
+        - {x: 48, y: -14}
+        - {x: 38, y: -14}
+        - {x: 32, y: -17}
+        - {x: 32, y: -31}
+        - {x: 29, y: -42}
+        - {x: -26, y: -42}
+        - {x: -36, y: -41}
+        - {x: -43, y: -34}
+        - {x: -44, y: -25}
+        - {x: -44, y: 18}
+        - {x: -40, y: 21}
+        - {x: -28, y: 24}
+        - {x: 17, y: 24}
+        - {x: 31, y: 19}
+        - {x: 34, y: 12}
+        - {x: 38, y: 11}
+        - {x: 48, y: 11}
+        - {x: 48, y: 47}
+        - {x: -48, y: 47}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96987860bda867a70800000000000000
+      internalID: 8824393193191082345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilesetv3-addOn3_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: 11}
+        - {x: -36, y: 11}
+        - {x: -34, y: 12}
+        - {x: -28, y: 21}
+        - {x: -16, y: 24}
+        - {x: 28, y: 24}
+        - {x: 39, y: 21}
+        - {x: 43, y: 13}
+        - {x: 43, y: -36}
+        - {x: 35, y: -42}
+        - {x: -25, y: -42}
+        - {x: -30, y: -37}
+        - {x: -32, y: -16}
+        - {x: -37, y: -14}
+        - {x: -48, y: -14}
+        - {x: -48, y: -48}
+        - {x: 48, y: -48}
+        - {x: 48, y: 11}
+        - {x: 48, y: 48}
+        - {x: -48, y: 48}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26eb83a6b0ae8d743a804337950e5af9
+      internalID: 107288287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilesetv3-addOn3_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: 21}
+        - {x: -48, y: -48}
+        - {x: -12, y: -48}
+        - {x: -12, y: -34}
+        - {x: -14, y: -31}
+        - {x: -32, y: -31}
+        - {x: -39, y: -29}
+        - {x: -43, y: -24}
+        - {x: -43, y: 16}
+        - {x: -40, y: 21}
+        - {x: -28, y: 24}
+        - {x: 28, y: 24}
+        - {x: 39, y: 21}
+        - {x: 41, y: 13}
+        - {x: 41, y: -26}
+        - {x: 35, y: -29}
+        - {x: 30, y: -29}
+        - {x: 18, y: -31}
+        - {x: 16, y: -34}
+        - {x: 16, y: -48}
+        - {x: 48, y: -48}
+        - {x: 48, y: 21}
+        - {x: 48, y: 48}
+        - {x: -48, y: 48}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 410dabfb1121bbd4e8aed4fbf221dca1
+      internalID: 778401084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tilesetv3-addOn3_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -48, y: 12}
+        - {x: -48, y: -48}
+        - {x: 48, y: -48}
+        - {x: 48, y: 48}
+        - {x: 16, y: 48}
+        - {x: 18, y: 17}
+        - {x: 21, y: 13}
+        - {x: 42, y: 9}
+        - {x: 42, y: -35}
+        - {x: 39, y: -39}
+        - {x: 27, y: -42}
+        - {x: -28, y: -42}
+        - {x: -39, y: -40}
+        - {x: -43, y: -35}
+        - {x: -43, y: 9}
+        - {x: -39, y: 10}
+        - {x: -25, y: 13}
+        - {x: -17, y: 13}
+        - {x: -14, y: 17}
+        - {x: -12, y: 48}
+        - {x: -48, y: 48}
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7729225f64b11743bc290757ee2ea64
+      internalID: -1133208215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a96e9ed06bf636b4fa82f44a4d171cbe
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tilesetv3-addOn3_0: 8824393193191082345
+      tilesetv3-addOn3_1: 107288287
+      tilesetv3-addOn3_2: 778401084
+      tilesetv3-addOn3_3: -1133208215
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
