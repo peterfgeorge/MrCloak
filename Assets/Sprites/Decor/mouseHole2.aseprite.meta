@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: d9f85f4b4f9ab5048a1f60074da9fed1
+guid: e0170da899033f94387357257d5cce8c
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -123,7 +123,7 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 0, y: 0}
   animatedSpriteImportData:
-  - name: mouseHole1
+  - name: mouseHole2
     originalName: 
     pivot: {x: 0.5, y: 0}
     alignment: 9
@@ -133,9 +133,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 9
+      width: 4
       height: 4
-    spriteID: d82bb32ea8e8f5a42b8290a1d668a28e
+    spriteID: 248c48fd59128ee42991ec5ec828c05b
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -147,21 +147,21 @@ ScriptedImporter:
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
-    guid: 1509702926
-    name: mouseHole1
+    guid: 1912987453
+    name: mouseHole2
     layerFlags: 0
     layerType: 0
     blendMode: 0
     cells:
-    - name: mouseHole1
+    - name: mouseHole2
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
         x: 0
         y: 0
-        width: 9
+        width: 4
         height: 4
-      spriteId: d82bb32ea8e8f5a42b8290a1d668a28e
+      spriteId: 248c48fd59128ee42991ec5ec828c05b
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -180,5 +180,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 9, y: 4}
-  previousTextureSize: {x: 32, y: 16}
+  canvasSize: {x: 4, y: 4}
+  previousTextureSize: {x: 16, y: 16}
