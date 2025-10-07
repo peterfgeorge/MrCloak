@@ -2788,10 +2788,11 @@ MonoBehaviour:
 
     <size=30>
 
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque venenatis
-    leo vitae mauris suscipit ultrices a eget ex. Ut placerat libero vel dui posuere,
-    sed maximus nunc finibus. Donec elementum mollis tincidunt. Aliquam sollicitudin
-    est in massa placerat, ut efficitur eros auctor.'
+    Lorem ipsum dolor
+    sit amet, consectetur adipiscing elit. Pellentesque venenatis leo vitae mauris
+    suscipit ultrices a eget ex. Ut placerat libero vel dui posuere, sed maximus
+    nunc finibus. Donec elementum mollis tincidunt. Aliquam sollicitudin est in massa
+    placerat, ut efficitur eros auctor.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
   m_sharedMaterial: {fileID: -3136661198727226977, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
@@ -7056,10 +7057,11 @@ MonoBehaviour:
 
     <size=30>
 
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque venenatis
-    leo vitae mauris suscipit ultrices a eget ex. Ut placerat libero vel dui posuere,
-    sed maximus nunc finibus. Donec elementum mollis tincidunt. Aliquam sollicitudin
-    est in massa placerat, ut efficitur eros auctor.'
+    Lorem ipsum dolor
+    sit amet, consectetur adipiscing elit. Pellentesque venenatis leo vitae mauris
+    suscipit ultrices a eget ex. Ut placerat libero vel dui posuere, sed maximus
+    nunc finibus. Donec elementum mollis tincidunt. Aliquam sollicitudin est in massa
+    placerat, ut efficitur eros auctor.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
   m_sharedMaterial: {fileID: -3136661198727226977, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
@@ -7867,8 +7869,8 @@ MonoBehaviour:
     right?
 
 
-    I''ll need to come back here at some point to map out where the rest of these
-    paths lead...'
+    I''ll need to come back here at some point to map out where the
+    rest of these paths lead...'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
   m_sharedMaterial: {fileID: -3136661198727226977, guid: 16254762975c6a5498e166c9acb9be32, type: 2}
@@ -8732,6 +8734,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Journal Group
       objectReference: {fileID: 0}
+    - target: {fileID: 1062342080672345141, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3388715674606326551, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -8814,11 +8820,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5149643577298564938, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5149643577298564938, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5149643577298564938, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_SizeDelta.x
@@ -8826,19 +8832,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5149643577298564938, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 960
       objectReference: {fileID: 0}
     - target: {fileID: 5149643577298564938, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -168.66473
       objectReference: {fileID: 0}
     - target: {fileID: 8641874259720836241, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8641874259720836241, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8641874259720836241, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_SizeDelta.x
@@ -8846,11 +8852,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8641874259720836241, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 960
       objectReference: {fileID: 0}
     - target: {fileID: 8641874259720836241, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -650.66473
       objectReference: {fileID: 0}
     - target: {fileID: 8817350764112994827, guid: 4ca61c216f7e4f0ceb4f57cde6578e43, type: 3}
       propertyPath: m_Sprite

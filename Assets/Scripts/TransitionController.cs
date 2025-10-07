@@ -63,7 +63,8 @@ namespace MrCloak
         private void Update()
         {
             _animatedProgress = Mathf.MoveTowards(_animatedProgress, progress, Time.unscaledDeltaTime * speed);
-            progressBar.fillAmount = _animatedProgress;
+            if(progressBar != null)
+                progressBar.fillAmount = _animatedProgress;
             if (progressBarDecor != null)
             {
                 var rectTransform = progressBarDecor.rectTransform;

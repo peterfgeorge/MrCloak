@@ -17,7 +17,7 @@ namespace MrCloak.UI
                 gameObject.SetActive(false);
             
                 var eventSystem = EventSystem.current;
-                if (eventSystem != null)
+                if (eventSystem != null && fallbackSelectable != null)
                 {
                     eventSystem.SetSelectedGameObject(fallbackSelectable.gameObject);
                 }
