@@ -12,5 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Level 1-6
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  id: GlobalObjectId_V1-3-d914d24489a262e438da0c3c84df8ba4-11400000-0
   title: Level 1-6   Dance of the Embers
-  path: Scenes/Levels/Main Area Levels/Level 1-6
+  scene:
+    asset: {fileID: 102900000, guid: 4d8ef2d1a678e3149941baa921b18299, type: 3}
+    guid: 4d8ef2d1a678e3149941baa921b18299
+  secretCount: 0
+  leadsTo: []

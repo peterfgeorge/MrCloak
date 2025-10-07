@@ -1,0 +1,82 @@
+/* General styles for the editor window */
+.unity-label {
+    font-size: 12px;
+}
+
+/* Header styles */
+.header-section {
+    padding: 10px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(35, 35, 35, 0.2);
+}
+
+.header-layout {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin-bottom: 5px;
+    flex-grow: 1;
+}
+
+.refresh-button {
+    width: 60px;
+    height: 24px;
+    margin-left: 10px;
+}
+
+/* Content container styles */
+.content-container {
+    flex-grow: 1;
+    padding: 10px;
+}
+
+.placeholder-text {
+    margin: 20px;
+    -unity-text-align: middle-center;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Footer styles */
+.footer-section {
+    padding: 10px;
+    border-top-width: 1px;
+    border-top-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(35, 35, 35, 0.2);
+}
+
+.buttons-container {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.action-button {
+    min-width: 80px;
+    margin-left: 5px;
+}
+
+/* Field container styles */
+.field-container {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* Property field styles */
+.unity-property-field {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.unity-foldout {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.unity-foldout__toggle > .unity-toggle__input > .unity-toggle__text {
+    -unity-font-style: bold;
+}

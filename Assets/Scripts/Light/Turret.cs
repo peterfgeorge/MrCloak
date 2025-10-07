@@ -37,7 +37,6 @@ namespace MrCloak.Light
         private ContactFilter2D _filter;
         private Animator _animator;
     
-        [RequiredListLength(MinLength = 1)]
         public List<LargeHenchman> henchmenList = new ();
         private RaycastHit2D[] _debugHitResults = new RaycastHit2D[1];
 

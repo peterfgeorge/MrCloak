@@ -1,10 +1,16 @@
-﻿using FMODUnity;
+﻿using System;
+using System.Linq;
+using FMODUnity;
 using MrCloak.Overworld;
 using MrCloak.Player;
 using MrCloak.Saving;
 using MrCloak.Systems;
 using MrCloak.Utilities.Extensions;
+using Sirenix.OdinInspector;
 using TMPro;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -20,8 +26,9 @@ namespace MrCloak.Elements
             Unlocked,
             SpecialKey
         }
-        public ExitType exitType = ExitType.Normal;
-        public OverworldNode node;
+        public ExitType       exitType = ExitType.Normal;
+        public string         id;
+        public OverworldNode  node;
         public EventReference soundEffect;
 
         [Header("UI Prompt Settings")]
@@ -37,6 +44,20 @@ namespace MrCloak.Elements
         [SerializeField] private Sprite[] exitCutsceneFrames;
         private CutsceneManager cutsceneManager;
 
+#if UNITY_EDITOR
+        [Button]
+        private void OnValidate()
+        {
+            id = GlobalObjectId.GetGlobalObjectIdSlow(gameObject).ToString();
+        }
+#endif
+
+        [Button]
+        public void PassLevel()
+        {
+            OnTriggerEnter2D(FindFirstObjectByType<PlayerController>().GetComponent<Collider2D>());
+        }
+        
         private void Start()
         {
             GameObject gameSystems = GameObject.Find("Game Systems");
@@ -130,6 +151,7 @@ namespace MrCloak.Elements
             SaveData.Active.data.currentMoneyAmount = int.Parse(moneyText.text);
 
             
+            //todo: REVIEW AFTER MERGE @MARCIN
             Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
             .Select(i => SceneManager.GetSceneAt(i))
             .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
@@ -137,6 +159,10 @@ namespace MrCloak.Elements
             currentLevel.UpdateLevelOnExit(currentLevel);
 
 
+            
+            SaveData.Active.data.foundExits.TryAdd(OverworldNode.GetNodeForActiveScene().id, id);
+            
+            SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
             if (keepPowerupsOnExit)
                 SaveData.Active.data.currentPowerUp = FindFirstObjectByType<PlayerPowerUps>().powerUpType;
             else

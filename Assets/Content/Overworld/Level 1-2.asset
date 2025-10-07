@@ -12,5 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Level 1-2
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  id: GlobalObjectId_V1-3-07bb5fb825038b946b6401e0470b30b3-11400000-0
   title: Level 1-2   Silent Between the Beams
-  path: Scenes/Levels/Main Area Levels/Level 1-2
+  scene:
+    asset: {fileID: 102900000, guid: 51c6f686722b55745b616e8fe123a8dd, type: 3}
+    guid: 51c6f686722b55745b616e8fe123a8dd
+  secretCount: 0
+  leadsTo:
+  - exitId: 
+    targetScene:
+      asset: {fileID: 0}
+      guid: 00000000000000000000000000000000
+  - exitId: 
+    targetScene:
+      asset: {fileID: 0}
+      guid: 00000000000000000000000000000000

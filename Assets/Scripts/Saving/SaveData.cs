@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Sirenix.Serialization;
 using Unity.Properties;
 using UnityEngine;
 
@@ -23,6 +24,9 @@ namespace MrCloak.Saving
             public bool isPlayerSavedData = true;
             [Header("Player Data")]
             public int currentMoneyAmount;
+            [OdinSerialize]
+            public Dictionary<string, int> playCount = new();
+            public Dictionary<string, string> foundExits = new();
             public List<string> permanentCollectedItems = new List<string>();
             public List<string> oneTimeDialogues = new List<string>();
             public List<string> oneTimeCutscenes = new List<string>();
