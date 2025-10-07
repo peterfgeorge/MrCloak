@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6386442058418899111}
   - component: {fileID: 3954649142771757842}
   - component: {fileID: 567183524080812868}
+  - component: {fileID: 2415239940999241388}
   m_Layer: 0
   m_Name: Node
   m_TagString: Untagged
@@ -52,9 +53,16 @@ MonoBehaviour:
   node: {fileID: 11400000, guid: be2a717fa6487ed4482dacc46180449b, type: 2}
   selectedGraphic: {fileID: 3993331677973770362}
   discovered: 0
+  nodeGraphicsTarget: {fileID: 9047232558950396346}
+  nodeGraphics:
+  - {fileID: -1853367765136003681, guid: 8b97b431df7f8b5d5ac12b3ce951ffdb, type: 3}
+  - {fileID: -3561950200861583275, guid: 8b97b431df7f8b5d5ac12b3ce951ffdb, type: 3}
+  - {fileID: -2178781953366496454, guid: 8b97b431df7f8b5d5ac12b3ce951ffdb, type: 3}
+  - {fileID: -6791962890723448126, guid: 8b97b431df7f8b5d5ac12b3ce951ffdb, type: 3}
   label: {fileID: 3596183079819661926}
   campfire: {fileID: 6943220523481034284}
   offCampfire: {fileID: 0}
+  lights: []
 --- !u!58 &567183524080812868
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -91,6 +99,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &2415239940999241388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2355693291724846593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d61201f55c364021b91e7aa1bde1eae2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3993331677973770362
 GameObject:
   m_ObjectHideFlags: 0
@@ -245,9 +265,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Level 1-1   First Descent
-
-    1/2'
+  m_text: ???
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: aaa1d1fe354717d42986fe95ff981dda, type: 2}
   m_sharedMaterial: {fileID: 2622490039384186615, guid: aaa1d1fe354717d42986fe95ff981dda, type: 2}
@@ -274,7 +292,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.45
+  m_fontSize: 1
   m_fontSizeBase: 0.1
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -420,7 +438,7 @@ Transform:
   m_GameObject: {fileID: 5714997992922396037}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.008, y: 0.0085, z: 0}
+  m_LocalPosition: {x: 0.0104, y: -0.0723, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -470,7 +488,7 @@ SpriteRenderer:
   m_SortingLayerID: -958691987
   m_SortingLayer: 7
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 3ab9cc3cacd38354f814e56f8e8ddde9, type: 3}
+  m_Sprite: {fileID: -1853367765136003681, guid: 8b97b431df7f8b5d5ac12b3ce951ffdb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

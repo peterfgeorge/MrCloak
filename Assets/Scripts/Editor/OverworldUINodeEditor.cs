@@ -34,20 +34,21 @@ namespace MrCloak.Editor
             Handles.BeginGUI();
             foreach (var targetNode in OverworldUINode.allNodes)
             {
+                if(targetNode == null || targetNode.node == null) continue;
                 // var targetGameObject = targetNode.gameObject;
                 var point = HandleUtility.WorldToGUIPoint(targetNode.transform.position);
             
                 GUILayout.BeginArea(new Rect(point, new Vector2(200, 60)));
                 GUILayout.Label(targetNode.node?.title ?? "(Unassigned node)");
-                if (GUILayout.Button(string.IsNullOrWhiteSpace(targetNode.node?.path) ? "(None)" : targetNode.node?.path))
+                if (GUILayout.Button(string.IsNullOrWhiteSpace(targetNode.node?.scene.Path) ? "(None)" : targetNode.node?.scene.Path))
                 {
                     // var path = AssetDatabase.GetAssetPath(targetNode.scene);
-                    if (!string.IsNullOrWhiteSpace(targetNode.node?.path))
+                    if (!string.IsNullOrWhiteSpace(targetNode.node?.scene.Path))
                     {
-                        if (EditorUtility.DisplayDialog("Load level", $"Are you sure you want to open {targetNode.node.path}?", "Yes", "No"))
+                        if (EditorUtility.DisplayDialog("Load level", $"Are you sure you want to open {targetNode.node.scene.Path}?", "Yes", "No"))
                         {
                             EditorSceneManager.SaveOpenScenes();
-                            EditorSceneManager.OpenScene(targetNode.node.path);
+                            EditorSceneManager.OpenScene(targetNode.node.scene.Path);
                         }
                     }
                 }

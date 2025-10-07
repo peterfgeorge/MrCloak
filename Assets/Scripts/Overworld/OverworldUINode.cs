@@ -20,6 +20,10 @@ namespace MrCloak.Overworld
 
         public bool discovered;
         
+        [Tooltip("To show exit unlock %")]
+        public SpriteRenderer nodeGraphicsTarget;
+        public List<Sprite>   nodeGraphics = new(); 
+        
         public  TMP_Text                    label;
         public  GameObject                  campfire;
         public  GameObject                  offCampfire;
@@ -79,6 +83,14 @@ namespace MrCloak.Overworld
             {
                 instruction.light.SetActive(lightsOn);
             }
+
+            int progress = 0;
+
+            if (node.PlayerFoundAllExits()) progress        = 3;
+            else if (node.PlayerFoundAnyExit()) progress    = 2;
+            else if (node.PlayerPlayedThisLevel()) progress = 1;
+            
+            nodeGraphicsTarget.sprite = nodeGraphics[progress];
         }
     }
 

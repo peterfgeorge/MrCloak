@@ -7,14 +7,16 @@ using MrCloak.Events;
 using MrCloak.Saving;
 using MrCloak.Utilities.Extensions;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MrCloak.Overworld
 {
     public class OverworldController : MonoBehaviour
     {
-        public  List<OverworldUINode> nodes = new ();
-        public  OverworldPlayer       player;
-        private Coroutine             _revealCoroutine;
+        public        List<OverworldUINode> nodes = new ();
+        public        OverworldPlayer       player;
+        private       Coroutine             _revealCoroutine;
+        public        InputActionReference  skipButton;
         
         private OverworldUINode[] Revealed => nodes.Where(node => SaveData.Active.data.revealedNodes.Contains(node.node)).ToArray();
         private OverworldUINode[] Animated => nodes.Where(node => SaveData.Active.data.animate.Contains(node.node)).ToArray();
@@ -27,7 +29,22 @@ namespace MrCloak.Overworld
                 PlayAnimation();
             EventBinding<SaveDataLoadedEvent>.Create(PlayAnimation).Bind(this);
         }
-        
+
+        private void OnEnable()  { skipButton.action.performed += SkipCutscene; }
+        private void OnDisable() { skipButton.action.performed -= SkipCutscene; }
+
+        private void SkipCutscene(InputAction.CallbackContext obj)
+        {
+            if (_revealCoroutine == null) return;
+            StopCoroutine(_revealCoroutine);
+            player.FocusOnPlayer();
+            player.enabled = true;
+            foreach (var node in Animated)
+            {
+                node.UpdateDiscovered(true);
+            }
+        }
+
         private void PlayAnimation()
         {
             var revealedNotAnimated = Revealed;

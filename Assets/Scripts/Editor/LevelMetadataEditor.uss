@@ -11,10 +11,23 @@
     background-color: rgba(35, 35, 35, 0.2);
 }
 
+.header-layout {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .header-title {
     font-size: 16px;
     -unity-font-style: bold;
     margin-bottom: 5px;
+    flex-grow: 1;
+}
+
+.refresh-button {
+    width: 60px;
+    height: 24px;
+    margin-left: 10px;
 }
 
 /* Content container styles */

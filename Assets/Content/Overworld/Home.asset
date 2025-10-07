@@ -12,9 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Home
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   id: GlobalObjectId_V1-3-be2a717fa6487ed4482dacc46180449b-11400000-0
   title: Level 1-1   First Descent
-  path: Scenes/Levels/Main Area Levels/Level 1-1
+  scene:
+    asset: {fileID: 102900000, guid: 8ec30b0882b7f8e48b005641597eab11, type: 3}
+    guid: 8ec30b0882b7f8e48b005641597eab11
+  secretCount: 0
   leadsTo:
-  - {fileID: 11400000, guid: 07bb5fb825038b946b6401e0470b30b3, type: 2}
-  - {fileID: 11400000, guid: bf1c504dba986844da90bff68b283166, type: 2}
+  - exitId: GlobalObjectId_V1-2-8ec30b0882b7f8e48b005641597eab11-1629410709615213536-167838966
+    targetScene:
+      asset: {fileID: 0}
+      guid: 00000000000000000000000000000000

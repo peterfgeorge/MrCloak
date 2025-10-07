@@ -23,18 +23,18 @@ namespace MrCloak.Overworld
         public InputActionReference confirm;
 
         public new CinemachineVirtualCameraBase camera;
-        public CinemachineVirtualCameraBase focusCamera;
-        public CinemachineVirtualCameraBase zoomedCamera;
+        public     CinemachineVirtualCameraBase focusCamera;
+        public     CinemachineVirtualCameraBase zoomedCamera;
 
         private readonly List<Collider2D> _results = new ();
-        private Rigidbody2D _rigidbody2D;
+        private          Rigidbody2D      _rigidbody2D;
 
         private OverworldUINode _node;
-        private Animator _animator;
+        private Animator        _animator;
         
         private void Awake()
         {
-            _animator = GetComponent<Animator>();
+            _animator    = GetComponent<Animator>();
             _rigidbody2D = GetComponent<Rigidbody2D>();
             focusCamera.gameObject.SetActive(true);
             zoomedCamera.gameObject.SetActive(true);
@@ -76,9 +76,11 @@ namespace MrCloak.Overworld
             yield return new WaitForSeconds(0.5f);
             zoomedCamera.Follow = _node.transform;
             zoomedCamera.Prioritize();
-            SaveData.Active.data.lastVisitedNode = _node.node.id;
-            TransitionController.levelName       = _node.node.title;
-            TransitionController.LoadWithTransition(gameObject.scene, _node.node.path, "Overworld Transition").DontAwait();
+            SaveData.Active.data.lastVisitedNode        = _node.node.id;
+            SaveData.Active.data.playCount.TryAdd(_node.node.id, 0);
+            SaveData.Active.data.playCount[_node.node.id]++;
+            TransitionController.levelName              = _node.node.title;
+            TransitionController.LoadWithTransition(gameObject.scene, _node.node.scene.Path, "Overworld Transition").DontAwait();
         }
 
         public void FocusOn(Transform transform)

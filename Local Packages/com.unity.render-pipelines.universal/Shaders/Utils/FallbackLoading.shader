@@ -41,22 +41,22 @@ Shader "Hidden/Universal Render Pipeline/FallbackLoading"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            struct v2f
+            struct varyings
             {
                 float4 vertex : SV_POSITION;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            v2f vert (appdata_t v)
+            varyings vert (appdata_t v)
             {
-                v2f o;
+                varyings o;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.vertex = TransformObjectToHClip(v.vertex.xyz);
                 return o;
             }
 
-            float4 frag (v2f i) : SV_Target
+            float4 frag (varyings i) : SV_Target
             {
                 return float4(0,1,1,1);
             }

@@ -1,10 +1,16 @@
-﻿using FMODUnity;
+﻿using System;
+using System.Linq;
+using FMODUnity;
 using MrCloak.Overworld;
 using MrCloak.Player;
 using MrCloak.Saving;
 using MrCloak.Systems;
 using MrCloak.Utilities.Extensions;
+using Sirenix.OdinInspector;
 using TMPro;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,8 +24,9 @@ namespace MrCloak.Elements
             Unlocked,
             SpecialKey
         }
-        public ExitType exitType = ExitType.Normal;
-        public OverworldNode node;
+        public ExitType       exitType = ExitType.Normal;
+        public string         id;
+        public OverworldNode  node;
         public EventReference soundEffect;
 
         [Header("UI Prompt Settings")]
@@ -35,6 +42,20 @@ namespace MrCloak.Elements
         [SerializeField] private Sprite[] exitCutsceneFrames;
         private CutsceneManager cutsceneManager;
 
+#if UNITY_EDITOR
+        [Button]
+        private void OnValidate()
+        {
+            id = GlobalObjectId.GetGlobalObjectIdSlow(gameObject).ToString();
+        }
+#endif
+
+        [Button]
+        public void PassLevel()
+        {
+            OnTriggerEnter2D(FindFirstObjectByType<PlayerController>().GetComponent<Collider2D>());
+        }
+        
         private void Start()
         {
             GameObject gameSystems = GameObject.Find("Game Systems");
@@ -125,6 +146,9 @@ namespace MrCloak.Elements
             SaveData.Active.data.revealedNodes.Add(node);
             SaveData.Active.data.animate.Clear();
             SaveData.Active.data.animate.Add(node);
+            
+            SaveData.Active.data.foundExits.TryAdd(OverworldNode.GetNodeForActiveScene().id, id);
+            
             SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
             if (keepPowerupsOnExit)
                 SaveData.Active.data.currentPowerUp = FindFirstObjectByType<PlayerPowerUps>().powerUpType;
