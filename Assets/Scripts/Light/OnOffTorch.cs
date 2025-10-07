@@ -8,7 +8,8 @@ namespace MrCloak.Light
         public enum TorchTrigger
         {
             TimeBased,
-            Button
+            Button,
+            TimeAndButton
         }
         public TorchTrigger torchTrigger = TorchTrigger.TimeBased;
         public float initDelay = 0;
@@ -17,6 +18,7 @@ namespace MrCloak.Light
         public float offDuration = 1;
         private float timer = 0;
         private bool isOn = true;
+        private bool onButton = false;
         private LightDetection lightDetection;
 
         private Animator animator;
@@ -33,7 +35,7 @@ namespace MrCloak.Light
         // Update is called once per frame
         void Update()
         {
-            if (torchTrigger == TorchTrigger.Button) return;
+            if (torchTrigger == TorchTrigger.Button || (onButton && torchTrigger == TorchTrigger.TimeAndButton)) return;
             
             if (delayOver)
             {
@@ -54,7 +56,7 @@ namespace MrCloak.Light
             else
             {
                 if (timer >= offDuration)
-                {
+                { 
                     animator.SetBool("isOn", true);
                     isOn = true;
                     timer = 0;
@@ -96,6 +98,7 @@ namespace MrCloak.Light
             isOn = false;
             timer = 0;
             lightDetection.enabled = false;
+            onButton = true;
         }
 
         public void TurnOnLight()
@@ -103,6 +106,7 @@ namespace MrCloak.Light
             animator.SetBool("isOn", true);
             isOn = true;
             timer = 0;
+            onButton = false;
         }
     }
 }

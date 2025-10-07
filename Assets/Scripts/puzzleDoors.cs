@@ -1,38 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
-
 
 public class puzzleDoors : MonoBehaviour
 {
     public Animator animator;
     
     public bool sidewaysDoor = false;
+    List<GameObject> thingsOpeningDoor = new List<GameObject>();
 
-    public void OpenDoors()
+  public void OpenDoors(GameObject button)
     {
-        if (sidewaysDoor)
-        {
-            animator.Play("Door Opening Sideways");         
-            return;
-        }
-        else
-        {
-            animator.Play("Door Opening");
-            return;
-        }
-
+        thingsOpeningDoor.Add(button);
+        animator.SetBool("Open", true);
     }
 
-    public void CloseDoors()
+    public void CloseDoors(GameObject button)
     {
-        if (sidewaysDoor)
+        if (thingsOpeningDoor.Contains(button))
+            thingsOpeningDoor.Remove(button);
+        if (thingsOpeningDoor.Count == 0)
         {
-            animator.Play("Door Closing Sideways");
-            return;
-        }
-        else
-        {
-            animator.Play("Door Closing");
-            return;
+            animator.SetBool("Open", false);
         }
     }
 }

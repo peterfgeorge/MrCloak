@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.279264, y: -21.178617, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.23255815, y: 0.23255815, z: 0.23255815}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7241094026710054030}
@@ -122,10 +122,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   puzzleDoors:
   - {fileID: 0}
-  - {fileID: 0}
   lights: []
   animator: {fileID: 7195683442830570043}
-  rumbleFeedback: {fileID: 0}
 --- !u!1 &8941775433140424625
 GameObject:
   m_ObjectHideFlags: 0

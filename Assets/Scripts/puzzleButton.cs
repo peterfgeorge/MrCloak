@@ -9,11 +9,10 @@ public class puzzleButton : MonoBehaviour
     public List<GameObject> lights = new List<GameObject>();
     private List<GameObject> collisions = new List<GameObject>();
     public Animator animator;
-    private MMF_Player rumbleFeedback;
 
     void Start()
     {
-        rumbleFeedback = GameObject.Find("DoorFeedback").GetComponent<MMF_Player>();
+        
     }
 
 
@@ -27,12 +26,10 @@ public class puzzleButton : MonoBehaviour
         Debug.Log("Collided with: " + collision.gameObject.name);
         animator.Play("Button Down");
         collisions.Add(collision.gameObject);
-        if (rumbleFeedback)
-            rumbleFeedback.PlayFeedbacks();
         // Debug.Log("Button Pressed");
         foreach (GameObject door in puzzleDoors)
         {
-            door.GetComponent<puzzleDoors>().OpenDoors();
+            door.GetComponent<puzzleDoors>().OpenDoors(gameObject);
         }
         foreach (GameObject light in lights)
         {
@@ -47,12 +44,10 @@ public class puzzleButton : MonoBehaviour
 
         animator.Play("Button Up");
         Debug.Log("List of all current collisions: " + collisions.Count);
-        if (rumbleFeedback)
-            rumbleFeedback.PlayFeedbacks();
         // Debug.Log("Button Released");
         foreach (GameObject door in puzzleDoors)
         {
-            door.GetComponent<puzzleDoors>().CloseDoors();
+            door.GetComponent<puzzleDoors>().CloseDoors(gameObject);
         }
         foreach (GameObject light in lights)
         {
