@@ -8,7 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 62a9f0aa5b59740cfbadc7e5f9823bb0, type: 3}
-  importerVersion: 1
+  importerVersion: 2
   textureImporterSettings:
     alphaSource: 1
     mipMapMode: 0
@@ -84,6 +84,8 @@ ScriptedImporter:
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   asepriteImporterSettings:
     fileImportMode: 1
     importHiddenLayers: 0
@@ -97,6 +99,8 @@ ScriptedImporter:
     generateAnimationClips: 1
     addSortingGroup: 1
     addShadowCasters: 0
+    generateIndividualEvents: 1
+    generateSpriteAtlas: 1
   importFileNodeState: 1
   platformSettingsDirtyTick: 638821492426485453
   textureAssetName: 
@@ -229,8 +233,14 @@ ScriptedImporter:
     tessellationDetail: 0
     uvTransform: {x: 1612, y: 94}
   spriteSheetImportData: []
+  tileSetImportData: []
   asepriteLayers:
   - layerIndex: 0
+    uuid:
+      value0: 332801758
+      value1: 0
+      value2: 0
+      value3: 0
     guid: 332801758
     name: Background
     layerFlags: 19
@@ -247,8 +257,15 @@ ScriptedImporter:
         height: 900
       spriteId: 52388a9cd8950fb41a427381939c2f02
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
   - layerIndex: 1
+    uuid:
+      value0: 2328219833
+      value1: 0
+      value2: 0
+      value3: 0
     guid: -1966747463
     name: Base
     layerFlags: 19
@@ -265,8 +282,15 @@ ScriptedImporter:
         height: 588
       spriteId: feb321ff31c9d3749a0dc17c5ef4d20c
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
   - layerIndex: 2
+    uuid:
+      value0: 4287466677
+      value1: 0
+      value2: 0
+      value3: 0
     guid: -7500619
     name: Layer 2
     layerFlags: 19
@@ -283,8 +307,15 @@ ScriptedImporter:
         height: 40
       spriteId: 44b10f9bd7f83584f9d83bef54f0378c
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
   - layerIndex: 3
+    uuid:
+      value0: 4287466678
+      value1: 0
+      value2: 0
+      value3: 0
     guid: -7500618
     name: Layer 3
     layerFlags: 19
@@ -301,8 +332,15 @@ ScriptedImporter:
         height: 34
       spriteId: b8ae08064b612d5489731507f33d1af1
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
   - layerIndex: 4
+    uuid:
+      value0: 1414246315
+      value1: 0
+      value2: 0
+      value3: 0
     guid: 1414246315
     name: Home
     layerFlags: 19
@@ -319,7 +357,10 @@ ScriptedImporter:
         height: 24
       spriteId: dd0de7e06a1213444875f55f79d12328
     linkedCells: []
+    tileCells: []
+    tileSetIndex: 0
     parentIndex: -1
+  tileSets: []
   platformSettings:
   - name: Default
     overridden: 0
