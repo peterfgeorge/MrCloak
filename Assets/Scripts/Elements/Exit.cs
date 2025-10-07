@@ -157,10 +157,10 @@ namespace MrCloak.Elements
             .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
             var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
             currentLevel.UpdateLevelOnExit(currentLevel);
-
-
             
-            SaveData.Active.data.foundExits.TryAdd(OverworldNode.GetNodeForActiveScene().id, id);
+            var node = OverworldNode.GetNodeForActiveScene();
+            if(node != null)
+                SaveData.Active.data.foundExits.TryAdd(node.id, id);
             
             SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
             if (keepPowerupsOnExit)
