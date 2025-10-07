@@ -139,7 +139,7 @@ public class CheckpointHole : MonoBehaviour
                 if (currentLevel != null && currentLevel.checkpoints.Count > 0)
                 {
                     var lastCheckpoint = currentLevel.checkpoints[currentLevel.checkpoints.Count - 1];
-                    homeHole.GetComponent<CheckpointHole>().endingHole = GameObject.Find(lastCheckpoint.checkpointName).GetComponent<CheckpointHole>();
+                    homeHole.GetComponent<CheckpointHole>().endingHole = GetComponent<CheckpointHole>();
                 }
             }
         }
