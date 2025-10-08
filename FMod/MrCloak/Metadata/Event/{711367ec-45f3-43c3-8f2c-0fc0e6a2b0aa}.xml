@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{711367ec-45f3-43c3-8f2c-0fc0e6a2b0aa}">
 		<property name="name">
 			<value>Key Pickup</value>
@@ -39,8 +39,8 @@
 	</object>
 	<object class="MasterTrack" id="{4c629400-dcb5-419d-bb82-813addbdb8a3}">
 		<relationship name="modules">
-			<destination>{14473572-c7fe-4ae0-beca-cf4d39f76159}</destination>
 			<destination>{ccbaa20f-1331-4aec-9a84-34e8c33b4119}</destination>
+			<destination>{14473572-c7fe-4ae0-beca-cf4d39f76159}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{83abd5fd-4eb1-45b1-8d46-e79e2d56ba3f}</destination>
@@ -61,8 +61,8 @@
 	<object class="MarkerTrack" id="{c8769e0e-7d5f-4323-8854-f67c382264c7}" />
 	<object class="Timeline" id="{6c662fd0-ad33-45a4-87e2-c68511ceb554}">
 		<relationship name="modules">
-			<destination>{14473572-c7fe-4ae0-beca-cf4d39f76159}</destination>
 			<destination>{ccbaa20f-1331-4aec-9a84-34e8c33b4119}</destination>
+			<destination>{14473572-c7fe-4ae0-beca-cf4d39f76159}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{83abd5fd-4eb1-45b1-8d46-e79e2d56ba3f}">
@@ -76,17 +76,6 @@
 			<destination>{af55ed58-805f-4445-b5eb-1ae3d08df44a}</destination>
 		</relationship>
 	</object>
-	<object class="SingleSound" id="{14473572-c7fe-4ae0-beca-cf4d39f76159}">
-		<property name="length">
-			<value>0.51745833333333335</value>
-		</property>
-		<property name="pitch">
-			<value>24</value>
-		</property>
-		<relationship name="audioFile">
-			<destination>{5f76a37b-dd98-4bca-99a8-51adea01b509}</destination>
-		</relationship>
-	</object>
 	<object class="CommandSound" id="{ccbaa20f-1331-4aec-9a84-34e8c33b4119}">
 		<property name="start">
 			<value>0.059999999999999998</value>
@@ -96,6 +85,17 @@
 		</property>
 		<relationship name="commandTarget">
 			<destination>{d7786867-9cfe-4a47-a658-43ad4242a19d}</destination>
+		</relationship>
+	</object>
+	<object class="SingleSound" id="{14473572-c7fe-4ae0-beca-cf4d39f76159}">
+		<property name="length">
+			<value>0.51745833333333335</value>
+		</property>
+		<property name="pitch">
+			<value>24</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{5f76a37b-dd98-4bca-99a8-51adea01b509}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{9f45871e-3101-49a3-8187-10f4d033263f}">

@@ -161,10 +161,10 @@ namespace MrCloak.Player
 
             var prevRollCooldown = rollCooldown;
             rollCooldown += Time.deltaTime;
-            // if (prevRollCooldown < 1.5f && rollCooldown >= 1.5f)
-            // {
-            //     rollRegenFeedback.PlayFeedbacks();
-            // } commenting this out for now because of UI replacement
+            if (prevRollCooldown < 1.5f && rollCooldown >= 1.5f)
+            {
+                rollRegenFeedback.PlayFeedbacks();
+            }
 
             if (!isRolling)
             {

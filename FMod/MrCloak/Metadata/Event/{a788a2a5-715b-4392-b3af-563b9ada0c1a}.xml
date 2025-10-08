@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{a788a2a5-715b-4392-b3af-563b9ada0c1a}">
 		<property name="name">
 			<value>Heavy Footsteps</value>
@@ -252,8 +252,8 @@
 			<destination>{0007430b-4b00-4a4c-b70e-7e6c55653b83}</destination>
 		</relationship>
 		<relationship name="automationPoints">
-			<destination>{25afbe35-6181-4033-8036-7794b957b933}</destination>
 			<destination>{6774caea-a326-42af-923d-eb2d5af5b0de}</destination>
+			<destination>{25afbe35-6181-4033-8036-7794b957b933}</destination>
 		</relationship>
 	</object>
 	<object class="AutomationPoint" id="{17bff489-81e7-4b78-b7a4-f443b7c02410}">
@@ -272,20 +272,20 @@
 			<value>0</value>
 		</property>
 	</object>
-	<object class="AutomationPoint" id="{25afbe35-6181-4033-8036-7794b957b933}">
-		<property name="position">
-			<value>0.050000000000000003</value>
-		</property>
-		<property name="value">
-			<value>-46</value>
-		</property>
-	</object>
 	<object class="AutomationPoint" id="{6774caea-a326-42af-923d-eb2d5af5b0de}">
 		<property name="position">
 			<value>0.95000000000000007</value>
 		</property>
 		<property name="value">
 			<value>-42</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{25afbe35-6181-4033-8036-7794b957b933}">
+		<property name="position">
+			<value>0.050000000000000003</value>
+		</property>
+		<property name="value">
+			<value>-46</value>
 		</property>
 	</object>
 </objects>

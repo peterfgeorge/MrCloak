@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{d53f5d5f-8366-4d61-81f6-ec12e2f90daa}">
 		<property name="name">
 			<value>GameOver</value>
@@ -39,10 +39,10 @@
 	</object>
 	<object class="MasterTrack" id="{ff5604ea-b619-495a-8aaa-f9a8eb719df8}">
 		<relationship name="modules">
+			<destination>{e71a9f44-0f48-4ce3-b575-6b292591f5ca}</destination>
+			<destination>{79758a55-4a60-4f2f-a58f-a936e5764055}</destination>
 			<destination>{35c0f352-5a6b-40e9-a11f-a1741a38030d}</destination>
 			<destination>{0bd3ab4a-0dd5-4dce-a634-33c9271b7c4f}</destination>
-			<destination>{79758a55-4a60-4f2f-a58f-a936e5764055}</destination>
-			<destination>{e71a9f44-0f48-4ce3-b575-6b292591f5ca}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{1a4897d8-5dc7-45b9-ac05-e2984daf4539}</destination>
@@ -63,10 +63,10 @@
 	<object class="MarkerTrack" id="{7f6f8a30-4abb-48f8-aa85-1bb9c96f4481}" />
 	<object class="Timeline" id="{a51dd507-10dc-4f4d-90a2-27b475656cb4}">
 		<relationship name="modules">
+			<destination>{e71a9f44-0f48-4ce3-b575-6b292591f5ca}</destination>
 			<destination>{35c0f352-5a6b-40e9-a11f-a1741a38030d}</destination>
 			<destination>{0bd3ab4a-0dd5-4dce-a634-33c9271b7c4f}</destination>
 			<destination>{79758a55-4a60-4f2f-a58f-a936e5764055}</destination>
-			<destination>{e71a9f44-0f48-4ce3-b575-6b292591f5ca}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{1a4897d8-5dc7-45b9-ac05-e2984daf4539}">
@@ -78,6 +78,28 @@
 		</relationship>
 		<relationship name="mixer">
 			<destination>{a99c4979-eaf7-40b1-a149-14e77cc3f55b}</destination>
+		</relationship>
+	</object>
+	<object class="CommandSound" id="{e71a9f44-0f48-4ce3-b575-6b292591f5ca}">
+		<property name="start">
+			<value>3</value>
+		</property>
+		<property name="length">
+			<value>0.20000000000000001</value>
+		</property>
+		<relationship name="commandTarget">
+			<destination>{551727c8-bed8-4131-b778-af0d412c6878}</destination>
+		</relationship>
+	</object>
+	<object class="CommandSound" id="{79758a55-4a60-4f2f-a58f-a936e5764055}">
+		<property name="length">
+			<value>0.40000000000000002</value>
+		</property>
+		<property name="commandType">
+			<value>1</value>
+		</property>
+		<relationship name="commandTarget">
+			<destination>{551727c8-bed8-4131-b778-af0d412c6878}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{35c0f352-5a6b-40e9-a11f-a1741a38030d}">
@@ -103,28 +125,6 @@
 		</relationship>
 		<relationship name="audioFile">
 			<destination>{9387beed-dfb7-462d-ad0f-e6a2a60a3caa}</destination>
-		</relationship>
-	</object>
-	<object class="CommandSound" id="{79758a55-4a60-4f2f-a58f-a936e5764055}">
-		<property name="length">
-			<value>0.40000000000000002</value>
-		</property>
-		<property name="commandType">
-			<value>1</value>
-		</property>
-		<relationship name="commandTarget">
-			<destination>{551727c8-bed8-4131-b778-af0d412c6878}</destination>
-		</relationship>
-	</object>
-	<object class="CommandSound" id="{e71a9f44-0f48-4ce3-b575-6b292591f5ca}">
-		<property name="start">
-			<value>3</value>
-		</property>
-		<property name="length">
-			<value>0.20000000000000001</value>
-		</property>
-		<relationship name="commandTarget">
-			<destination>{551727c8-bed8-4131-b778-af0d412c6878}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{9b7fc947-ec6d-41dd-a9b6-47dd10dcbbe9}">

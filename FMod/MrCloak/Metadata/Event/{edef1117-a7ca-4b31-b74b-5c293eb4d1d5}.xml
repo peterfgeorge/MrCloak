@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<objects serializationModel="Studio.02.02.00">
+<objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{edef1117-a7ca-4b31-b74b-5c293eb4d1d5}">
 		<property name="name">
 			<value>Turret Bullet Loop</value>
@@ -40,8 +40,8 @@
 	<object class="MasterTrack" id="{61f84f95-d727-48fd-a1a7-5990dc8f9363}">
 		<relationship name="modules">
 			<destination>{70c53dda-8677-4baa-8401-97a197525fd7}</destination>
-			<destination>{6f2b7808-98c5-4109-a47c-52bc248e71d5}</destination>
 			<destination>{bc4d23c6-06da-4d3f-9fed-29ca8a751606}</destination>
+			<destination>{6f2b7808-98c5-4109-a47c-52bc248e71d5}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{a7bbdf16-ec23-4416-9d5a-f344d5a43a8e}</destination>
@@ -94,14 +94,14 @@
 			<destination>{80218ff4-cf21-42b9-9310-37d3d632186d}</destination>
 		</relationship>
 	</object>
-	<object class="TransitionSourceSound" id="{6f2b7808-98c5-4109-a47c-52bc248e71d5}">
-		<relationship name="fadeOutCurve">
-			<destination>{3384dfae-e504-440f-a81a-64f3f1951d2e}</destination>
-		</relationship>
-	</object>
 	<object class="TransitionDestinationSound" id="{bc4d23c6-06da-4d3f-9fed-29ca8a751606}">
 		<relationship name="fadeInCurve">
 			<destination>{d99df716-683e-4062-9bd9-b3e905389ee1}</destination>
+		</relationship>
+	</object>
+	<object class="TransitionSourceSound" id="{6f2b7808-98c5-4109-a47c-52bc248e71d5}">
+		<relationship name="fadeOutCurve">
+			<destination>{3384dfae-e504-440f-a81a-64f3f1951d2e}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{d88c108c-53bd-4010-ace6-8cda85a4942a}">
@@ -134,17 +134,6 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{abe9bfd8-56bb-46c6-86f6-7839c80277d1}" />
-	<object class="TransitionSourceFadeOutCurve" id="{3384dfae-e504-440f-a81a-64f3f1951d2e}">
-		<relationship name="startPoint">
-			<destination>{b4a4fe66-9784-4cbb-9b9e-9b11bc45eef1}</destination>
-		</relationship>
-		<relationship name="endPoint">
-			<destination>{1c689c09-080f-43a5-aafe-2ce222adc932}</destination>
-		</relationship>
-		<relationship name="relatedModule">
-			<destination>{bc4d23c6-06da-4d3f-9fed-29ca8a751606}</destination>
-		</relationship>
-	</object>
 	<object class="TransitionDestinationFadeInCurve" id="{d99df716-683e-4062-9bd9-b3e905389ee1}">
 		<relationship name="startPoint">
 			<destination>{8f431f7c-dd92-4cbe-8b5c-281abac8e7c9}</destination>
@@ -156,11 +145,22 @@
 			<destination>{6f2b7808-98c5-4109-a47c-52bc248e71d5}</destination>
 		</relationship>
 	</object>
+	<object class="TransitionSourceFadeOutCurve" id="{3384dfae-e504-440f-a81a-64f3f1951d2e}">
+		<relationship name="startPoint">
+			<destination>{b4a4fe66-9784-4cbb-9b9e-9b11bc45eef1}</destination>
+		</relationship>
+		<relationship name="endPoint">
+			<destination>{1c689c09-080f-43a5-aafe-2ce222adc932}</destination>
+		</relationship>
+		<relationship name="relatedModule">
+			<destination>{bc4d23c6-06da-4d3f-9fed-29ca8a751606}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{c4ddd31f-6830-44f4-92ff-10eec441a467}" />
 	<object class="TransitionTimeline" id="{4a16cc2a-bacd-4b6f-a984-3dbef3d4adf8}">
 		<relationship name="modules">
-			<destination>{6f2b7808-98c5-4109-a47c-52bc248e71d5}</destination>
 			<destination>{bc4d23c6-06da-4d3f-9fed-29ca8a751606}</destination>
+			<destination>{6f2b7808-98c5-4109-a47c-52bc248e71d5}</destination>
 		</relationship>
 	</object>
 	<object class="SpatialiserEffect" id="{2ea99767-7589-4f4b-b3e6-cc7e6ed13fab}">
@@ -169,25 +169,6 @@
 		</property>
 	</object>
 	<object class="MixerBusFader" id="{cc3c3558-0dc5-4109-97e1-9606d0e4a32e}" />
-	<object class="AutomationPoint" id="{b4a4fe66-9784-4cbb-9b9e-9b11bc45eef1}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="value">
-			<value>1</value>
-		</property>
-		<property name="curveShape">
-			<value>0.25471893</value>
-		</property>
-	</object>
-	<object class="AutomationPoint" id="{1c689c09-080f-43a5-aafe-2ce222adc932}">
-		<property name="position">
-			<value>1</value>
-		</property>
-		<property name="value">
-			<value>0</value>
-		</property>
-	</object>
 	<object class="AutomationPoint" id="{8f431f7c-dd92-4cbe-8b5c-281abac8e7c9}">
 		<property name="position">
 			<value>0</value>
@@ -205,6 +186,25 @@
 		</property>
 		<property name="value">
 			<value>1</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{b4a4fe66-9784-4cbb-9b9e-9b11bc45eef1}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>1</value>
+		</property>
+		<property name="curveShape">
+			<value>0.25471893</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{1c689c09-080f-43a5-aafe-2ce222adc932}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>0</value>
 		</property>
 	</object>
 </objects>

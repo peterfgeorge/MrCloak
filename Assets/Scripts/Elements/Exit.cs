@@ -158,9 +158,9 @@ namespace MrCloak.Elements
             var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
             currentLevel.UpdateLevelOnExit(currentLevel);
             
-            var node = OverworldNode.GetNodeForActiveScene();
-            if(node != null)
-                SaveData.Active.data.foundExits.TryAdd(node.id, id);
+            var activeSceneNode = OverworldNode.GetNodeForActiveScene();
+            if(activeSceneNode != null)
+                SaveData.Active.data.foundExits.TryAdd(activeSceneNode.id, id);
             
             SaveData.Active.data.currentMoneyAmount += int.Parse(moneyText.text);
             if (keepPowerupsOnExit)
