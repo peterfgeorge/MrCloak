@@ -103,6 +103,7 @@ namespace MrCloak.Light
 
         public void TurnOnLight()
         {
+            Debug.Log("ayoooo");
             animator.SetBool("isOn", true);
             isOn = true;
             timer = 0;

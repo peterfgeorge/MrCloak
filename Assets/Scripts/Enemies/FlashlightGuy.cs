@@ -14,6 +14,7 @@ namespace MrCloak.Enemies
         private float waitTime;
 
         private List<Vector3> moveSpots = new List<Vector3>(); // Stores world positions of waypoints
+        private List<float> waitTimes = new List<float>();
         private int currentSpot = 0;
 
         private Vector3 movement;
@@ -47,6 +48,15 @@ namespace MrCloak.Enemies
                 foreach (Transform child in waypointsParent)
                 {
                     moveSpots.Add(child.position); // Store world position instead of reference
+
+                    if (child.GetComponent<Waypoint>() != null)
+                    {
+                        waitTimes.Add(child.GetComponent<Waypoint>().waitTime);
+                    }
+                    else
+                    {
+                        waitTimes.Add(waitTime);
+                    }
                 }
             }
 
@@ -68,6 +78,7 @@ namespace MrCloak.Enemies
                 // Debug.Log("Moving");
                 reachedSpot = false;
                 Vector3 targetPosition = moveSpots[currentSpot];
+                waitTime = waitTimes[currentSpot];
                 tempTarget.transform.position = targetPosition;
                 parentTarget.target = tempTarget.transform;
 
@@ -97,13 +108,6 @@ namespace MrCloak.Enemies
                             currentSpot = 1;
                         }
                     }
-                
-                    // if(moveSpots[currentSpot].x > transform.position.x) {
-                    //     transform.eulerAngles = new Vector3(0, 180, 0);
-                    // } else {
-                    //     transform.eulerAngles = Vector3.zero;
-                    // }
-                    waitTime = startWaitTime; // Reset the wait time
                 }
             }
             else if (reachedSpot && waitTime > 0)

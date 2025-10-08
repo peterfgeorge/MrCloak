@@ -4,11 +4,11 @@ using UnityEngine;
 public class puzzleDoors : MonoBehaviour
 {
     public Animator animator;
-    
+
     public bool sidewaysDoor = false;
     List<GameObject> thingsOpeningDoor = new List<GameObject>();
 
-  public void OpenDoors(GameObject button)
+    public void OpenDoors(GameObject button)
     {
         thingsOpeningDoor.Add(button);
         animator.SetBool("Open", true);
@@ -19,6 +19,18 @@ public class puzzleDoors : MonoBehaviour
         if (thingsOpeningDoor.Contains(button))
             thingsOpeningDoor.Remove(button);
         if (thingsOpeningDoor.Count == 0)
+        {
+            animator.SetBool("Open", false);
+        }
+    }
+
+    public void LeverDoor()
+    {
+        if (animator.GetBool("Open") == false)
+        {
+            animator.SetBool("Open", true);
+        }
+        else
         {
             animator.SetBool("Open", false);
         }
