@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine.Assertions.Must;
+using MrCloak.Light;
 
 namespace MrCloak.Saving
 {
@@ -26,6 +27,9 @@ namespace MrCloak.Saving
         [Header("Checkpoints (in order)")]
         public List<CheckpointData> checkpoints = new();
 
+        [Header("On Off Lights")]
+        public List<CheckpointData> onOffLights = new();
+
         private TMP_Text moneyText;
 
         void Start()
@@ -37,7 +41,6 @@ namespace MrCloak.Saving
         /// </summary>
         public static void RegisterIfNeeded(Scene scene, SaveData.Data saveData)
         {
-            Debug.Log("in hereeeeeeeeeeeeeeeeeeeee");
             if (saveData == null) return;
             string sceneName = scene.name;
 
@@ -47,7 +50,7 @@ namespace MrCloak.Saving
                 Debug.Log("Level already exists");
                 return;
             }
-                
+
 
             // --- Gather scene info ---
 
@@ -61,6 +64,14 @@ namespace MrCloak.Saving
                     chestName = chest.name,
                     opened = false
                 });
+            }
+
+            //Lights
+            var onOffLightObjects = GameObject.FindObjectsByType<OnOffTorch>(FindObjectsSortMode.None);
+            var onOffLights = new List<OnOffLightData>();
+            foreach (var light in onOffLights)
+            {
+                
             }
 
             // Checkpoints -- There won't be any checkpoints discovered when the player first loads into a level
@@ -236,7 +247,7 @@ namespace MrCloak.Saving
             opened = other.opened;
         }
 
-        public ChestData() {} // empty constructor if Unity needs it
+        public ChestData() { } // empty constructor if Unity needs it
     }
 
     [Serializable]
@@ -244,5 +255,12 @@ namespace MrCloak.Saving
     {
         public string checkpointName;
         public Vector2 position;
+    }
+    
+    [Serializable]
+    public class OnOffLightData
+    {
+        public string lightName;
+        public bool isOn;
     }
 }

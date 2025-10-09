@@ -21,7 +21,7 @@ namespace MrCloak.UI
         {
             var lightTimer = player.lightTimer;
             fill.fillAmount = lightTimer / .75f;
-            alert.Play(lightTimer > .75f ? "Alert Appear" : "Alert Disappear");
+            // alert.Play(lightTimer > .75f ? "Alert Appear" : "Alert Disappear");
         }
     }
 }

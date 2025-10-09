@@ -43,7 +43,7 @@ namespace MrCloak
             }
             foreach (GameObject light in lights)
             {
-                light.GetComponent<OnOffTorch>().TurnOffLight();
+                light.GetComponent<OnOffTorch>().OnOffLight();
             }
         }
         
@@ -59,7 +59,7 @@ namespace MrCloak
             }
             foreach (GameObject light in lights)
             {
-                light.GetComponent<OnOffTorch>().TurnOnLight();
+                light.GetComponent<OnOffTorch>().OnOffLight();
             }
         }
     }

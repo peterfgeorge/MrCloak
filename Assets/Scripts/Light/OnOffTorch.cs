@@ -17,7 +17,8 @@ namespace MrCloak.Light
         public float onDuration = 1;
         public float offDuration = 1;
         private float timer = 0;
-        private bool isOn = true;
+        public bool isOn = true;
+        private bool inOnOffState = false;
         private bool onButton = false;
         private LightDetection lightDetection;
 
@@ -28,6 +29,23 @@ namespace MrCloak.Light
             animator = GetComponent<Animator>();
             lightDetection = GetComponent<LightDetection>();
             lightDetection.enabled = true;
+
+            if (!isOn && (torchTrigger == TorchTrigger.Button || torchTrigger == TorchTrigger.TimeAndButton))
+            {
+                Debug.Log("dwadwadaawds");
+                animator.SetBool("startDead", true);
+                timer = 0;
+                lightDetection.enabled = false;
+                onButton = true;
+                inOnOffState = true;
+
+                animator.Update(0f);
+
+                AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+                animator.Play(stateInfo.fullPathHash, 0, 1f);
+                animator.Update(0f);
+            }
             FreezeTorchAnim();
             StartCoroutine(UnfreezeAfterDelay());
         }
@@ -92,8 +110,34 @@ namespace MrCloak.Light
             if (lightDetection != null) lightDetection.enabled = true;
         }
 
+        public void OnOffLight()
+        {
+            if (torchTrigger == TorchTrigger.Button)
+            {
+                if (isOn)
+                {
+                    TurnOffLight();
+                }
+                else
+                {
+                    TurnOnLight();
+                }
+            }
+            else if (!inOnOffState)
+            {
+                inOnOffState = true;
+                TurnOffLight();
+            }
+            else
+            {
+                inOnOffState = false;
+                TurnOnLight();
+            }
+        }
+
         public void TurnOffLight()
         {
+            animator.SetBool("startDead", false);
             animator.SetBool("isOn", false);
             isOn = false;
             timer = 0;
@@ -103,7 +147,7 @@ namespace MrCloak.Light
 
         public void TurnOnLight()
         {
-            Debug.Log("ayoooo");
+            animator.SetBool("startDead", false);
             animator.SetBool("isOn", true);
             isOn = true;
             timer = 0;
