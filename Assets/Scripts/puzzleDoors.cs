@@ -6,12 +6,16 @@ public class puzzleDoors : MonoBehaviour
     public Animator animator;
 
     public bool sidewaysDoor = false;
-    List<GameObject> thingsOpeningDoor = new List<GameObject>();
+    public List<GameObject> thingsOpeningDoor = new List<GameObject>();
 
     public void OpenDoors(GameObject button)
     {
-        thingsOpeningDoor.Add(button);
-        animator.SetBool("Open", true);
+        if (!thingsOpeningDoor.Contains(button))
+        {
+            Debug.Log(button + " opened the door");
+            thingsOpeningDoor.Add(button);
+            animator.SetBool("Open", true);
+        }
     }
 
     public void CloseDoors(GameObject button)

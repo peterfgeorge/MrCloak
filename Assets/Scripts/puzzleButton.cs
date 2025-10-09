@@ -7,7 +7,7 @@ public class puzzleButton : MonoBehaviour
 {
     public List<GameObject> puzzleDoors = new List<GameObject>();
     public List<GameObject> lights = new List<GameObject>();
-    private List<GameObject> collisions = new List<GameObject>();
+    public List<GameObject> collisions = new List<GameObject>();
     public Animator animator;
 
     void Start()
@@ -24,16 +24,20 @@ public class puzzleButton : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log("Collided with: " + collision.gameObject.name);
-        animator.Play("Button Down");
-        collisions.Add(collision.gameObject);
-        // Debug.Log("Button Pressed");
-        foreach (GameObject door in puzzleDoors)
+
+        if (!collisions.Contains(collision.gameObject))
         {
-            door.GetComponent<puzzleDoors>().OpenDoors(gameObject);
-        }
-        foreach (GameObject light in lights)
-        {
-            light.GetComponent<OnOffTorch>().TurnOffLight();
+            animator.Play("Button Down");
+            collisions.Add(collision.gameObject);
+            // Debug.Log("Button Pressed");
+            foreach (GameObject door in puzzleDoors)
+            {
+                door.GetComponent<puzzleDoors>().OpenDoors(gameObject);
+            }
+            foreach (GameObject light in lights)
+            {
+                light.GetComponent<OnOffTorch>().TurnOffLight();
+            }
         }
     }
 
