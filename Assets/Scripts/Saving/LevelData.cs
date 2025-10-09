@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine.Assertions.Must;
 using MrCloak.Light;
+using UnityEngine.Rendering.Universal;
 
 namespace MrCloak.Saving
 {
@@ -28,7 +29,7 @@ namespace MrCloak.Saving
         public List<CheckpointData> checkpoints = new();
 
         [Header("On Off Lights")]
-        public List<CheckpointData> onOffLights = new();
+        public List<OnOffLightData> onOffLights = new();
 
         private TMP_Text moneyText;
 
@@ -68,10 +69,15 @@ namespace MrCloak.Saving
 
             //Lights
             var onOffLightObjects = GameObject.FindObjectsByType<OnOffTorch>(FindObjectsSortMode.None);
-            var onOffLights = new List<OnOffLightData>();
-            foreach (var light in onOffLights)
+            var lights = new List<OnOffLightData>();
+            foreach (var light in onOffLightObjects)
             {
-                
+                Debug.Log("it issss working");
+                lights.Add(new OnOffLightData
+                {
+                    lightName = light.name,
+                    isOn = light.isOn
+                });
             }
 
             // Checkpoints -- There won't be any checkpoints discovered when the player first loads into a level
@@ -87,6 +93,7 @@ namespace MrCloak.Saving
                 tempChestsDiscovered = chests
                     .Select(c => new ChestData(c)) // use a copy constructor or manual clone
                     .ToList(),
+                onOffLights = lights,
                 checkpoints = checkpoints,
                 tempMoney = SaveData.Active.data.currentMoneyAmount
             };
@@ -140,6 +147,21 @@ namespace MrCloak.Saving
                     chestData.opened = true;
                 }
             }
+            var lightObjects = GameObject.FindObjectsByType<OnOffTorch>(FindObjectsSortMode.None);
+            foreach (var light in lightObjects)
+            {
+                var lightData = onOffLights.Find(l => l.lightName == light.name);
+
+                if (lightData != null && light.isOn)
+                {
+                    Debug.Log("this light is on");
+                    lightData.isOn = true;
+                }
+                else
+                {
+                    lightData.isOn = false;
+                }
+            }
         }
 
         public void UpdateLevelOnExit(LevelData currentLevel)
@@ -178,6 +200,17 @@ namespace MrCloak.Saving
                     {
                         chestObject.AlreadyOpened();
                     }
+                }
+            }
+
+            var lightObjects = GameObject.FindObjectsByType<OnOffTorch>(FindObjectsSortMode.None);
+            foreach (var lightData in currentLevel.onOffLights)
+            {
+                var lightObject = lightObjects.FirstOrDefault(l => l.name == lightData.lightName);
+
+                if (lightObject != null && !lightData.isOn)
+                {
+                    lightObject.StartDead();
                 }
             }
 
@@ -256,11 +289,19 @@ namespace MrCloak.Saving
         public string checkpointName;
         public Vector2 position;
     }
-    
+
     [Serializable]
     public class OnOffLightData
     {
         public string lightName;
         public bool isOn;
+
+        // copy constructor
+        public OnOffLightData(OnOffLightData other)
+        {
+            lightName = other.lightName;
+            isOn = other.isOn;
+        }
+        public OnOffLightData() { } // empty constructor if Unity needs it
     }
 }
