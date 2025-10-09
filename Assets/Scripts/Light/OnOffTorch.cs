@@ -23,11 +23,13 @@ namespace MrCloak.Light
         private LightDetection lightDetection;
 
         private Animator animator;
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        void Awake()
         {
             animator = GetComponent<Animator>();
             lightDetection = GetComponent<LightDetection>();
+        }
+        void Start()
+        {
             lightDetection.enabled = true;
 
             // if (!isOn && (torchTrigger == TorchTrigger.Button || torchTrigger == TorchTrigger.TimeAndButton))
@@ -157,17 +159,17 @@ namespace MrCloak.Light
         public void StartDead()
         {
             animator.SetBool("startDead", true);
-                timer = 0;
-                lightDetection.enabled = false;
-                onButton = true;
-                inOnOffState = true;
+            timer = 0;
+            lightDetection.enabled = false;
+            onButton = true;
+            inOnOffState = true;
 
-                animator.Update(0f);
+            animator.Update(0f);
 
-                AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
 
-                animator.Play(stateInfo.fullPathHash, 0, 1f);
-                animator.Update(0f);
+            animator.Play(stateInfo.fullPathHash, 0, 1f);
+            animator.Update(0f);
         }
     }
 }

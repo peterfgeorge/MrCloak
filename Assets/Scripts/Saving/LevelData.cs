@@ -78,6 +78,11 @@ namespace MrCloak.Saving
                     lightName = light.name,
                     isOn = light.isOn
                 });
+
+                if (!light.isOn)
+                {
+                    light.StartDead();
+                }
             }
 
             // Checkpoints -- There won't be any checkpoints discovered when the player first loads into a level
@@ -208,9 +213,10 @@ namespace MrCloak.Saving
             {
                 var lightObject = lightObjects.FirstOrDefault(l => l.name == lightData.lightName);
 
-                if (lightObject != null && !lightData.isOn)
+                if (lightObject != null && !lightObject.isOn)
                 {
                     lightObject.StartDead();
+                    lightData.isOn = false;
                 }
             }
 
@@ -259,6 +265,17 @@ namespace MrCloak.Saving
 
                 var chestTempDataObject = tempChestsDiscovered.FirstOrDefault(c => c.chestName == chestData.chestName);
                 chestTempDataObject.opened = chestData.opened; // updates the tempchests list to the correct opened values from the permanent chests list
+
+                var lightObjects = GameObject.FindObjectsByType<OnOffTorch>(FindObjectsSortMode.None);
+                foreach (var lightData in currentLevel.onOffLights)
+                {
+                    var lightObject = lightObjects.FirstOrDefault(l => l.name == lightData.lightName);
+
+                    if (lightObject != null && !lightData.isOn)
+                    {
+                        lightObject.StartDead();
+                    }
+                }
             }
 
             tempMoney = SaveData.Active.data.currentMoneyAmount;

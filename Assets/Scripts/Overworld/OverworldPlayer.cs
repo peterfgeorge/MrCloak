@@ -79,18 +79,20 @@ namespace MrCloak.Overworld
             yield return new WaitForSeconds(0.5f);
             zoomedCamera.Follow = _node.transform;
             zoomedCamera.Prioritize();
-            //TransitionController.levelName = _node.node.title;
-            //Debug.Log("Node name: " + _node.node.path);
-            //string levelName = GetLastPathSegment(_node.node.path);
-            //Debug.Log("Level Name: " + levelName);
-            //var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelName);
-            //if(currentLevel != null)
-            //    currentLevel.UpdateOnLevelEntry(currentLevel);
-            //TransitionController.LoadWithTransition(gameObject.scene, _node.node.path, "Overworld Transition").DontAwait();
-            SaveData.Active.data.lastVisitedNode        = _node.node.id;
+            SaveData.Active.data.lastVisitedNode = _node.node.id;
             SaveData.Active.data.playCount.TryAdd(_node.node.id, 0);
             SaveData.Active.data.playCount[_node.node.id]++;
-            TransitionController.levelName              = _node.node.title;
+            TransitionController.levelName = _node.node.title;
+
+            // Clears lever to its original state on load - INTENDED
+            Debug.Log("Node name: " + _node.node.title); 
+            string levelName = GetLastPathSegment(_node.node.scene.Path);
+            Debug.Log("Level Name: " + levelName);
+            var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelName);
+            if(currentLevel != null)
+               currentLevel.UpdateOnLevelEntry(currentLevel);
+
+
             TransitionController.LoadWithTransition(gameObject.scene, _node.node.scene.Path, "Overworld Transition").DontAwait();
         }
 
@@ -136,12 +138,17 @@ namespace MrCloak.Overworld
         
         public static string GetLastPathSegment(string path)
         {
-            if (string.IsNullOrEmpty(path)) return path;
+            if (string.IsNullOrEmpty(path)) 
+                return path;
 
             int lastSlash = path.LastIndexOf('/');
-            if (lastSlash < 0) return path; // no slash found, return whole string
+            string lastSegment = (lastSlash < 0) ? path : path.Substring(lastSlash + 1);
 
-            return path.Substring(lastSlash + 1);
+            // Remove the ".unity" extension if it exists
+            if (lastSegment.EndsWith(".unity", System.StringComparison.OrdinalIgnoreCase))
+                lastSegment = lastSegment.Substring(0, lastSegment.Length - 6);
+
+            return lastSegment;
         }
     }
 }
