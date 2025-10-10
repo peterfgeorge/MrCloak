@@ -88,15 +88,26 @@ public class Coin : MonoBehaviour
         }
         else
         {
-            // Accelerate toward UI
-            Vector2 dir = ((Vector2)uiWorldPos - (Vector2)transform.position).normalized;
-            velocity += dir * homingAcceleration * Time.deltaTime;
-            velocity = Vector2.ClampMagnitude(velocity, maxHomingSpeed);
+            Vector2 targetPos = uiWorldPos;
+
+            // Compute direction toward the target
+            Vector2 dir = (targetPos - (Vector2)transform.position).normalized;
+
+            // Optional: scale acceleration by distance to reduce overshoot (tweakable)
+            float distance = Vector2.Distance(transform.position, targetPos);
+            Vector2 desiredVelocity = dir * maxHomingSpeed;
+
+            // Smoothly adjust velocity toward desiredVelocity
+            float homingStrength = 10f; // higher = more aggressive following
+            velocity = Vector2.Lerp(velocity, desiredVelocity, homingStrength * Time.deltaTime);
+
+            // Move
             transform.position += (Vector3)(velocity * Time.deltaTime);
 
-            // Collect
-            if (Vector2.Distance(transform.position, uiWorldPos) < collectDistance)
+            // Collect if close
+            if (distance < collectDistance)
                 Collect();
+
         }
     }
 
