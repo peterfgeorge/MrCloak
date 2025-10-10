@@ -12,7 +12,7 @@ namespace MrCloak.Light
         private PlayerController player;
         private GameObject lightSource;
         private GameObject parentGameObject;
-        private bool hasLineOfSight = false;
+        public bool hasLineOfSight = false;
         public float lightRadius = 1f;
         private Light2D light2D;
         public LayerMask targetLayer;
@@ -36,6 +36,50 @@ namespace MrCloak.Light
             if (gameObject.name.Contains("Lighthouse"))
                 lightSourceType = LightSourceType.Lighthouse;
             light2D ??= GetComponentInChildren<Light2D>();
+        }
+        private void OnDisable()
+        {
+            // Reset line-of-sight tracking
+            if (hadLineOfSight)
+            {
+                player.OnLightExit(this); // notify player that the light is gone
+                hadLineOfSight = false;
+            }
+
+            inRadius = false; // reset radius check
+            hasLineOfSight = false;
+        }
+
+        private void OnEnable()
+        {
+            hadLineOfSight = false;
+            hasLineOfSight = false;
+            inRadius = false;
+
+            light2D ??= GetComponentInChildren<Light2D>();
+            lightPosition = light2D.transform.position;
+            lightDirection = light2D.transform.up;
+
+            // Check if the player is currently inside the trigger
+            Collider2D myCollider = GetComponent<Collider2D>();
+            if (myCollider != null)
+            {
+                ContactFilter2D filter = new ContactFilter2D();
+                filter.SetLayerMask(targetLayer);
+                filter.useTriggers = true;
+
+                Collider2D[] results = new Collider2D[5];
+                int count = myCollider.Overlap(filter, results);
+
+                for (int i = 0; i < count; i++)
+                {
+                    if (results[i].CompareTag("Player"))
+                    {
+                        inRadius = true;
+                        break;
+                    }
+                }
+            }
         }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
