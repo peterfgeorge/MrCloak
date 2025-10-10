@@ -86,7 +86,7 @@ namespace MrCloak.Player
             {
                 pushingBox = false;
                 onRelease?.Invoke();
-                ShowPrompt();
+                HidePrompt();
             }
             else if (Keyboard.current.eKey.wasReleasedThisFrame && !(objectType.Equals(ObjectType.Dialogue) || objectType.Equals(ObjectType.PushBox)) && isPlayerInRange)
             {

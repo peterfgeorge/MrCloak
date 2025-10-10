@@ -33,7 +33,7 @@ public class PushBox : MonoBehaviour
     {
         if (isPushing)
         {
-            if (player.GetComponent<Rigidbody2D>().linearVelocity == Vector2.zero)
+            if (playerRb.linearVelocity.magnitude < 0.2f)
             {
                 playerAnimator.speed = 0;
             }
@@ -44,11 +44,11 @@ public class PushBox : MonoBehaviour
             if (playerController.currentState == PlayerController.MovementState.PushUp)
             {
                 Debug.Log("Pushing Up");
-                if (playerRb.linearVelocityY < 0)
+                if (playerRb.linearVelocityY < -.2f)
                 {
                     playerAnimator.SetBool("IsPulling", true);
                 }
-                else
+                else if (playerRb.linearVelocityY < .2f)
                 {
                     playerAnimator.SetBool("IsPulling", false);
                 }
@@ -56,11 +56,11 @@ public class PushBox : MonoBehaviour
             else if (playerController.currentState == PlayerController.MovementState.PushRight)
             {
                 Debug.Log("Pushing Right");
-                if (playerRb.linearVelocityX < 0)
+                if (playerRb.linearVelocityX < -.2f)
                 {
                     playerAnimator.SetBool("IsPulling", true);
                 }
-                else
+                else if (playerRb.linearVelocityX < .2f)
                 {
                     playerAnimator.SetBool("IsPulling", false);
                 }
@@ -68,11 +68,11 @@ public class PushBox : MonoBehaviour
             else if(playerController.currentState == PlayerController.MovementState.PushLeft)
             {
                 Debug.Log("Pushing Left");
-                if (playerRb.linearVelocityX > 0)
+                if (playerRb.linearVelocityX > .2f)
                 {
                     playerAnimator.SetBool("IsPulling", true);
                 }
-                else
+                else if (playerRb.linearVelocityX > -.2f)
                 {
                     playerAnimator.SetBool("IsPulling", false);
                 }
