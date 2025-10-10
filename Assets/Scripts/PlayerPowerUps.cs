@@ -12,6 +12,8 @@ public class PlayerPowerUps : MonoBehaviour
     private GameObject player;
     private PlayerController playerController;
     public GameObject currentHole;
+    public PowerUpUI powerUpUI;
+
     void Start()
     {
         powerUpType = PowerUpType.None;
@@ -19,6 +21,7 @@ public class PlayerPowerUps : MonoBehaviour
         player = transform.parent.gameObject;
         playerController = player.GetComponent<PlayerController>();
         powerUpType = SaveData.Active.data.currentPowerUp;
+        powerUpUI = GameObject.Find("Gameplay Group/PowerUp").GetComponent<PowerUpUI>();
     }
 
     void Update()
@@ -30,13 +33,17 @@ public class PlayerPowerUps : MonoBehaviour
                 Debug.Log("Blowhorn activated!");
                 animator.Play("PlayerBlowhorn");
                 playerController.CantMove();
+                powerUpUI.cooldownAmount = 4f;
             }
             else if (powerUpType == PowerUpType.Invisibility)
             {
                 Debug.Log("Invisibility Cloak activated!");
+                powerUpUI.cooldownAmount = 5f;
                 InvisibilityCloak();
             }
             actionInProgress = true;
+            powerUpUI.EmptyImage();
+            powerUpUI.StartCooldownFillImage();
         }
     }
 

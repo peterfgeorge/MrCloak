@@ -76,6 +76,7 @@ namespace MrCloak.Player
             PushDown
         }
         public MovementState currentState = MovementState.Regular;
+        public PowerUpUI rollUI;
 
         void Start()
         {
@@ -85,6 +86,9 @@ namespace MrCloak.Player
             animator = playerSprite.GetComponent<Animator>();
             previousMoveSpeed = moveSpeed;
             previousRollSpeed = rollSpeed;
+
+            rollUI = GameObject.Find("Gameplay Group/Roll").GetComponent<PowerUpUI>();
+            rollUI.cooldownAmount = rollCooldown/2;
 
             LevelData.RegisterIfNeeded(gameObject.scene, SaveData.Active.data); // this should probably be moved to a game manager script
             Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
@@ -243,6 +247,7 @@ namespace MrCloak.Player
                 animator.SetBool("IsRolling", true);
                 if (rollUseFeedback)
                     rollUseFeedback.PlayFeedbacks();
+                rollUI.EmptyImage();
             }
         }
 
@@ -251,6 +256,7 @@ namespace MrCloak.Player
             isRolling = false;
             animator.SetBool("IsRolling", false);
             rollCooldown = 0;
+            rollUI.StartCooldownFillImage();
         }
 
         void OnCollisionEnter2D(Collision2D collision)
