@@ -253,10 +253,10 @@ public partial class FullScreenPassRendererFeature : ScriptableRendererFeature
                 passData.material = m_Material;
                 passData.passIndex = m_PassIndex;
 
-                passData.inputTexture = source;
-
-                if(passData.inputTexture.IsValid())
-                    builder.UseTexture(passData.inputTexture, AccessFlags.Read);
+                // passData.inputTexture = source;
+                //
+                // if(passData.inputTexture.IsValid())
+                //     builder.UseTexture(passData.inputTexture, AccessFlags.Read);
 
                 bool needsColor = (input & ScriptableRenderPassInput.Color) != ScriptableRenderPassInput.None;
                 bool needsDepth = (input & ScriptableRenderPassInput.Depth) != ScriptableRenderPassInput.None;

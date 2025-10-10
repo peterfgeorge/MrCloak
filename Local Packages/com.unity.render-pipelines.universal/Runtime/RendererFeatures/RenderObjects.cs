@@ -69,6 +69,8 @@ namespace UnityEngine.Rendering.Universal
             /// </summary>
             public int overrideShaderPassIndex = 0;
 
+            public bool fetchActiveColor = false;
+
             /// <summary>
             /// Options to select which type of override mode should be used.
             /// </summary>
@@ -202,7 +204,7 @@ namespace UnityEngine.Rendering.Universal
                 settings.Event = RenderPassEvent.BeforeRenderingPrePasses;
 
             renderObjectsPass = new RenderObjectsPass(settings.passTag, settings.Event, filter.PassNames,
-                filter.RenderQueueType, filter.LayerMask, settings.cameraSettings);
+                filter.RenderQueueType, filter.LayerMask, settings.cameraSettings, settings.fetchActiveColor);
 
             switch (settings.overrideMode)
             {

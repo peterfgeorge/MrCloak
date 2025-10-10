@@ -71,6 +71,7 @@ namespace UnityEditor.Experimental.Rendering.Universal
         // Serialized Properties
         private SerializedProperty m_Callback;
         private SerializedProperty m_PassTag;
+        private SerializedProperty m_FetchActiveColor;
         //Filter props
         private SerializedProperty m_FilterSettings;
         private SerializedProperty m_RenderQueue;
@@ -120,8 +121,9 @@ namespace UnityEditor.Experimental.Rendering.Universal
             m_RenderFoldout = new HeaderBool($"{key}.RenderFoldout");
 
 
-            m_Callback = property.FindPropertyRelative("Event");
-            m_PassTag = property.FindPropertyRelative("passTag");
+            m_Callback         = property.FindPropertyRelative("Event");
+            m_PassTag          = property.FindPropertyRelative("passTag");
+            m_FetchActiveColor = property.FindPropertyRelative("fetchActiveColor");
 
             //Filter props
             m_FilterSettings = property.FindPropertyRelative("filterSettings");
@@ -179,6 +181,9 @@ namespace UnityEditor.Experimental.Rendering.Universal
                 m_Callback.intValue = selectedValue;
             rect.y += Styles.defaultLineSpace;
 
+            EditorGUI.PropertyField(rect, m_FetchActiveColor);
+            rect.y += Styles.defaultLineSpace;
+            
             DoFilters(ref rect);
 
             m_RenderFoldout.value = EditorGUI.Foldout(rect, m_RenderFoldout.value, Styles.renderHeader, true);

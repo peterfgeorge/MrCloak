@@ -85,6 +85,7 @@ namespace UnityEngine.Rendering.Universal
         }
 
         RenderStateBlock m_RenderStateBlock;
+        private bool     m_FetchActiveColor;
 
         /// <summary>
         /// The constructor for render objects pass.
@@ -95,19 +96,19 @@ namespace UnityEngine.Rendering.Universal
         /// <param name="renderQueueType">The queue type for the objects to render.</param>
         /// <param name="layerMask">The layer mask to use for creating filtering settings that control what objects get rendered.</param>
         /// <param name="cameraSettings">The settings for custom cameras values.</param>
-        public RenderObjectsPass(string profilerTag, RenderPassEvent renderPassEvent, string[] shaderTags, RenderQueueType renderQueueType, int layerMask, RenderObjects.CustomCameraSettings cameraSettings)            
+        public RenderObjectsPass(string profilerTag, RenderPassEvent renderPassEvent, string[] shaderTags, RenderQueueType renderQueueType, int layerMask, RenderObjects.CustomCameraSettings cameraSettings, bool fetchActiveColor)            
         {
             profilingSampler = new ProfilingSampler(profilerTag);
-            Init(renderPassEvent, shaderTags, renderQueueType, layerMask, cameraSettings);
+            Init(renderPassEvent, shaderTags, renderQueueType, layerMask, cameraSettings, fetchActiveColor);
         }
 
-        internal RenderObjectsPass(URPProfileId profileId, RenderPassEvent renderPassEvent, string[] shaderTags, RenderQueueType renderQueueType, int layerMask, RenderObjects.CustomCameraSettings cameraSettings)
+        internal RenderObjectsPass(URPProfileId profileId, RenderPassEvent renderPassEvent, string[] shaderTags, RenderQueueType renderQueueType, int layerMask, RenderObjects.CustomCameraSettings cameraSettings, bool fetchActiveColor = false)
         {
             profilingSampler = ProfilingSampler.Get(profileId);
-            Init(renderPassEvent, shaderTags, renderQueueType, layerMask, cameraSettings);
+            Init(renderPassEvent, shaderTags, renderQueueType, layerMask, cameraSettings, fetchActiveColor);
         }
 
-        internal void Init(RenderPassEvent renderPassEvent, string[] shaderTags, RenderQueueType renderQueueType, int layerMask, RenderObjects.CustomCameraSettings cameraSettings)
+        internal void Init(RenderPassEvent renderPassEvent, string[] shaderTags, RenderQueueType renderQueueType, int layerMask, RenderObjects.CustomCameraSettings cameraSettings, bool fetchActiveColor)
         {
             m_PassData = new PassData();
 
@@ -121,7 +122,8 @@ namespace UnityEngine.Rendering.Universal
                 ? RenderQueueRange.transparent
                 : RenderQueueRange.opaque;
             m_FilteringSettings = new FilteringSettings(renderQueueRange, layerMask);
-
+            m_FetchActiveColor  = true; //todo revert to fetchActiveColor
+            
             if (shaderTags != null && shaderTags.Length > 0)
             {
                 foreach (var tag in shaderTags)
@@ -213,7 +215,8 @@ namespace UnityEngine.Rendering.Universal
             internal UniversalCameraData cameraData;
 
             // Required for code sharing purpose between RG and non-RG.
-            internal RendererList rendererList;
+            internal RendererList  rendererList;
+            public   TextureHandle inputTexture;
         }
 
         private void InitPassData(UniversalCameraData cameraData, ref PassData passData)
@@ -264,25 +267,71 @@ namespace UnityEngine.Rendering.Universal
             }
         }
 
+        private class CopyPassData
+        {
+            internal TextureHandle inputTexture;
+        }
+        private static void ExecuteCopyColorPass(RasterCommandBuffer cmd, RTHandle sourceTexture)
+        {
+            Blitter.BlitTexture(cmd, sourceTexture, new Vector4(1, 1, 0, 0), 0.0f, false);
+        }
+        
         /// <inheritdoc />
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
         {
-            UniversalCameraData cameraData = frameData.Get<UniversalCameraData>();
+            UniversalResourceData  resourcesData  = frameData.Get<UniversalResourceData>();
+            UniversalCameraData    cameraData    = frameData.Get<UniversalCameraData>();
             UniversalRenderingData renderingData = frameData.Get<UniversalRenderingData>();
-            UniversalLightData lightData = frameData.Get<UniversalLightData>();
+            UniversalLightData     lightData     = frameData.Get<UniversalLightData>();
 
+            TextureHandle source, destination;
+            
+            if (m_FetchActiveColor)
+            {
+                var targetDesc = renderGraph.GetTextureDesc(resourcesData.cameraColor);
+                targetDesc.name        = "_CameraColorFullScreenPass";
+                targetDesc.clearBuffer = false;
+
+                source      = resourcesData.activeColorTexture;
+                destination = renderGraph.CreateTexture(targetDesc);
+                
+                using (var builder = renderGraph.AddRasterRenderPass<CopyPassData>("Copy Color Full Screen", out var passData, profilingSampler))
+                {
+                    passData.inputTexture = source;
+                    builder.UseTexture(passData.inputTexture, AccessFlags.Read);
+
+                    builder.SetRenderAttachment(destination, 0, AccessFlags.Write);
+
+                    builder.SetRenderFunc((CopyPassData data, RasterGraphContext rgContext) =>
+                    {
+                        ExecuteCopyColorPass(rgContext.cmd, data.inputTexture);
+                    });
+                }
+
+                //Swap for next pass;
+                source = destination;                
+            }
+            else
+            {
+                source = TextureHandle.nullHandle;
+            }
+            
             using (var builder = renderGraph.AddRasterRenderPass<PassData>(passName, out var passData, profilingSampler))
             {
-                UniversalResourceData resourceData = frameData.Get<UniversalResourceData>();
 
                 InitPassData(cameraData, ref passData);
 
-                passData.color = resourceData.activeColorTexture;
-                builder.SetRenderAttachment(resourceData.activeColorTexture, 0, AccessFlags.Write);
-                builder.SetRenderAttachmentDepth(resourceData.activeDepthTexture, AccessFlags.Write);
+                passData.color = resourcesData.activeColorTexture;
+                builder.SetRenderAttachment(resourcesData.activeColorTexture, 0, AccessFlags.Write);
+                builder.SetRenderAttachmentDepth(resourcesData.activeDepthTexture, AccessFlags.Write);
+                
+                passData.inputTexture = source;
 
-                TextureHandle mainShadowsTexture = resourceData.mainShadowsTexture;
-                TextureHandle additionalShadowsTexture = resourceData.additionalShadowsTexture;
+                // if(passData.inputTexture.IsValid())
+                    builder.UseTexture(passData.inputTexture, AccessFlags.Read);
+                    
+                TextureHandle mainShadowsTexture = resourcesData.mainShadowsTexture;
+                TextureHandle additionalShadowsTexture = resourcesData.additionalShadowsTexture;
 
                 if (mainShadowsTexture.IsValid())
                     builder.UseTexture(mainShadowsTexture, AccessFlags.Read);
@@ -290,7 +339,7 @@ namespace UnityEngine.Rendering.Universal
                 if (additionalShadowsTexture.IsValid())
                     builder.UseTexture(additionalShadowsTexture, AccessFlags.Read);
 
-                TextureHandle[] dBufferHandles = resourceData.dBuffer;
+                TextureHandle[] dBufferHandles = resourcesData.dBuffer;
                 for (int i = 0; i < dBufferHandles.Length; ++i)
                 {
                     TextureHandle dBuffer = dBufferHandles[i];
@@ -298,10 +347,10 @@ namespace UnityEngine.Rendering.Universal
                         builder.UseTexture(dBuffer, AccessFlags.Read);
                 }
 
-                TextureHandle ssaoTexture = resourceData.ssaoTexture;
+                TextureHandle ssaoTexture = resourcesData.ssaoTexture;
                 if (ssaoTexture.IsValid())
                     builder.UseTexture(ssaoTexture, AccessFlags.Read);
-
+                
                 InitRendererLists(renderingData, lightData, ref passData, default(ScriptableRenderContext), renderGraph, true);
                 var activeDebugHandler = GetActiveDebugHandler(passData.cameraData);
                 if (activeDebugHandler != null)
