@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine.Assertions.Must;
 using MrCloak.Light;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 
 namespace MrCloak.Saving
 {
@@ -15,6 +16,7 @@ namespace MrCloak.Saving
     {
         [Header("Level Info")]
         public string levelName;
+        public bool freshEntry = true;
 
         public int tempMoney = SaveData.Active.data.currentMoneyAmount;
 
@@ -30,6 +32,10 @@ namespace MrCloak.Saving
 
         [Header("On Off Lights")]
         public List<OnOffLightData> onOffLights = new();
+        [Header("Puzzle Data")]
+        public List<PuzzleDoorData> puzzleDoors = new();
+        [Header("On Off Lights")]
+        public List<PuzzleBoxData> puzzleBoxes = new();
 
         private TMP_Text moneyText;
 
@@ -84,6 +90,30 @@ namespace MrCloak.Saving
                     light.StartDead();
                 }
             }
+            //Boxes
+            var puzzleBoxObjects = GameObject.FindObjectsByType<PushBox>(FindObjectsSortMode.None);
+            var boxes = new List<PuzzleBoxData>();
+            foreach (var box in puzzleBoxObjects)
+            {
+                Debug.Log("it issss working");
+                boxes.Add(new PuzzleBoxData
+                {
+                    boxName = box.name,
+                    position = box.gameObject.transform.position
+                });
+            }
+            //Doors
+            var puzzleDoorObjects = GameObject.FindObjectsByType<puzzleDoors>(FindObjectsSortMode.None);
+            var doors = new List<PuzzleDoorData>();
+            foreach (var door in puzzleDoorObjects)
+            {
+                Debug.Log("it issss working");
+                doors.Add(new PuzzleDoorData
+                {
+                    doorName = door.name,
+                    isOpen = false
+                });
+            }
 
             // Checkpoints -- There won't be any checkpoints discovered when the player first loads into a level
             var checkpoints = new List<CheckpointData>();
@@ -100,6 +130,8 @@ namespace MrCloak.Saving
                     .ToList(),
                 onOffLights = lights,
                 checkpoints = checkpoints,
+                puzzleDoors = doors,
+                puzzleBoxes = boxes,
                 tempMoney = SaveData.Active.data.currentMoneyAmount
             };
 
@@ -127,7 +159,7 @@ namespace MrCloak.Saving
                 // Add in method if its the first checkpoint to be put in the list, reveal the home hole
             }
 
-            UpdateChestsOnSave(currentLevel);
+            UpdateOnSave(currentLevel);
 
             // Update money text
             GameObject gameSystems = GameObject.Find("Game Systems");
@@ -139,7 +171,7 @@ namespace MrCloak.Saving
             SaveSystem.instance.Save(false);
         }
 
-        public void UpdateChestsOnSave(LevelData currentLevel)
+        public void UpdateOnSave(LevelData currentLevel)
         {
             var chestObjects = GameObject.FindObjectsByType<Chest>(FindObjectsSortMode.None);
             foreach (var chest in chestObjects)
@@ -165,6 +197,28 @@ namespace MrCloak.Saving
                 else
                 {
                     lightData.isOn = false;
+                }
+            }
+            var puzzleBoxObjects = GameObject.FindObjectsByType<PushBox>(FindObjectsSortMode.None);
+            foreach (var box in puzzleBoxObjects)
+            {
+                var boxData = puzzleBoxes.Find(l => l.boxName == box.name);
+
+                if (boxData != null)
+                {
+                    Debug.Log("this light is on");
+                    boxData.position = box.gameObject.transform.position;
+                }
+            }
+            var puzzleDoorObjects = GameObject.FindObjectsByType<puzzleDoors>(FindObjectsSortMode.None);
+            foreach (var door in puzzleDoorObjects)
+            {
+                var doorData = puzzleDoors.Find(l => l.doorName == door.name);
+
+                if (doorData != null)
+                {
+                    Debug.Log("this light is on");
+                    doorData.isOpen = door.animator.GetBool("Open");
                 }
             }
         }
@@ -220,6 +274,29 @@ namespace MrCloak.Saving
                 }
             }
 
+            var boxObjects = GameObject.FindObjectsByType<PushBox>(FindObjectsSortMode.None);
+            foreach (var boxData in currentLevel.puzzleBoxes)
+            {
+                var boxObject = boxObjects.FirstOrDefault(l => l.name == boxData.boxName);
+
+                if (boxObject != null)
+                {
+                    boxObject.transform.position = boxData.position;
+                }
+            }
+
+            var doorObjects = GameObject.FindObjectsByType<puzzleDoors>(FindObjectsSortMode.None);
+            foreach (var doorData in currentLevel.puzzleDoors)
+            {
+                var doorObject = doorObjects.FirstOrDefault(l => l.name == doorData.doorName);
+
+                if (doorObject != null && doorData.isOpen)
+                {
+                    Debug.Log("on level load");
+                    doorObject.animator.SetBool("StartOpen", true);
+                }
+            }
+
             if (currentLevel.checkpoints.Count > 0)
             {
                 var lastCheckpoint = currentLevel.checkpoints[currentLevel.checkpoints.Count - 1];
@@ -246,6 +323,7 @@ namespace MrCloak.Saving
                 Debug.Log("Level doesn't exist yet");
                 return;
             }
+            currentLevel.freshEntry = false;
             var chestObjects = GameObject.FindObjectsByType<Chest>(FindObjectsSortMode.None); // updates chests in level to be opened if they were on a previous completed run of the level
 
             foreach (var chestData in currentLevel.chestsDiscovered)
@@ -265,18 +343,48 @@ namespace MrCloak.Saving
 
                 var chestTempDataObject = tempChestsDiscovered.FirstOrDefault(c => c.chestName == chestData.chestName);
                 chestTempDataObject.opened = chestData.opened; // updates the tempchests list to the correct opened values from the permanent chests list
+            }
+            var lightObjects = GameObject.FindObjectsByType<OnOffTorch>(FindObjectsSortMode.None);
+            foreach (var lightData in currentLevel.onOffLights)
+            {
+                var lightObject = lightObjects.FirstOrDefault(l => l.name == lightData.lightName);
 
-                var lightObjects = GameObject.FindObjectsByType<OnOffTorch>(FindObjectsSortMode.None);
-                foreach (var lightData in currentLevel.onOffLights)
+                if (lightObject != null && !lightData.isOn)
                 {
-                    var lightObject = lightObjects.FirstOrDefault(l => l.name == lightData.lightName);
-
-                    if (lightObject != null && !lightData.isOn)
-                    {
-                        lightObject.StartDead();
-                    }
+                    lightObject.StartDead();
                 }
             }
+            var boxObjects = GameObject.FindObjectsByType<PushBox>(FindObjectsSortMode.None);
+            foreach (var boxData in currentLevel.puzzleBoxes)
+            {
+                var boxObject = boxObjects.FirstOrDefault(l => l.name == boxData.boxName);
+                Debug.Log("Box Name " + boxObjects.FirstOrDefault(l => l.name == boxData.boxName));
+
+                if (boxObject != null)
+                {
+                    //boxData.position = boxObject.transform.position;
+                }
+            }
+
+            var doorObjects = GameObject.FindObjectsByType<puzzleDoors>(FindObjectsSortMode.None);
+            foreach (var doorData in currentLevel.puzzleDoors)
+            {
+                var doorObject = doorObjects.FirstOrDefault(l => l.name == doorData.doorName);
+
+                if (doorObject != null && doorObject.animator.GetBool("Open"))
+                {
+                    doorData.isOpen = true;
+                    Debug.Log("on level entry");
+                }
+                else
+                {
+                    doorData.isOpen = false;
+                }
+            }
+
+            Debug.Log($"Lights found: {lightObjects.Length}");
+            Debug.Log($"Doors found: {doorObjects.Length}");
+            Debug.Log($"Boxes found: {boxObjects.Length}");
 
             tempMoney = SaveData.Active.data.currentMoneyAmount;
             currentLevel.checkpoints = new(); // clear checkpoints list
@@ -320,5 +428,33 @@ namespace MrCloak.Saving
             isOn = other.isOn;
         }
         public OnOffLightData() { } // empty constructor if Unity needs it
+    }
+    [Serializable]
+    public class PuzzleDoorData
+    {
+        public string doorName;
+        public bool isOpen;
+
+        // copy constructor
+        public PuzzleDoorData(PuzzleDoorData other)
+        {
+            doorName = other.doorName;
+            isOpen = other.isOpen;
+        }
+        public PuzzleDoorData() { } // empty constructor if Unity needs it
+    }
+    [Serializable]
+    public class PuzzleBoxData
+    {
+        public string boxName;
+        public Vector2 position;
+
+        // copy constructor
+        public PuzzleBoxData(PuzzleBoxData other)
+        {
+            boxName = other.boxName;
+            position = other.position;
+        }
+        public PuzzleBoxData() { } // empty constructor if Unity needs it
     }
 }

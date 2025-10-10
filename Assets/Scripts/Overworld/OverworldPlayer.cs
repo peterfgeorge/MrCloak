@@ -90,7 +90,7 @@ namespace MrCloak.Overworld
             Debug.Log("Level Name: " + levelName);
             var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelName);
             if(currentLevel != null)
-               currentLevel.UpdateOnLevelEntry(currentLevel);
+               currentLevel.freshEntry = true;
 
 
             TransitionController.LoadWithTransition(gameObject.scene, _node.node.scene.Path, "Overworld Transition").DontAwait();

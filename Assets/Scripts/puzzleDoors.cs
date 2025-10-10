@@ -7,6 +7,10 @@ public class puzzleDoors : MonoBehaviour
 
     public bool sidewaysDoor = false;
     public List<GameObject> thingsOpeningDoor = new List<GameObject>();
+    public void Awake()
+    {
+        Debug.Log($"PushBox Awake: {gameObject.name}");
+    }
 
     public void OpenDoors(GameObject button)
     {
@@ -25,6 +29,7 @@ public class puzzleDoors : MonoBehaviour
         if (thingsOpeningDoor.Count == 0)
         {
             animator.SetBool("Open", false);
+            animator.SetBool("StartOpen", false);
         }
     }
 
@@ -37,6 +42,7 @@ public class puzzleDoors : MonoBehaviour
         else
         {
             animator.SetBool("Open", false);
+            animator.SetBool("StartOpen", false);
         }
     }
 }

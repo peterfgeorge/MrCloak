@@ -14,7 +14,6 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using System.Linq;
 
 namespace MrCloak.Elements
 {

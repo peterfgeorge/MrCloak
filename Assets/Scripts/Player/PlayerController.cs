@@ -90,7 +90,9 @@ namespace MrCloak.Player
                 .Select(i => SceneManager.GetSceneAt(i))
                 .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
             var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
-            if (currentLevel != null)
+            if (currentLevel != null && currentLevel.freshEntry)
+                currentLevel.UpdateOnLevelEntry(currentLevel);
+            else if (currentLevel != null)
                 currentLevel.UpdateOnLevelLoad(gameObject, currentLevel); // updates chests and player location to be correct if players gotten a checkpoint
         }
 

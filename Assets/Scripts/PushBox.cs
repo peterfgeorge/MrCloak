@@ -15,6 +15,10 @@ public class PushBox : MonoBehaviour
     private bool isPushing = false;
     private FixedJoint2D playerJoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        Debug.Log($"PushBox Awake: {gameObject.name}");
+    }
     void Start()
     {
         player = GameObject.Find("Player");
