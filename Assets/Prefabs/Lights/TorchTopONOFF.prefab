@@ -234,10 +234,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b84649b90e61046a3f572946ead242, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  hasLineOfSight: 0
   lightRadius: 1
   targetLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 32896
   angleType: 1
   lightSourceType: 0
 --- !u!114 &5984590011443030498
@@ -252,9 +253,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8704a040a5bbbea4dbabf580da95dfa0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  torchTrigger: 0
   initDelay: 0
   onDuration: 5
   offDuration: 2.5
+  isOn: 1
 --- !u!4 &4716035569253412420 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2706478921594210145, guid: 8f829335fc666f84cbe6bebf298c1c2d, type: 3}
