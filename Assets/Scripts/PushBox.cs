@@ -17,7 +17,7 @@ public class PushBox : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        Debug.Log($"PushBox Awake: {gameObject.name}");
+        // Debug.Log($"PushBox Awake: {gameObject.name}");
     }
     void Start()
     {

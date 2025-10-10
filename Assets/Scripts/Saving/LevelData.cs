@@ -56,7 +56,7 @@ namespace MrCloak.Saving
             // Already tracked?
             if (saveData.levels.Exists(l => l.levelName == sceneName))
             {
-                Debug.Log("Level already exists");
+                // Debug.Log("Level already exists");
                 return;
             }
 
@@ -80,7 +80,7 @@ namespace MrCloak.Saving
             var lights = new List<OnOffLightData>();
             foreach (var light in onOffLightObjects)
             {
-                Debug.Log("it issss working");
+                // Debug.Log("it issss working");
                 lights.Add(new OnOffLightData
                 {
                     lightName = light.name,
@@ -97,7 +97,7 @@ namespace MrCloak.Saving
             var boxes = new List<PuzzleBoxData>();
             foreach (var box in puzzleBoxObjects)
             {
-                Debug.Log("it issss working");
+                // Debug.Log("it issss working");
                 boxes.Add(new PuzzleBoxData
                 {
                     boxName = box.name,
@@ -109,7 +109,7 @@ namespace MrCloak.Saving
             var doors = new List<PuzzleDoorData>();
             foreach (var door in puzzleDoorObjects)
             {
-                Debug.Log("it issss working");
+                // Debug.Log("it issss working");
                 doors.Add(new PuzzleDoorData
                 {
                     doorName = door.name,
@@ -143,11 +143,11 @@ namespace MrCloak.Saving
 
         public void AddCheckpoint(CheckpointHole checkpoint, LevelData currentLevel)
         {
-            Debug.Log("adding checkpoint");
+            // Debug.Log("adding checkpoint");
 
             if (currentLevel == null)
             {
-                Debug.LogWarning("No LevelData found for current scene!");
+                // Debug.LogWarning("No LevelData found for current scene!");
                 return;
             }
 
@@ -182,7 +182,7 @@ namespace MrCloak.Saving
 
                 if (chestData != null && chest.opened)
                 {
-                    Debug.Log("this chest has been opened");
+                    // Debug.Log("this chest has been opened");
                     chestData.opened = true;
                 }
             }
@@ -193,7 +193,7 @@ namespace MrCloak.Saving
 
                 if (lightData != null && light.isOn)
                 {
-                    Debug.Log("this light is on");
+                    // Debug.Log("this light is on");
                     lightData.isOn = true;
                 }
                 else
@@ -208,7 +208,7 @@ namespace MrCloak.Saving
 
                 if (boxData != null)
                 {
-                    Debug.Log("this light is on");
+                    // Debug.Log("this light is on");
                     boxData.position = box.gameObject.transform.position;
                 }
             }
@@ -219,7 +219,7 @@ namespace MrCloak.Saving
 
                 if (doorData != null)
                 {
-                    Debug.Log("this light is on");
+                    // Debug.Log("this light is on");
                     doorData.isOpen = door.animator.GetBool("Open");
                 }
             }
@@ -241,7 +241,7 @@ namespace MrCloak.Saving
 
                 if (chestData != null && chest.opened)
                 {
-                    Debug.Log("this chest has been opened");
+                    // Debug.Log("this chest has been opened");
                     chestTempData.opened = true;
                     chestData.opened = true;
                 }
@@ -300,7 +300,7 @@ namespace MrCloak.Saving
 
                 if (doorObject != null && doorData.isOpen)
                 {
-                    Debug.Log("on level load");
+                    // Debug.Log("on level load");
                     doorObject.animator.SetBool("StartOpen", true);
                 }
             }
@@ -309,7 +309,7 @@ namespace MrCloak.Saving
             {
                 var lastCheckpoint = currentLevel.checkpoints[currentLevel.checkpoints.Count - 1];
                 player.transform.position = new Vector2(lastCheckpoint.position.x, lastCheckpoint.position.y + 1.5f);
-                Debug.Log("player pos updated to " + lastCheckpoint.position);
+                // Debug.Log("player pos updated to " + lastCheckpoint.position);
             }
 
             if(currentLevel.hasKey)
@@ -325,10 +325,10 @@ namespace MrCloak.Saving
                 GameObject gameSystems = GameObject.Find("Game Systems");
                 GameObject coinCounter = gameSystems.transform.Find("Canvas/Gameplay Group/Coins/Coin Counter").gameObject;
                 moneyText = coinCounter.GetComponent<TMP_Text>();
-                Debug.Log("Temp Money: " + currentLevel.tempMoney.ToString());
+                // Debug.Log("Temp Money: " + currentLevel.tempMoney.ToString());
                 moneyText.text = currentLevel.tempMoney.ToString();
                 coinCounter.GetComponent<CoinUI>().coinCount = currentLevel.tempMoney;
-                Debug.Log("Money text: " + moneyText.text);
+                // Debug.Log("Money text: " + moneyText.text);
             }
         }
 

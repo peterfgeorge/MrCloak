@@ -9,14 +9,14 @@ public class puzzleDoors : MonoBehaviour
     public List<GameObject> thingsOpeningDoor = new List<GameObject>();
     public void Awake()
     {
-        Debug.Log($"PushBox Awake: {gameObject.name}");
+        // Debug.Log($"PushBox Awake: {gameObject.name}");
     }
 
     public void OpenDoors(GameObject button)
     {
         if (!thingsOpeningDoor.Contains(button))
         {
-            Debug.Log(button + " opened the door");
+            // Debug.Log(button + " opened the door");
             thingsOpeningDoor.Add(button);
             animator.SetBool("Open", true);
         }

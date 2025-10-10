@@ -48,7 +48,7 @@ namespace MrCloak.UI
             _note = note;
             gameObject.SetActive(true);
             text.text = note.noteText;
-            EventSystem.current.SetSelectedGameObject(canvasGroup.GetComponentInChildren<Selectable>().gameObject);
+            // EventSystem.current.SetSelectedGameObject(canvasGroup.GetComponentInChildren<Selectable>().gameObject);
             if (TryGetComponent(out TypewriterByCharacter typewriter))
             {
                 // typewriter.ShowText(message);

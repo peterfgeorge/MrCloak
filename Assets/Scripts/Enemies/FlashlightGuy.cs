@@ -88,10 +88,10 @@ namespace MrCloak.Enemies
                     reachedSpot = true;
                     // Debug.Log("Reached spot: " + currentSpot);
                     if(doLoop) {
-                        Debug.Log("Reached spot");
-                        Debug.Log("Current spot: " + currentSpot);
-                        Debug.Log("Length: " + moveSpots.Count);
-                        currentSpot = (currentSpot + 1) % moveSpots.Count;
+                        // Debug.Log("Reached spot");
+                        // Debug.Log("Current spot: " + currentSpot);
+                        // Debug.Log("Length: " + moveSpots.Count);
+                        // currentSpot = (currentSpot + 1) % moveSpots.Count;
                     } else {
                         if(!goingBack) {
                             currentSpot++;

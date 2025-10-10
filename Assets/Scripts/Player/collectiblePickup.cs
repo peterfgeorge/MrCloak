@@ -22,7 +22,7 @@ namespace MrCloak.Player
         public TextMeshProUGUI promptText; // Assign your TMP text field
         public string message = "[E] Pick up Note";
         public float fadeDuration = 0.5f;
-        public bool pushBox = false;
+        public bool pushingBox = false;
 
         [Header("Pickup Event")]
         public UnityEvent onPickup; // Drag functions into this in the inspector
@@ -73,7 +73,7 @@ namespace MrCloak.Player
 
                 if (objectType == ObjectType.PushBox)
                 {
-                    pushBox = true;
+                    pushingBox = true;
                 }
 
                 if (objectType == ObjectType.Dialogue)
@@ -82,12 +82,20 @@ namespace MrCloak.Player
                 }
 
             }
-            if (Keyboard.current.eKey.wasReleasedThisFrame && pushBox && !objectType.Equals(ObjectType.Dialogue) && isPlayerInRange)
+            if (Keyboard.current.eKey.wasReleasedThisFrame && pushingBox && objectType.Equals(ObjectType.PushBox))
             {
-                // Debug.Log("Released box: " + gameObject.name);
+                pushingBox = false;
                 onRelease?.Invoke();
                 ShowPrompt();
-                pushBox = false;
+            }
+            else if (Keyboard.current.eKey.wasReleasedThisFrame && !(objectType.Equals(ObjectType.Dialogue) || objectType.Equals(ObjectType.PushBox)) && isPlayerInRange)
+            {
+                Debug.Log("Released box: " + gameObject.name);
+                    // PlayerInRangeCheck();
+
+                    pushingBox = false;
+                    onRelease?.Invoke();
+                    ShowPrompt();
             }
 
         }
@@ -95,7 +103,7 @@ namespace MrCloak.Player
         private void OnTriggerEnter2D(Collider2D other)
         {
             // Debug.Log("Trigger entered: " + gameObject.name);
-            if (other.CompareTag("Player") && objectType.Equals(ObjectType.LockedChest))
+            if (other.CompareTag("Player") && objectType.Equals(ObjectType.LockedChest)) //checks if chest can be unlocked or not
             {
                 CoinType coinType = GetComponent<Chest>().coinType;
                 string coinTypeStr = coinType.ToString();
@@ -114,11 +122,11 @@ namespace MrCloak.Player
                     ShowPrompt();
                 }
             }
-            else if (objectType == ObjectType.CheckpointHole && !player.hasShovel)
+            else if (objectType == ObjectType.CheckpointHole && !player.hasShovel) //dont show dig hole prompt if player doesnt have shovel
             {
                 return;
             }
-            else if (other.CompareTag("Player") && !pushBox)
+            else if (other.CompareTag("Player") && !pushingBox)
             {
                 // Debug.Log("Player entered range: " + gameObject.name);
                 isPlayerInRange = true;
@@ -131,12 +139,13 @@ namespace MrCloak.Player
         {
             if (other.CompareTag("Player"))
             {
-                if (!pushBox)
+                if (!pushingBox)
                 {
                     // Debug.Log("Player exited range: " + gameObject.name);
-                    isPlayerInRange = false;
+
                     HidePrompt();
                 }
+                isPlayerInRange = false;
             }
         }
 
@@ -173,5 +182,9 @@ namespace MrCloak.Player
             UIFadeUtils.InstantHide(promptCanvasGroup);
             // Debug.Log("Instantly hiding prompt");
         }
+        // private void PlayerInRangeCheck()
+        // {
+        //     if()
+        // }
     }
 }

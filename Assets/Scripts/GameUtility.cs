@@ -19,7 +19,7 @@ namespace MrCloak
             {
                 EventBusTypes.Add(typeof(EventBus<>).MakeGenericType(type));
             }
-            Debug.Log($"Found {EventBusTypes.Count} event bus types");
+            // Debug.Log($"Found {EventBusTypes.Count} event bus types");
         }
 
         private static void Cleanup()

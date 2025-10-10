@@ -24,7 +24,7 @@ namespace MrCloak.EventBus
         public static void Publish(T @event)
         {
             if(Bindings.Count == 0)
-                Debug.LogWarning($"Publishing {@event} but there are no bindings.");
+                // Debug.LogWarning($"Publishing {@event} but there are no bindings.");
             foreach (var binding in Bindings)
             {
                 binding.OnEvent?.Invoke(@event);
