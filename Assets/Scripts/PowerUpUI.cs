@@ -6,8 +6,8 @@ using UnityEngine.UI;
 public class PowerUpUI : MonoBehaviour
 {
     public PowerUpUIType powerUpUIType;
-    [SerializeField] public Image emptyImage;
-    [SerializeField] public Image fullImage;
+    public Image emptyImage;
+    public Image fullImage;
 
     private GameObject player;
     private bool usingPowerUp;
@@ -94,7 +94,7 @@ public class PowerUpUI : MonoBehaviour
         yield return StartCoroutine(Bounce(rt, endScale, 1.2f, 0.2f));
     }
 
-    private IEnumerator Bounce(RectTransform rt, Vector3 originalScale, float bounceScale, float duration)
+    public IEnumerator Bounce(RectTransform rt, Vector3 originalScale, float bounceScale, float duration)
     {
         // Scale up
         float halfDuration = duration / 2f;

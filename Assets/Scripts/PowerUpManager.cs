@@ -21,6 +21,8 @@ public class PowerUpManager : MonoBehaviour
     private string powerUpUIName;
     private Image emptyImage;
     private Image fullImage;
+    private RectTransform rt;
+    private Vector3 originalScale;
 
     void Awake()
     {
@@ -33,6 +35,8 @@ public class PowerUpManager : MonoBehaviour
         mainCam = GameObject.Find("Cinemachine Brain").GetComponent<Camera>();
         playerSprite = GameObject.Find("PlayerSprite");
         powerUpUI = GetComponent<PowerUpUI>();
+        rt = GetComponent<RectTransform>();
+        originalScale = rt.localScale;
 
         if (SaveData.Active.data.currentPowerUp != PowerUpType.None)
         {
@@ -104,12 +108,15 @@ public class PowerUpManager : MonoBehaviour
 
     public void OnCollected(PowerUpPickup powerUp)
     {
-        Debug.Log("PowerUp collected: " + powerUp);
+        foreach (Transform child in powerUpUI.gameObject.transform) // clears current active sprites
+        {
+            child.gameObject.SetActive(false);
+        }
 
+        Debug.Log("PowerUp collected: " + powerUp);
         string white = "White";
         string darkBlue = "DarkBlue";
 
-        
         Transform whiteChild = null;
         Transform darkBlueChild = null;
         Debug.Log("PowerUpUIName: " + powerUpUIName);
@@ -135,6 +142,7 @@ public class PowerUpManager : MonoBehaviour
         fullImage = darkBlueChild.GetComponent<Image>();
 
         SetPowerUpUIImages(emptyImage, fullImage);
+        StartCoroutine(GetComponent<PowerUpUI>().Bounce(rt, originalScale, 1.2f, 0.2f));
 
         // Clear active powerup reference
         if (activePowerUp == powerUp)
