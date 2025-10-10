@@ -55,6 +55,7 @@ namespace MrCloak.Player
         private List<LightDetection> _lights = new();
         public bool foundKey = false;
         public bool hasShovel = false;
+        public List<GameObject> interactableObjects = new();
         public Dictionary<string, int> chestKeys = new Dictionary<string, int>
         {
             { "Gold", 0 },

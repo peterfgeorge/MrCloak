@@ -102,43 +102,46 @@ namespace MrCloak.Player
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            // Debug.Log("Trigger entered: " + gameObject.name);
-            if (other.CompareTag("Player") && objectType.Equals(ObjectType.LockedChest)) //checks if chest can be unlocked or not
-            {
-                CoinType coinType = GetComponent<Chest>().coinType;
-                string coinTypeStr = coinType.ToString();
-                if (player.chestKeys[coinTypeStr] > 0)
+            if (other.CompareTag("Player")) {
+                player.interactableObjects.Add(other.gameObject);
+                // Debug.Log("Trigger entered: " + gameObject.name);
+                if (objectType.Equals(ObjectType.LockedChest)) //checks if chest can be unlocked or not
                 {
-                    Debug.Log($"Player has {player.chestKeys[coinTypeStr]} {coinTypeStr} keys. Chest can be unlocked.");
-                    onPickup = new UnityEvent();
-                    onPickup.AddListener(GetComponent<Chest>().Open);
-                    isPlayerInRange = true;
-                    promptText.text = unlockedMessage;
-                    Debug.Log("prompt text set to: " + promptText.text);
-                    ShowPromptUnlockable();
+                    CoinType coinType = GetComponent<Chest>().coinType;
+                    string coinTypeStr = coinType.ToString();
+                    if (player.chestKeys[coinTypeStr] > 0)
+                    {
+                        Debug.Log($"Player has {player.chestKeys[coinTypeStr]} {coinTypeStr} keys. Chest can be unlocked.");
+                        onPickup = new UnityEvent();
+                        onPickup.AddListener(GetComponent<Chest>().Open);
+                        isPlayerInRange = true;
+                        promptText.text = unlockedMessage;
+                        Debug.Log("prompt text set to: " + promptText.text);
+                        ShowPromptUnlockable();
+                    }
+                    else
+                    {
+                        ShowPrompt();
+                    }
                 }
-                else
+                else if (objectType == ObjectType.CheckpointHole && !player.hasShovel) //dont show dig hole prompt if player doesnt have shovel
                 {
+                    return;
+                }
+                else if (!pushingBox)
+                {
+                    // Debug.Log("Player entered range: " + gameObject.name);
+                    isPlayerInRange = true;
                     ShowPrompt();
                 }
             }
-            else if (objectType == ObjectType.CheckpointHole && !player.hasShovel) //dont show dig hole prompt if player doesnt have shovel
-            {
-                return;
-            }
-            else if (other.CompareTag("Player") && !pushingBox)
-            {
-                // Debug.Log("Player entered range: " + gameObject.name);
-                isPlayerInRange = true;
-                ShowPrompt();
-            }
-            
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
             if (other.CompareTag("Player"))
             {
+                player.interactableObjects.Remove(other.gameObject);
                 if (!pushingBox)
                 {
                     // Debug.Log("Player exited range: " + gameObject.name);
@@ -155,8 +158,8 @@ namespace MrCloak.Player
 
             promptCanvasGroup.gameObject.SetActive(true);
             promptText.text = message;
-            StopAllCoroutines();
-            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+
+            UIFadeUtils.Fade(this, promptCanvasGroup, 1f, fadeDuration);
         }
 
         private void ShowPromptUnlockable()
@@ -164,27 +167,23 @@ namespace MrCloak.Player
             if (promptCanvasGroup == null) return;
 
             promptCanvasGroup.gameObject.SetActive(true);
-            StopAllCoroutines();
-            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+
+            UIFadeUtils.Fade(this, promptCanvasGroup, 1f, fadeDuration);
         }
 
         private void HidePrompt()
         {
             if (promptCanvasGroup == null) return;
+            if (player.interactableObjects.Count > 0) return;
 
-            StopAllCoroutines();
-            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
+            UIFadeUtils.Fade(this, promptCanvasGroup, 0f, fadeDuration);
         }
 
         public void InstantHidePrompt()
         {
             if (promptCanvasGroup == null) return;
+
             UIFadeUtils.InstantHide(promptCanvasGroup);
-            // Debug.Log("Instantly hiding prompt");
         }
-        // private void PlayerInRangeCheck()
-        // {
-        //     if()
-        // }
     }
 }

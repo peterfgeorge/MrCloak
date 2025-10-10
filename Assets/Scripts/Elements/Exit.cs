@@ -94,8 +94,7 @@ namespace MrCloak.Elements
 
                 promptCanvasGroup.gameObject.SetActive(true);
                 promptText.text = message;
-                StopAllCoroutines();
-                StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+                UIFadeUtils.Fade(this, promptCanvasGroup, 1f, fadeDuration);
             }
             else if (exitType == ExitType.Unlocked || (exitType == ExitType.SpecialKey && SaveData.Active.data.permanentCollectedItems.Contains(keyName)))
             {
@@ -103,8 +102,7 @@ namespace MrCloak.Elements
 
                 promptCanvasGroup.gameObject.SetActive(true);
                 promptText.text = unlockedMessage;
-                StopAllCoroutines();
-                StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, 0f, 1f, fadeDuration));
+                UIFadeUtils.Fade(this, promptCanvasGroup, 1f, fadeDuration);
             }
             else
             {
@@ -133,8 +131,7 @@ namespace MrCloak.Elements
 
             if (promptCanvasGroup == null) return;
 
-            StopAllCoroutines();
-            StartCoroutine(UIFadeUtils.FadeCanvasGroup(promptCanvasGroup, promptCanvasGroup.alpha, 0f, fadeDuration));
+            UIFadeUtils.Fade(this, promptCanvasGroup, 0f, fadeDuration);
         }
         private void ChangeCutsceneImages()
         {
