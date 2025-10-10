@@ -291,6 +291,13 @@ public class DialogueManager : MonoBehaviour
         choiceWidth = totalWidth / story.currentChoices.Count;
         cursor.SetActive(true);
         cursorRT.sizeDelta = new Vector2(choiceWidth, cursorRT.sizeDelta.y);
+        int lineCount = message.textInfo.lineCount;
+        Debug.Log("Line count: " + lineCount);
+        float textHeight = message.textInfo.textComponent.preferredHeight;
+        Debug.Log("text height: " + textHeight);
+        float offsetHeight = (textHeight / lineCount) * (lineCount - 1);
+
+
 
 
         startX = -totalWidth / 2 + choiceWidth / 2;
@@ -304,7 +311,7 @@ public class DialogueManager : MonoBehaviour
             rt.sizeDelta = new Vector2(choiceWidth, rt.sizeDelta.y);
 
             // Set position: evenly spaced, starting from the left edge
-            rt.anchoredPosition = new Vector2(startX + i * choiceWidth, 0);
+            rt.anchoredPosition = new Vector2(startX + i * choiceWidth, -offsetHeight);
 
             TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
             tmp.text = story.currentChoices[i].text;
