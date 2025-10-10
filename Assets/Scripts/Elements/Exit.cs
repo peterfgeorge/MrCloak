@@ -110,6 +110,7 @@ namespace MrCloak.Elements
             {
                 OnExitSave();
                 Time.timeScale = 0f;
+                player.CantMove();
                 CompleteLevel().DontAwait();
                 // if (SteamIntegration.Instance != null)
                     // SteamIntegration.Instance.UnlockAchievement("PLAY_GAME");

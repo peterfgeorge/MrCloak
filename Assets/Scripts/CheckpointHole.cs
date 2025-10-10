@@ -302,6 +302,14 @@ public class CheckpointHole : MonoBehaviour
         playerAnimator.Play("PlayerIdle");
         playerController.CanMove();
         playerController.EnableHitboxes();
+
+        // Save progress
+        Scene levelScene = Enumerable.Range(0, SceneManager.sceneCount)
+            .Select(i => SceneManager.GetSceneAt(i))
+            .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
+
+        var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
+        currentLevel.UpdateOnSave(currentLevel);
     }
     
     private void SetSpriteAlpha(GameObject spriteObj, float alpha)

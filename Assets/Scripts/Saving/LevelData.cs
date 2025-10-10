@@ -224,10 +224,11 @@ namespace MrCloak.Saving
                 }
             }
             GameObject player = GameObject.Find("Player");
-            if(player.GetComponent<PlayerController>().foundKey = true)
+            if (player.GetComponent<PlayerController>().foundKey == true)
             {
                 currentLevel.hasKey = true;
             }
+            GameObject.FindFirstObjectByType<SaveIndicator>().GetComponent<SaveIndicator>().PlaySaveIndicator();
         }
 
         public void UpdateLevelOnExit(LevelData currentLevel)
