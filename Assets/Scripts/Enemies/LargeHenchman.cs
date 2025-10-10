@@ -17,7 +17,7 @@ namespace MrCloak.Enemies
     {
         public static List<LargeHenchman> Henchmen = new();
         public static List<LargeHenchman> ChasingHenchmen = new();
-        private Transform target;
+        private GameObject target;
         public bool chasing = false;
         public Animator animator;
         public bool combineLightsAndProximityDetection;
@@ -43,7 +43,7 @@ namespace MrCloak.Enemies
     
         private void Awake()
         {
-            target = GameObject.FindWithTag("Player").transform;
+            target = GameObject.FindWithTag("Player");
             startingPosition = transform.position;
             tempTarget = new GameObject("TempTarget");
             EventBinding<ProjectileHitEvent>.Create(e => AlertAllHenchmen(e)).Bind(this);
@@ -115,13 +115,22 @@ namespace MrCloak.Enemies
                     ChasingHenchmen.Remove(this);
                 }
             }
-            if ((Vector3.Distance(transform.position, startingPosition) > .3f && !chasing && !waiting) || (Vector3.Distance(transform.position, target.position) < .2f && chasing && !waiting))
+            // --- Stop chasing when we reach our current target ---
+            if (chasing && !waiting && parentTarget.target != null)
             {
-                // Debug.Log(transform.parent.position + " " + startingPosition);
-                Debug.Log("Too far from start, returning");
-                HenchmanWait();
-                animator.SetBool("IsChasing", false);
-                _parentAi.canMove = false;
+                float distToTarget = Vector3.Distance(transform.position, parentTarget.target.position);
+
+                // When close enough, stop and start waiting
+                if (distToTarget < 0.3f)
+                {
+                    Debug.Log($"{name} reached chase target — waiting now");
+                    HenchmanWait();
+                    animator.SetBool("IsChasing", false);
+                    _parentAi.canMove = false;
+                    chasing = false;
+                    waiting = true;
+                    waitTimer = 0f;
+                }
             }
             else if (Vector3.Distance(transform.position, startingPosition) < .3f && !chasing)
             {
@@ -146,7 +155,8 @@ namespace MrCloak.Enemies
             waitTimer = 0;
             chasing = true;
             animator.SetBool("IsChasing", true);
-            parentTarget.target = target;
+            if (parentTarget.target == null)
+                parentTarget.target = target.transform;
             ChasingHenchmen.Add(this);
         }
 
@@ -177,7 +187,7 @@ namespace MrCloak.Enemies
         void ReturnToOriginalPosition() {
             Debug.Log("Returning to original position");
             tempTarget.transform.position = startingPosition;
-            target = GameObject.FindWithTag("Player").transform;
+            target = GameObject.FindWithTag("Player");
             parentTarget.target = tempTarget.transform;
             _parentAi.canMove = true;
             animator.SetBool("IsChasing", true);
@@ -185,6 +195,8 @@ namespace MrCloak.Enemies
 
         public async Awaitable Alert(float range, params LightDetection[] alertedLights)
         {
+            waiting = false;
+            waitTimer = 0;
             // CASE 1: Lights are provided
             if (alertedLights != null && alertedLights.Length > 0)
             {
@@ -207,24 +219,40 @@ namespace MrCloak.Enemies
                 if (distance < range)
                     Chase();
                 else
-                    Debug.Log($"{gameObject.name} decided not to chase, target too far ({distance} / {range})");
+                    // Debug.Log($"{gameObject.name} decided not to chase, target too far ({distance} / {range})");
 
                 return;
             }
 
-            // CASE 2: No lights provided → chase the player
             if (target != null)
             {
-                tempTarget.transform.position = target.transform.position;
-                target = tempTarget.transform;
-                var pathToPlayer = await GetPathTo(target.transform.position);
+                // Take a snapshot of where the player is *right now*
+                Vector3 playerPositionSnapshot = target.transform.position;
+
+                // Move tempTarget there
+                tempTarget.transform.position = playerPositionSnapshot;
+
+                // Calculate path to that snapshot position
+                var pathToPlayer = await GetPathTo(tempTarget.transform.position);
                 var distanceToPlayer = pathToPlayer.GetTotalLength();
 
                 if (distanceToPlayer < range)
+                {
+                    // IMPORTANT: set the AI's target to the static tempTarget
+                    parentTarget.target = tempTarget.transform;
+
+                    // Start chasing *that static position only*
                     Chase();
+                }
                 else
+                {
                     Debug.Log($"{gameObject.name} decided not to chase player, too far ({distanceToPlayer} / {range})");
+                }
+
+                // Keep your reference to the real player for future checks
+                target = GameObject.FindWithTag("Player");
             }
+
         }
 
         public static void AlertAllHenchmen()
