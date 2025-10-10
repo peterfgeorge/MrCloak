@@ -45,7 +45,7 @@ namespace MrCloak
             }
         }
 
-        private void KeyFoundUI()
+        public void KeyFoundUI()
         {
             Debug.Log("Key found! Updating UI...");
             GameObject gameplayGroup = GameObject.Find("Gameplay Group");

@@ -8,6 +8,7 @@ using UnityEngine.Assertions.Must;
 using MrCloak.Light;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
+using MrCloak.Player;
 
 namespace MrCloak.Saving
 {
@@ -17,6 +18,7 @@ namespace MrCloak.Saving
         [Header("Level Info")]
         public string levelName;
         public bool freshEntry = true;
+        public bool hasKey = false;
 
         public int tempMoney = SaveData.Active.data.currentMoneyAmount;
 
@@ -221,6 +223,11 @@ namespace MrCloak.Saving
                     doorData.isOpen = door.animator.GetBool("Open");
                 }
             }
+            GameObject player = GameObject.Find("Player");
+            if(player.GetComponent<PlayerController>().foundKey = true)
+            {
+                currentLevel.hasKey = true;
+            }
         }
 
         public void UpdateLevelOnExit(LevelData currentLevel)
@@ -302,6 +309,14 @@ namespace MrCloak.Saving
                 var lastCheckpoint = currentLevel.checkpoints[currentLevel.checkpoints.Count - 1];
                 player.transform.position = new Vector2(lastCheckpoint.position.x, lastCheckpoint.position.y + 1.5f);
                 Debug.Log("player pos updated to " + lastCheckpoint.position);
+            }
+
+            if(currentLevel.hasKey)
+            {
+                player.GetComponent<PlayerController>().foundKey = true;
+                var key = GameObject.FindObjectsByType<KeyItem>(FindObjectsSortMode.None).FirstOrDefault(k => k.keyType == KeyItem.ObjectType.Normal);
+                key.gameObject.GetComponent<KeyItem>().KeyFoundUI();
+                key.gameObject.SetActive(false);
             }
 
             if (currentLevel != null)
@@ -386,6 +401,7 @@ namespace MrCloak.Saving
             Debug.Log($"Doors found: {doorObjects.Length}");
             Debug.Log($"Boxes found: {boxObjects.Length}");
 
+            currentLevel.hasKey = false;
             tempMoney = SaveData.Active.data.currentMoneyAmount;
             currentLevel.checkpoints = new(); // clear checkpoints list
         }
