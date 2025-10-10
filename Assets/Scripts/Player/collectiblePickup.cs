@@ -30,7 +30,7 @@ namespace MrCloak.Player
         [Header("Release Event")]
         public UnityEvent onRelease; // Drag functions into this in the inspector
 
-        private bool isPlayerInRange = false;
+        public bool isPlayerInRange = false;
         private bool isFading = false;
         private PlayerController player;
         public string unlockedMessage = "[E] Unlock Chest";
@@ -103,7 +103,7 @@ namespace MrCloak.Player
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.CompareTag("Player")) {
-                player.interactableObjects.Add(other.gameObject);
+                player.interactableObjects.Add(gameObject);
                 // Debug.Log("Trigger entered: " + gameObject.name);
                 if (objectType.Equals(ObjectType.LockedChest)) //checks if chest can be unlocked or not
                 {
@@ -141,7 +141,7 @@ namespace MrCloak.Player
         {
             if (other.CompareTag("Player"))
             {
-                player.interactableObjects.Remove(other.gameObject);
+                player.interactableObjects.Remove(gameObject);
                 if (!pushingBox)
                 {
                     // Debug.Log("Player exited range: " + gameObject.name);

@@ -43,6 +43,7 @@ public class Chest : MonoBehaviour
         if (animator != null)
         {
             animator.SetTrigger("Open");
+            player.interactableObjects.Remove(gameObject);
             Destroy(collectiblePickup);
             opened = true;
         }
