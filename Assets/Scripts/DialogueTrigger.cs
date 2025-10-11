@@ -16,7 +16,8 @@ public class DialogueTrigger : MonoBehaviour
         BoxCollider,
         Interaction,
         PurchaseInteraction,
-        PermanentPurchaseInteraction
+        PermanentPurchaseInteraction,
+        ExitNotInDemo
     }
     [SerializeField] private TriggerType triggerType;
     public TextAsset secondaryInkJSON;
@@ -68,6 +69,11 @@ public class DialogueTrigger : MonoBehaviour
                 DialogueManager.Instance.deleteUponPurchase = deleteUponPurchase;
                 DialogueManager.Instance.triggerType = triggerType;
             }
+            TriggerDialogue();
+        }
+        else if(triggerType == TriggerType.ExitNotInDemo && other.CompareTag("Player") && playerController.foundKey)
+        {
+            Debug.Log("Exit not in Demo Dialogue Triggered!");
             TriggerDialogue();
         }
     }

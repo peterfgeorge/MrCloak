@@ -7791,6 +7791,7 @@ GameObject:
   - component: {fileID: 7630746973777818224}
   - component: {fileID: 4859971748303218423}
   - component: {fileID: 824518083974680504}
+  - component: {fileID: 7076730468335290456}
   m_Layer: 5
   m_Name: DialogueManager
   m_TagString: Untagged
@@ -7852,6 +7853,24 @@ MonoBehaviour:
   permanentItemName: 
   spriteRenderer: {fileID: 0}
   deleteUponPurchase: 1
+--- !u!114 &7076730468335290456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8847881013938858446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f39a3ceaf0a6d140950dc983e2be794, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SimplicityJam.Main::CoinSpawner
+  isPowerUpChest: 0
+  isVerticalChest: 0
+  spawnType: 0
+  coinsToSpawn: 5
+  spawnInterval: 0.1
+  powerUpType: 1
 --- !u!1 &8873370078637094866
 GameObject:
   m_ObjectHideFlags: 0

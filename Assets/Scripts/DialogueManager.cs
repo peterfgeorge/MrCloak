@@ -215,6 +215,9 @@ public class DialogueManager : MonoBehaviour
                 case "color":
                     SetTextColor(param);
                     break;
+                case "givecoins":
+                    GiveCoins(param);
+                    break;
             }
         }
     }
@@ -435,6 +438,14 @@ public class DialogueManager : MonoBehaviour
             // Debug.Log("Not enough money to purchase item");
         }
         Debug.Log("Continuing story after purchase decision");
+        AdvanceDialogue();
+    }
+    void GiveCoins(string coinAmount)
+    {
+        Debug.Log("giving coins for discovery" + coinAmount);
+        CoinSpawner coinSpawner = GetComponent<CoinSpawner>();
+        coinSpawner.coinsToSpawn = int.Parse(coinAmount);
+        coinSpawner.SpawnWave();
         AdvanceDialogue();
     }
 }
