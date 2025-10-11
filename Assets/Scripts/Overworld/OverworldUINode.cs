@@ -130,6 +130,7 @@ namespace MrCloak.Overworld
             }
 
             int progress = 0;
+            // UnityEngine.Debug.Log("Leads to Count for: " + node.title + " count " + node.leadsTo.Count);
 
             if (node.PlayerFoundAllExits())
             {

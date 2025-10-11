@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Level 1-1
-  m_EditorClassIdentifier: SimplicityJam.Main::MrCloak.Overworld.OverworldNode
+  m_EditorClassIdentifier: 
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
@@ -21,10 +21,18 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes: []
-  id: GlobalObjectId_V1-3-fc555f4811dc1d9efa0f86eb7d973819-11400000-0
-  title: Level 1-1
+  id: GlobalObjectId_V1-3-be2a717fa6487ed4482dacc46180449b-11400000-0
+  title: Level 1-1   First Descent
   scene:
     asset: {fileID: 102900000, guid: a89c497e0d13afc4195e1da0bf455ea3, type: 3}
     guid: a89c497e0d13afc4195e1da0bf455ea3
-  secretCount: 1
-  leadsTo: []
+  secretCount: 0
+  leadsTo:
+  - exitId: GlobalObjectId_V1-3-bf1c504dba986844da90bff68b283166-11400000-0
+    targetScene:
+      asset: {fileID: 102900000, guid: cbf5d61e8fa12d146a7a658fc1301b73, type: 3}
+      guid: cbf5d61e8fa12d146a7a658fc1301b73
+  - exitId: GlobalObjectId_V1-3-07bb5fb825038b946b6401e0470b30b3-11400000-0
+    targetScene:
+      asset: {fileID: 102900000, guid: 461717f365e82e04c81ad3d218dec530, type: 3}
+      guid: 461717f365e82e04c81ad3d218dec530

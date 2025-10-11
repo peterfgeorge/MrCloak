@@ -125,6 +125,8 @@ namespace MrCloak.Editor
                                     {
                                         var exitData = exits.Select(exit => new ExitData(){targetScene = exit.node.scene, exitId = exit.id}).ToList();
                                         node.leadsTo = exitData;
+                                        EditorUtility.SetDirty(node);
+                                        AssetDatabase.SaveAssets();
                                     }
                                 })
                                 {

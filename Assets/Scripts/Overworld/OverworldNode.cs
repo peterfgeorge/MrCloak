@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Codice.Client.Common.TreeGrouper;
 using Eflatun.SceneReference;
 using MrCloak.Saving;
 using MrCloak.Utilities.Extensions;
@@ -50,17 +51,62 @@ namespace MrCloak.Overworld
             return node.id;
         }
         
-        public bool PlayerFoundAllExits() => PlayerPlayedThisLevel() && leadsTo.Count > 0 && leadsTo.All(node => SaveData.Active.data.revealedNodes.Contains(node.targetScene.FilteredPath()));
-        public bool PlayerFoundAnyExit() => PlayerPlayedThisLevel() && leadsTo.Count(node => SaveData.Active.data.revealedNodes.Contains(node.targetScene.FilteredPath())) > 0;
-        public bool PlayerPlayedThisLevel() => SaveData.Active.data.playCount.TryGetValue(id, out var playCount) && playCount > 0;
-        public float GetExitProgress() => (float) leadsTo.Count(node => SaveData.Active.data.revealedNodes.Contains(node.targetScene.FilteredPath())) / leadsTo.Count;
+        public bool PlayerFoundAllExits() =>
+            PlayerPlayedThisLevel() &&
+            leadsTo.Count > 0 &&
+            leadsTo.All(exit => 
+                !string.IsNullOrEmpty(exit.exitId) &&
+                SaveData.Active.data.revealedNodes.Contains(exit.exitId));
+
+        public bool PlayerFoundAnyExit() =>
+            PlayerPlayedThisLevel() &&
+            leadsTo.Any(exit =>
+                !string.IsNullOrEmpty(exit.exitId) &&
+                SaveData.Active.data.revealedNodes.Contains(exit.exitId));
+
+        public bool PlayerPlayedThisLevel() =>
+            SaveData.Active.data.playCount.TryGetValue(id, out var playCount) && playCount > 0;
+
+        public float GetExitProgress()
+        {
+            if (leadsTo.Count == 0) return 0f;
+
+            int discoveredCount = leadsTo.Count(exit =>
+                !string.IsNullOrEmpty(exit.exitId) &&
+                SaveData.Active.data.revealedNodes.Contains(exit.exitId));
+
+            return (float)discoveredCount / leadsTo.Count;
+        }
 
         public string GetLevelLabel()
         {
-            if (SaveData.Active == null) return "???";
-            var discoveredCount = leadsTo.Count(node => SaveData.Active.data.revealedNodes.Contains(node.targetScene.FilteredPath()));
-            return $"{title}\n{discoveredCount}/{Mathf.Max(leadsTo.Count - secretCount, discoveredCount)}";
+            if (SaveData.Active == null)
+            {
+                if (title == "Level 1-1   First Descent")
+                    Debug.Log("GetLevelLabel: SaveData.Active == null");
+                return "???";
+            }
+
+            // Count how many exits from this level are revealed
+            int discoveredCount = leadsTo.Count(exit =>
+                !string.IsNullOrEmpty(exit.exitId) &&
+                SaveData.Active.data.revealedNodes.Contains(exit.exitId));
+
+            // Calculate total visible exits (excluding secrets, but never below discovered count)
+            int totalVisible = Mathf.Max(leadsTo.Count - secretCount, discoveredCount);
+
+            if (title == "Level 1-1   First Descent")
+            {
+                Debug.Log($"Level 1-1 Label → discovered={discoveredCount}, total={totalVisible}");
+                foreach (var exit in leadsTo)
+                {
+                    Debug.Log($"Exit '{exit.exitId}' revealed={SaveData.Active.data.revealedNodes.Contains(exit.exitId)}");
+                }
+            }
+
+            return $"{title}\n{discoveredCount}/{totalVisible}";
         }
+
 
         public static OverworldNode GetNodeFor(string path)
         {

@@ -47,7 +47,8 @@ namespace MrCloak.Elements
         [Button]
         private void OnValidate()
         {
-            id = GlobalObjectId.GetGlobalObjectIdSlow(gameObject).ToString();
+            id = node.id;
+            //id = GlobalObjectId.GetGlobalObjectIdSlow(gameObject).ToString();
         }
 #endif
 

@@ -91,6 +91,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f6b3ab3c7f74a63864246b26f5d2561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  exitType: 0
+  id: GlobalObjectId_V1-0-00000000000000000000000000000000-0-0
   node: {fileID: 11400000, guid: bf1c504dba986844da90bff68b283166, type: 2}
   soundEffect:
     Guid:
@@ -99,3 +101,11 @@ MonoBehaviour:
       Data3: 1792687017
       Data4: 1046964077
     Path: event:/Player/Door Open
+  promptCanvasGroup: {fileID: 0}
+  promptText: {fileID: 0}
+  message: Find the key first!
+  unlockedMessage: '[E] Enter'
+  fadeDuration: 0.5
+  keyName: Key
+  keepPowerupsOnExit: 0
+  exitCutsceneFrames: []
