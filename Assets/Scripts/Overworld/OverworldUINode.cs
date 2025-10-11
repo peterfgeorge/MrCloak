@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Febucci.UI;
@@ -7,6 +8,7 @@ using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace MrCloak.Overworld
 {
@@ -17,6 +19,8 @@ namespace MrCloak.Overworld
         public OverworldNode node;
 
         public GameObject selectedGraphic;
+        public Light2D light2D;
+        private Coroutine lightRoutine;
 
         public bool discovered;
         
@@ -62,15 +66,53 @@ namespace MrCloak.Overworld
         public void Select()
         {
             if (!Application.isPlaying) return;
+
             selectedGraphic.SetActive(true);
             _typewriter.ShowText(discovered ? node.GetLevelLabel() : "???");
+
+            if (lightRoutine != null) StopCoroutine(lightRoutine);
+            lightRoutine = StartCoroutine(FadeLight(light2D, 0f, 2f, .5f));
         }
-        
+
         public void Blur()
         {
             if (!Application.isPlaying) return;
-            selectedGraphic.SetActive(false);
+
             _typewriter.ShowText("");
+
+            if (lightRoutine != null) StopCoroutine(lightRoutine);
+            lightRoutine = StartCoroutine(FadeOutAndDisable(light2D, selectedGraphic, .5f));
+        }
+
+        private IEnumerator FadeLight(Light2D light, float from, float to, float duration)
+        {
+            float t = 0f;
+            light.intensity = from;
+
+            while (t < duration)
+            {
+                t += Time.deltaTime;
+                light.intensity = Mathf.Lerp(from, to, t / duration);
+                yield return null;
+            }
+
+            light.intensity = to;
+        }
+
+        private IEnumerator FadeOutAndDisable(Light2D light, GameObject obj, float duration)
+        {
+            float startIntensity = light.intensity;
+            float t = 0f;
+
+            while (t < duration)
+            {
+                t += Time.deltaTime;
+                light.intensity = Mathf.Lerp(startIntensity, 0f, t / duration);
+                yield return null;
+            }
+
+            light.intensity = 0f;
+            obj.SetActive(false);
         }
 
         public void UpdateDiscovered(bool lightsOn = true)
