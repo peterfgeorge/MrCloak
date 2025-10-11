@@ -78,7 +78,7 @@ namespace MrCloak.Overworld
                 for (var i = node.lights.Count - 1; i >= 0; i--)
                 {
                     var instruction = node.lights[i];
-                    instruction.light.SetActive(true);
+                    instruction.light.GetComponent<Animator>().SetBool("On", true);
                     yield return new WaitForSeconds(instruction.time);
                 }
                 node.UpdateDiscovered(true);

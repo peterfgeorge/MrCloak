@@ -122,8 +122,8 @@ namespace MrCloak.Overworld
             if(offCampfire != null)
                 offCampfire.SetActive(!discovered);
             foreach (var instruction in lights)
-            {
-                instruction.light.SetActive(lightsOn);
+            { // if get bool on is equal to true then return
+                instruction.light.GetComponent<Animator>().SetBool("On", lightsOn);
             }
 
             int progress = 0;
