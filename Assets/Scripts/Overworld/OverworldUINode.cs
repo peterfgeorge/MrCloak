@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Febucci.UI;
+using FMOD;
 using MrCloak.Saving;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
@@ -30,7 +31,9 @@ namespace MrCloak.Overworld
         
         public  TMP_Text                    label;
         public  GameObject                  campfire;
-        public  GameObject                  offCampfire;
+        public GameObject offCampfire;
+        public GameObject blockingCollider;
+        public GameObject completionTotemSprite;
         public  List<ActivationInstruction> lights = new();
         private TypewriterByCharacter       _typewriter;
         
@@ -119,7 +122,7 @@ namespace MrCloak.Overworld
         {
             if(campfire != null)
                 campfire.SetActive(discovered);
-            if(offCampfire != null)
+            if (offCampfire != null)
                 offCampfire.SetActive(!discovered);
             foreach (var instruction in lights)
             { // if get bool on is equal to true then return
@@ -128,9 +131,23 @@ namespace MrCloak.Overworld
 
             int progress = 0;
 
-            if (node.PlayerFoundAllExits()) progress        = 3;
-            else if (node.PlayerFoundAnyExit()) progress    = 2;
+            if (node.PlayerFoundAllExits())
+            {
+                progress = 3;
+
+                if (completionTotemSprite != null)
+                {
+                    completionTotemSprite.SetActive(discovered);
+                    UnityEngine.Debug.Log("set totem sprite to active!");
+                }
+            }
+            else if (node.PlayerFoundAnyExit()) progress = 2;
             else if (node.PlayerPlayedThisLevel()) progress = 1;
+            
+            if (progress > 0 && blockingCollider != null)
+            {
+                blockingCollider.SetActive(!discovered);
+            }
             
             nodeGraphicsTarget.sprite = nodeGraphics[progress];
         }
