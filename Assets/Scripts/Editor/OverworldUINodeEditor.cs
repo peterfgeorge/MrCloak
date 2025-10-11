@@ -31,31 +31,59 @@ namespace MrCloak.Editor
         private static void DuringSceneGUI(SceneView view)
         {
             if (!EnableButtons) return;
+
             Handles.BeginGUI();
+
             foreach (var targetNode in OverworldUINode.allNodes)
             {
-                if(targetNode == null || targetNode.node == null) continue;
-                // var targetGameObject = targetNode.gameObject;
-                var point = HandleUtility.WorldToGUIPoint(targetNode.transform.position);
-            
-                GUILayout.BeginArea(new Rect(point, new Vector2(200, 60)));
-                GUILayout.Label(targetNode.node?.title ?? "(Unassigned node)");
-                if (GUILayout.Button(string.IsNullOrWhiteSpace(targetNode.node?.scene.Path) ? "(None)" : targetNode.node?.scene.Path))
+                if (targetNode == null || targetNode.node == null) 
+                    continue;
+
+                var node = targetNode.node;
+
+                // Safely get the scene path only if it exists and is valid
+                string scenePath = "(None)";
+                if (node.scene != null)
                 {
-                    // var path = AssetDatabase.GetAssetPath(targetNode.scene);
-                    if (!string.IsNullOrWhiteSpace(targetNode.node?.scene.Path))
+                    try
                     {
-                        if (EditorUtility.DisplayDialog("Load level", $"Are you sure you want to open {targetNode.node.scene.Path}?", "Yes", "No"))
+                        // Eflatun.SceneReference provides an IsValid() check
+                        if (targetNode.node.scene != null && !string.IsNullOrWhiteSpace(targetNode.node.scene.Path))
+                            scenePath = node.scene.Path;
+                    }
+                    catch (Exception)
+                    {
+                        // fallback if accessing Path throws
+                        scenePath = "(Invalid SceneReference)";
+                    }
+                }
+
+                var point = HandleUtility.WorldToGUIPoint(targetNode.transform.position);
+
+                GUILayout.BeginArea(new Rect(point, new Vector2(200, 60)));
+                GUILayout.Label(node.title ?? "(Unassigned node)");
+
+                if (GUILayout.Button(scenePath))
+                {
+                    if (targetNode.node.scene != null && !string.IsNullOrWhiteSpace(targetNode.node.scene.Path))
+                    {
+                        if (EditorUtility.DisplayDialog(
+                                "Load level",
+                                $"Are you sure you want to open {node.scene.Path}?",
+                                "Yes",
+                                "No"))
                         {
                             EditorSceneManager.SaveOpenScenes();
-                            EditorSceneManager.OpenScene(targetNode.node.scene.Path);
+                            EditorSceneManager.OpenScene(node.scene.Path);
                         }
                     }
                 }
+
                 GUILayout.EndArea();
             }
-            
+
             Handles.EndGUI();
         }
+
     }
 }
