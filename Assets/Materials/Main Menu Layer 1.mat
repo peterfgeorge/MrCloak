@@ -68,6 +68,7 @@ Material:
     - _LightOffset: 0
     - _LightStepSize: 2
     - _Offset: 0
+    - _OriginalIsTransparency: 0
     - _UseLUT: 1
     - _UseLightSteps: 1
     - _ZWrite: 0
@@ -77,6 +78,7 @@ Material:
     - _DebugRange: {r: 0, g: 1, b: 0, a: 0}
     - _ParallaxEffect: {r: 0, g: 0, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Scale: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &4324271860507209848
