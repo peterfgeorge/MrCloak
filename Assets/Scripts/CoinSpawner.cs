@@ -24,17 +24,18 @@ public class CoinSpawner : MonoBehaviour
     void Awake()
     {
         Instance = this;
-        col = GetComponent<BoxCollider2D>();
-        minX = col.bounds.min.x;
-        maxX = col.bounds.max.x;
-        minY = col.bounds.min.y;
-        maxY = col.bounds.max.y;
-
-        float parentYRotation = transform.parent.eulerAngles.y;
-
-        if (Mathf.Abs(parentYRotation - 180f) < 0.01f)
+        if(col)
         {
-            facingLeft = false;
+            col = GetComponent<BoxCollider2D>();
+            minX = col.bounds.min.x;
+            maxX = col.bounds.max.x;
+            minY = col.bounds.min.y;
+            maxY = col.bounds.max.y;
+            float parentYRotation = transform.parent.eulerAngles.y;
+            if (Mathf.Abs(parentYRotation - 180f) < 0.01f)
+            {
+                facingLeft = false;
+            }
         }
     }
 

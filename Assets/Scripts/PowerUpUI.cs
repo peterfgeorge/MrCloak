@@ -29,17 +29,21 @@ public class PowerUpUI : MonoBehaviour
     void Start()
     {
         player = GameObject.Find("Player");
-        emptyImage.type = Image.Type.Filled;
-        fullImage.type = Image.Type.Filled;
 
-        emptyImage.fillMethod = Image.FillMethod.Vertical;
-        fullImage.fillMethod = Image.FillMethod.Vertical;
+        if(emptyImage && fullImage)
+        {
+            emptyImage.type = Image.Type.Filled;
+            fullImage.type = Image.Type.Filled;
 
-        emptyImage.fillOrigin = (int)Image.OriginVertical.Top;
-        fullImage.fillOrigin = (int)Image.OriginVertical.Bottom;
+            emptyImage.fillMethod = Image.FillMethod.Vertical;
+            fullImage.fillMethod = Image.FillMethod.Vertical;
 
-        emptyImage.fillAmount = 0f;
-        fullImage.fillAmount = 3f;
+            emptyImage.fillOrigin = (int)Image.OriginVertical.Top;
+            fullImage.fillOrigin = (int)Image.OriginVertical.Bottom;
+
+            emptyImage.fillAmount = 0f;
+            fullImage.fillAmount = 3f;
+        }
 
         rt = GetComponent<RectTransform>();
         originalScale = rt.localScale;
