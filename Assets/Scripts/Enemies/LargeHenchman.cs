@@ -37,7 +37,9 @@ namespace MrCloak.Enemies
         private Vector2 alertedPosition;
         private float searchTimer;
         private bool playerInTrigger;
+        private bool inChaseArea;
         private Vector2 velocity;
+        private GameObject enemyVision;
 
         // --- Static Global Management ---
         private static readonly List<LargeHenchman> Henchmen = new();
@@ -88,15 +90,19 @@ namespace MrCloak.Enemies
 
         private void Chasing()
         {
+            // Always chase player
             ai.canMove = true;
             ai.maxSpeed = moveSpeed;
+            destinationSetter.target = player;
 
-            // if (Vector2.Distance(transform.position, player.position) > chaseRange * 1.5f)
-            // {
-            //     alertedPosition = player.position;
-            //     searchTimer = searchDuration;
-            //     ChangeState(HenchmanState.Searching);
-            // }
+            if(!inChaseArea && !playerInTrigger && ai.remainingDistance > 7)
+            {
+                // Debug.Log("Henchman chased outside of the radius and player outran him, searching then returning started");
+                searchTimer = searchDuration;
+                destinationSetter.target = null;
+                alertedPosition = player.position;
+                ChangeState(HenchmanState.Searching);
+            }
         }
 
         private void Returning()
@@ -119,6 +125,7 @@ namespace MrCloak.Enemies
             {
                 ai.canMove = false;
                 searchTimer -= Time.deltaTime;
+                // Debug.Log("Search Timer: " + searchTimer);
 
                 if (searchTimer <= 0)
                     ChangeState(HenchmanState.Returning);
@@ -161,7 +168,7 @@ namespace MrCloak.Enemies
 
             // Consider it "stopped" if the velocity is small
             bool isMoving = ai.canMove; // roughly > 0.22 in any direction
-            Debug.Log("velocity square magnitude: " + velocity.sqrMagnitude);
+            // Debug.Log("velocity square magnitude: " + velocity.sqrMagnitude);
 
             // Update animator parameter
             animator.SetBool("IsMoving", isMoving);
@@ -183,7 +190,7 @@ namespace MrCloak.Enemies
             if (currentState == HenchmanState.Chasing && !ChasingHenchmen.Contains(this))
                 ChasingHenchmen.Add(this);
 
-            Debug.Log($"{name} changed state to {currentState}");
+            // Debug.Log($"{name} changed state to {currentState}");
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -194,21 +201,20 @@ namespace MrCloak.Enemies
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            //Debug.Log("Chasing: " + currentState);
-            //Debug.Log("in trigger: " + playerInTrigger);
+            // Debug.Log("state: " + currentState);
+            // Debug.Log("in trigger: " + playerInTrigger);
             if (other.CompareTag("Player"))
                 playerInTrigger = false;
-            else if (chaseArea != null && other.gameObject == chaseArea.gameObject && currentState != HenchmanState.Searching && !playerInTrigger)
+            else if (chaseArea != null && other.gameObject == chaseArea.gameObject && currentState != HenchmanState.Searching && playerInTrigger == false)
             {
-                Debug.Log("now were searching");
-                // Set last known position as alertedPosition
-                alertedPosition = transform.position;
-                ai.destination = alertedPosition;
-
-                // Start search timer
+                // Player left the henchman's chase area
+                destinationSetter.target = null;
+                alertedPosition = transform.position; // last known position
                 searchTimer = searchDuration;
-
-                // Let Searching() handle movement
+                ai.destination = alertedPosition;
+                ai.canMove = true;
+                ai.maxSpeed = moveSpeed;
+                // Debug.Log("Search Timer IS THIS: " + searchTimer);
                 ChangeState(HenchmanState.Searching);
             }
         }
@@ -216,26 +222,23 @@ namespace MrCloak.Enemies
         // --- ALERT SYSTEM ---
         public async System.Threading.Tasks.Task Alert(float range, LightDetection light, AlertType type = AlertType.Player)
         {
-            Vector2 alertPos;
-
-            if (type == AlertType.Player && player != null)
+            if (player != null && type == AlertType.Player)
             {
-                alertPos = player.position;
-                ChangeState(HenchmanState.Chasing);
                 destinationSetter.target = player;
                 ai.canMove = true;
                 ai.maxSpeed = moveSpeed;
+                ChangeState(HenchmanState.Chasing);
                 return;
             }
 
-            // Position-based alert (e.g., light triggered, sound heard)
-            alertPos = light != null ? (Vector2)light.transform.position : (Vector2)player.position;
+            // Position alert (noise/light)
+            alertedPosition = light != null ? (Vector2)light.transform.position : (Vector2)player.position;
 
-            if (Vector2.Distance(transform.position, alertPos) > range)
+            if (Vector2.Distance(transform.position, alertedPosition) > range)
                 return;
 
-            alertedPosition = alertPos;
             searchTimer = searchDuration;
+            ai.destination = alertedPosition;
             ai.canMove = true;
             ai.maxSpeed = moveSpeed;
             ChangeState(HenchmanState.Searching);

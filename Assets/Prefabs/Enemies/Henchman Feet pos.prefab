@@ -106,7 +106,7 @@ MonoBehaviour:
   rotationSpeed: 32400
   slowdownDistance: 0
   pickNextWaypointDist: 1.14
-  endReachedDistance: 0.2
+  endReachedDistance: 0.3
   alwaysDrawGizmos: 0
   slowWhenNotFacingTarget: 1
   whenCloseToDestination: 0
@@ -238,19 +238,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f806244c18e3e0488ad92c3a687f870, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chasing: 0
-  animator: {fileID: 7483743221398326332}
-  combineLightsAndProximityDetection: 1
-  lights: []
-  footsteps:
-    Guid:
-      Data1: -1484217691
-      Data2: 1133670747
-      Data3: 995536819
-      Data4: 437050010
-    Path: event:/Enemies/Heavy Footsteps
-  footstepTimer: 0.3
+  player: {fileID: 0}
+  chaseRange: 6
+  searchDuration: 3
+  moveSpeed: 7
+  returnSpeed: 3
   detectionRange: 15
+  visionMask:
+    serializedVersion: 2
+    m_Bits: 2048
+  lights:
+  - {fileID: 0}
   chaseArea: {fileID: 0}
 --- !u!1 &5856162885961902909
 GameObject:
@@ -261,7 +259,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8206780773132842985}
-  - component: {fileID: 838819218683353055}
+  - component: {fileID: 8796217342456536999}
+  - component: {fileID: 3045995565038223706}
   m_Layer: 9
   m_Name: enemyVision
   m_TagString: Untagged
@@ -279,13 +278,77 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.007999958, y: 0.23999976, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 193299296231118800}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &838819218683353055
-CircleCollider2D:
+--- !u!114 &8796217342456536999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5856162885961902909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ComponentVersion: 2
+  m_LightType: 1
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.954
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 0.46
+  m_LightVolumeIntensity: 0
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 7373f3c431440f9f00000000bda10854c97efa5b
+  m_LightCookieSprite: {fileID: 2858919030882801158, guid: b3b80710d01dad0488e5b414b75cca90, type: 3}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 77.3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 1
+  m_ShadowSoftness: 0.232
+  m_ShadowSoftnessFalloffIntensity: 0
+  m_ShadowVolumeIntensityEnabled: 1
+  m_ShadowVolumeIntensity: 0.586
+  m_LocalBounds:
+    m_Center: {x: -0.096899986, y: -1.5428495, z: 0}
+    m_Extent: {x: 22.044102, y: 21.261951, z: 0}
+  m_PointLightInnerAngle: 49.184837
+  m_PointLightOuterAngle: 121.15385
+  m_PointLightInnerRadius: 4.64
+  m_PointLightOuterRadius: 6.03
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 18.97
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -2.0392196, y: -0.8047087, z: 0}
+  - {x: -2.544393, y: -1.826599, z: 0}
+  - {x: -3.1704059, y: -2.9340768, z: 0}
+  - {x: -2.2246315, y: -3.4653463, z: 0}
+  - {x: 0.03824459, y: -3.8356724, z: 0}
+  - {x: 2.0877242, y: -3.5422232, z: 0}
+  - {x: 2.97804, y: -2.9606814, z: 0}
+  - {x: 2.3378067, y: -1.8816297, z: 0}
+  - {x: 1.9423702, y: -0.92892814, z: 0}
+  - {x: 1.4505922, y: -0.18775925, z: 0}
+  - {x: 0.975358, y: 0.21323793, z: 0}
+  - {x: 0.663236, y: 0.5208131, z: 0}
+  - {x: 0.018041575, y: 0.7492827, z: 0}
+  - {x: -0.5548664, y: 0.5991792, z: 0}
+  - {x: -0.9385207, y: 0.29015878, z: 0}
+  - {x: -1.4810768, y: -0.113596715, z: 0}
+--- !u!60 &3045995565038223706
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -297,10 +360,10 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 887
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -318,8 +381,31 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.12955418}
-  m_Radius: 0.22044593
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.7187834, y: 0.85249513}
+      - {x: -0.055201486, y: 1.1435313}
+      - {x: -1.315404, y: 0.6733662}
+      - {x: -2.7628386, y: -0.8642215}
+      - {x: -3.7218885, y: -2.5123513}
+      - {x: -3.6858149, y: -3.216308}
+      - {x: -2.2146204, y: -3.9502697}
+      - {x: 0.14709294, y: -4.2347126}
+      - {x: 2.1519156, y: -3.8829854}
+      - {x: 3.3723378, y: -2.967488}
+      - {x: 2.4205713, y: -1.1402433}
+      - {x: 1.5803868, y: 0.03299567}
+  m_UseDelaunayMesh: 0
 --- !u!1 &7801247560455089657
 GameObject:
   m_ObjectHideFlags: 0
@@ -372,6 +458,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -393,6 +481,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -759849165
   m_SortingLayer: 4
   m_SortingOrder: 0
