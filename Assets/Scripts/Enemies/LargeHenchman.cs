@@ -3,12 +3,15 @@ using Pathfinding;
 using System.Collections.Generic;
 using System.Linq;
 using MrCloak.Light;
+using UnityEngine.Rendering.Universal;
+using System.Collections;
+using UnityEngine.PlayerLoop;
 
 namespace MrCloak.Enemies
 {
     public class LargeHenchman : MonoBehaviour
     {
-        private enum HenchmanState { Idle, Chasing, Returning, Searching }
+        public enum HenchmanState { Idle, Chasing, Returning, Searching }
         public enum AlertType { Player, Position }
 
         [Header("References")]
@@ -26,17 +29,18 @@ namespace MrCloak.Enemies
         [Tooltip("Lights that this henchman can respond to when alerted.")]
         public List<LightDetection> lights;  // 👈 your manual list of lights per henchman
 
-        private HenchmanState currentState = HenchmanState.Idle;
+        public HenchmanState currentState = HenchmanState.Idle;
 
         private IAstarAI ai;
         private AIDestinationSetter destinationSetter;
         private Animator animator;
         private PolygonCollider2D polyCollider;
-
+        private Light2D detectionProximityLight;
+        private Coroutine lightCoroutine;
         private Vector2 homePosition;
         private Vector2 alertedPosition;
         private float searchTimer;
-        private bool playerInTrigger;
+        public bool playerInTrigger;
         private bool inChaseArea;
         private Vector2 velocity;
         private GameObject enemyVision;
@@ -52,7 +56,13 @@ namespace MrCloak.Enemies
             ai = GetComponent<IAstarAI>();
             destinationSetter = GetComponent<AIDestinationSetter>();
             animator = GetComponentInChildren<Animator>();
+            detectionProximityLight = GetComponentInChildren<Light2D>();
             polyCollider = GetComponentInChildren<PolygonCollider2D>();
+            polyCollider.enabled = false;
+            enemyVision = detectionProximityLight.gameObject;
+            detectionProximityLight.intensity = 0;
+            enemyVision.SetActive(false);
+            Debug.Log("set vision to inactive");
 
             Henchmen.Add(this);
         }
@@ -190,6 +200,19 @@ namespace MrCloak.Enemies
             if (currentState == HenchmanState.Chasing && !ChasingHenchmen.Contains(this))
                 ChasingHenchmen.Add(this);
 
+            // Handle enemy vision here (runs only once per state change)
+            switch (currentState)
+            {
+                case HenchmanState.Chasing:
+                case HenchmanState.Searching:
+                case HenchmanState.Returning:
+                    SetEnemyVisionActive(true);
+                    break;
+                case HenchmanState.Idle:
+                    SetEnemyVisionActive(false);
+                    break;
+            }
+
             // Debug.Log($"{name} changed state to {currentState}");
         }
 
@@ -203,11 +226,13 @@ namespace MrCloak.Enemies
         {
             // Debug.Log("state: " + currentState);
             // Debug.Log("in trigger: " + playerInTrigger);
+            CapsuleCollider2D myCapsule = GetComponentInChildren<CapsuleCollider2D>();
+            Debug.Log($"Exited: {other.name} | Current State: {currentState} | playerInTrigger: {playerInTrigger}");
             if (other.CompareTag("Player"))
                 playerInTrigger = false;
-            else if (chaseArea != null && other.gameObject == chaseArea.gameObject && currentState != HenchmanState.Searching && playerInTrigger == false)
+            else if (chaseArea != null && other.gameObject == chaseArea.gameObject && currentState != HenchmanState.Searching && currentState != HenchmanState.Idle && playerInTrigger == false && myCapsule.IsTouching(other))
             {
-                // Player left the henchman's chase area
+                Debug.Log("Player left the henchman's chase area");
                 destinationSetter.target = null;
                 alertedPosition = transform.position; // last known position
                 searchTimer = searchDuration;
@@ -304,6 +329,48 @@ namespace MrCloak.Enemies
             ChangeState(HenchmanState.Searching);
 
             await System.Threading.Tasks.Task.Delay(100);
+        }
+
+        public void SetEnemyVisionActive(bool active)
+        {
+            // Stop previous coroutine if running
+            if (lightCoroutine != null)
+                StopCoroutine(lightCoroutine);
+
+            lightCoroutine = StartCoroutine(FadeEnemyLight(active));
+        }
+
+        private IEnumerator FadeEnemyLight(bool activate)
+        {
+            Debug.Log("running this");
+            if (enemyVision.activeSelf == false && currentState == HenchmanState.Idle)
+                yield return null;
+            enemyVision.SetActive(true); // always enable first so we can fade
+            polyCollider.enabled = true;
+
+            float duration = 0.75f;
+            float time = 0f;
+            float startIntensity = detectionProximityLight.intensity;
+            float targetIntensity = activate ? 0.46f : 0f;
+
+            while (time < duration)
+            {
+                time += Time.deltaTime;
+                detectionProximityLight.intensity = Mathf.Lerp(startIntensity, targetIntensity, time / duration);
+                yield return null;
+            }
+
+            detectionProximityLight.intensity = targetIntensity;
+
+            // Disable the gameobject only if we’re turning off
+            if (!activate)
+            {
+                enemyVision.SetActive(false);
+                polyCollider.enabled = false;
+            }
+                
+
+            lightCoroutine = null;
         }
     }
 

@@ -249,6 +249,8 @@ MonoBehaviour:
     m_Bits: 2048
   lights:
   - {fileID: 0}
+  currentState: 0
+  playerInTrigger: 0
   chaseArea: {fileID: 0}
 --- !u!1 &5856162885961902909
 GameObject:
@@ -261,7 +263,7 @@ GameObject:
   - component: {fileID: 8206780773132842985}
   - component: {fileID: 8796217342456536999}
   - component: {fileID: 3045995565038223706}
-  m_Layer: 9
+  m_Layer: 2
   m_Name: enemyVision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
