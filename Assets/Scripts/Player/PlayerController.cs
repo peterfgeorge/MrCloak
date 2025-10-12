@@ -265,7 +265,7 @@ namespace MrCloak.Player
             if (collision.gameObject.tag.Equals("Enemy"))
             {
                 // GameOver().DontAwait();
-                LargeHenchman.ChasingHenchmen.Clear();
+                // LargeHenchman.ChasingHenchmen.Clear();
                 string causeOfDeath = collision.gameObject.name;
                 GameOver(causeOfDeath).DontAwait();
             }

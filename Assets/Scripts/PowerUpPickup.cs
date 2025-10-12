@@ -25,7 +25,7 @@ public class PowerUpPickup : MonoBehaviour
     /// </summary>
     public void Initialize(Vector3 targetWorldPos)
     {
-        Debug.Log($"PowerUpPickup initialized with targetPos: {targetPos}");
+        // Debug.Log($"PowerUpPickup initialized with targetPos: {targetPos}");
         targetPos = targetWorldPos;
 
         // Reset scale

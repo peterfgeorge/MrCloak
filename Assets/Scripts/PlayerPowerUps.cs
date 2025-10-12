@@ -13,6 +13,7 @@ public class PlayerPowerUps : MonoBehaviour
     private PlayerController playerController;
     public GameObject currentHole;
     public PowerUpUI powerUpUI;
+    public float noiseRange = 30f;
 
     void Start()
     {
@@ -30,7 +31,7 @@ public class PlayerPowerUps : MonoBehaviour
         {
             if (powerUpType == PowerUpType.Blowhorn)
             {
-                Debug.Log("Blowhorn activated!");
+                //Debug.Log("Blowhorn activated!");
                 animator.Play("PlayerBlowhorn");
                 playerController.CantMove();
                 powerUpUI.cooldownAmount = 4f;
@@ -50,9 +51,11 @@ public class PlayerPowerUps : MonoBehaviour
     private void Blowhorn()
     {
         Debug.Log(player);
-        Debug.Log("Blowhorn effect triggered!");
+        //Debug.Log("Blowhorn effect triggered!");
         // Implement blowhorn effect here (e.g., alert guards, stun enemies, etc.)
-        LargeHenchman.AlertAllHenchmen();
+        Vector2 noisePosition = transform.position;
+        LargeHenchman.AlertAllHenchmen(noisePosition, noiseRange);
+        //Debug.Log($"Noise triggered at {noisePosition} — alerting nearby henchmen!");
         animator.Play("PlayerIdle");
         actionInProgress = false;
         playerController.CanMove();

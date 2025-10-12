@@ -24,9 +24,9 @@ public class CoinSpawner : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        col = GetComponent<BoxCollider2D>();
         if(col)
         {
-            col = GetComponent<BoxCollider2D>();
             minX = col.bounds.min.x;
             maxX = col.bounds.max.x;
             minY = col.bounds.min.y;
@@ -78,7 +78,7 @@ public class CoinSpawner : MonoBehaviour
         if (powerUpType == null) Debug.LogError("PowerUpType is null!");
         if (this == null) Debug.LogError("CoinSpawner (this) is null!");
 
-        Debug.Log($"Spawning PowerUp of type: {powerUpType} at {col.bounds.center}");
+        //Debug.Log($"Spawning PowerUp of type: {powerUpType} at {col.bounds.center}");
         Vector3 spawnPos = new Vector3(col.bounds.center.x, col.bounds.max.y, 0f);
         PowerUpManager.Instance.SpawnPowerUp(spawnPos, powerUpType);
     }

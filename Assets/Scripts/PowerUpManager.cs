@@ -113,13 +113,13 @@ public class PowerUpManager : MonoBehaviour
             child.gameObject.SetActive(false);
         }
 
-        Debug.Log("PowerUp collected: " + powerUp);
+        //Debug.Log("PowerUp collected: " + powerUp);
         string white = "White";
         string darkBlue = "DarkBlue";
 
         Transform whiteChild = null;
         Transform darkBlueChild = null;
-        Debug.Log("PowerUpUIName: " + powerUpUIName);
+        //Debug.Log("PowerUpUIName: " + powerUpUIName);
 
         if (powerUpType == PowerUpType.Blowhorn)
         {
@@ -162,7 +162,7 @@ public class PowerUpManager : MonoBehaviour
 
     private void SetPowerUpUIImages(Image emptyImage, Image fullImage)
     {
-        Debug.Log("Setting PowerUp UI Images");
+        //Debug.Log("Setting PowerUp UI Images");
         powerUpUI.emptyImage = fullImage;
         powerUpUI.fullImage = emptyImage; // I know it's flipped but this is what works here
     }
