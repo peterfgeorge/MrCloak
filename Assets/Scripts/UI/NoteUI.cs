@@ -21,6 +21,15 @@ namespace MrCloak.UI
             _group = gameObject.GetComponentInParent<NoteGroupUI>();
         }
 
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.E) && gameObject.activeSelf)
+            {
+                Close();
+                Debug.Log("Closed note");
+            }
+        }
+
         public void Close()
         {
             _group.SetLayoutHorizontal();
