@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
+  m_Name: BlackMawJump
+  m_EditorClassIdentifier: SimplicityJam.Main::MrCloak.Overworld.OverworldNode
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
+  id: 
+  title: BlackMawJump
+  scene:
+    asset: {fileID: 102900000, guid: 8b2542fe291a14742b86f3d1fe7bcdfb, type: 3}
+    guid: 8b2542fe291a14742b86f3d1fe7bcdfb
+  secretCount: 0
+  leadsTo:
+  - exitId: GlobalObjectId_V1-3-be2a717fa6487ed4482dacc46180449b-11400000-0
+    targetScene:
+      asset: {fileID: 0}
+      guid: 00000000000000000000000000000000

@@ -11,16 +11,35 @@ namespace MrCloak.Player
 
         public static void Fade(MonoBehaviour caller, CanvasGroup cg, float to, float duration)
         {
-            // If there's already a fade running on this cg, stop it first
+            if (caller == null || cg == null)
+            {
+                Debug.LogWarning("UIFadeUtils.Fade called with null parameters.", caller);
+                return;
+            }
+
+            // If there's already a fade running on this cg, stop it first (if still valid)
             if (activeFades.TryGetValue(cg, out var running))
             {
-                caller.StopCoroutine(running);
+                if (running != null)
+                {
+                    caller.StopCoroutine(running);
+                }
                 activeFades.Remove(cg);
             }
 
-            // Start a new one
-            Coroutine routine = caller.StartCoroutine(FadeRoutine(cg, to, duration));
-            activeFades[cg] = routine;
+            // Start a new fade only if the caller is still active
+            if (caller.isActiveAndEnabled)
+            {
+                Coroutine routine = caller.StartCoroutine(FadeRoutine(cg, to, duration));
+                if (routine != null)
+                    activeFades[cg] = routine;
+                else
+                    Debug.LogWarning("UIFadeUtils.Fade: StartCoroutine returned null (caller may be disabled or destroyed).", caller);
+            }
+            else
+            {
+                Debug.LogWarning($"UIFadeUtils.Fade: Caller '{caller.name}' is not active or enabled, skipping fade.", caller);
+            }
         }
 
         private static IEnumerator FadeRoutine(CanvasGroup cg, float to, float duration)

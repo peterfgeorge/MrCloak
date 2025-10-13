@@ -31,10 +31,13 @@ public class CoinSpawner : MonoBehaviour
             maxX = col.bounds.max.x;
             minY = col.bounds.min.y;
             maxY = col.bounds.max.y;
-            float parentYRotation = transform.parent.eulerAngles.y;
-            if (Mathf.Abs(parentYRotation - 180f) < 0.01f)
+            if(transform.parent)
             {
-                facingLeft = false;
+                float parentYRotation = transform.parent.eulerAngles.y;
+                if (Mathf.Abs(parentYRotation - 180f) < 0.01f)
+                {
+                    facingLeft = false;
+                }
             }
         }
     }

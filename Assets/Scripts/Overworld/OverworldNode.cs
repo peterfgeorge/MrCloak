@@ -107,6 +107,19 @@ namespace MrCloak.Overworld
             return $"{title}\n{discoveredCount}/{totalVisible}";
         }
 
+        public int GetDiscoveredCount()
+        {
+            int discoveredCount = leadsTo.Count(exit =>
+                !string.IsNullOrEmpty(exit.exitId) &&
+                SaveData.Active.data.revealedNodes.Contains(exit.exitId));
+            return discoveredCount;
+        }
+
+        public int GetTotalVisible(int discoveredCount)
+        {
+            return Mathf.Max(leadsTo.Count - secretCount, discoveredCount);
+        }
+
 
         public static OverworldNode GetNodeFor(string path)
         {

@@ -59,7 +59,8 @@ namespace MrCloak.Editor
         private void CreateGUI()
         {
             var scene = SceneManager.GetActiveScene();
-            var node  = OverworldNode.GetNodeForActiveScene();
+            var node = OverworldNode.GetNodeForActiveScene();
+            //Debug.Log("Scene: " + scene.name + "    node: " + node.name);
 
             // Create a new root element
             _root = rootVisualElement;
@@ -123,11 +124,20 @@ namespace MrCloak.Editor
                                     var node = OverworldNode.GetNodeFor(scene.FilteredPath());
                                     if (node != null)
                                     {
-                                        var exitData = exits.Select(exit => new ExitData(){targetScene = exit.node.scene, exitId = exit.id}).ToList();
+                                        var exitData = exits
+                                            .Where(exit => exit != null) // skip null exits
+                                            .Select(exit => new ExitData()
+                                            {
+                                                targetScene = exit.node != null ? exit.node.scene : null,
+                                                exitId = string.IsNullOrEmpty(exit.id) ? "0" : exit.id
+                                            })
+                                            .ToList();
+
                                         node.leadsTo = exitData;
                                         EditorUtility.SetDirty(node);
                                         AssetDatabase.SaveAssets();
                                     }
+
                                 })
                                 {
                                     text = "Sync exits"

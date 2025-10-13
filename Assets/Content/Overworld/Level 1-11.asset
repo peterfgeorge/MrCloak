@@ -12,7 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046abcf570f2a3c4794275768a667786, type: 3}
   m_Name: Level 1-11
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   id: GlobalObjectId_V1-3-3ab7ebf313c89f64aa4858737d7fb5fe-11400000-0
   title: 1-11
-  path: Scenes/Levels/Main Area Levels/Level 1-1
+  scene:
+    asset: {fileID: 102900000, guid: 68b309b6ea9261141a1b8a1bfc556b5a, type: 3}
+    guid: 68b309b6ea9261141a1b8a1bfc556b5a
+  secretCount: 0
   leadsTo: []

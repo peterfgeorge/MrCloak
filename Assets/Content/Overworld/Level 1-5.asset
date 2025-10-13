@@ -24,7 +24,23 @@ MonoBehaviour:
   id: GlobalObjectId_V1-3-18a277cadd383014d82240b56c894ead-11400000-0
   title: Level 1-5   The Forking Depths
   scene:
-    asset: {fileID: 102900000, guid: 91d2bfaed43f999449859bbef8d7e3cd, type: 3}
-    guid: 91d2bfaed43f999449859bbef8d7e3cd
+    asset: {fileID: 102900000, guid: b9a1801e9c24ce04d9232ac215c0d291, type: 3}
+    guid: b9a1801e9c24ce04d9232ac215c0d291
   secretCount: 0
-  leadsTo: []
+  leadsTo:
+  - exitId: GlobalObjectId_V1-3-d0d7f82760565044b9e9cf0d6346569e-11400000-0
+    targetScene:
+      asset: {fileID: 102900000, guid: d4f21ee0e4f7eef478eebd31a203fc29, type: 3}
+      guid: d4f21ee0e4f7eef478eebd31a203fc29
+  - exitId: GlobalObjectId_V1-3-33c3a79a1c56fbe4596db8fc35555f43-11400000-0
+    targetScene:
+      asset: {fileID: 102900000, guid: 3f4ef6b9e4df6114797068b1d93ee9ab, type: 3}
+      guid: 3f4ef6b9e4df6114797068b1d93ee9ab
+  - exitId: GlobalObjectId_V1-3-d914d24489a262e438da0c3c84df8ba4-11400000-0
+    targetScene:
+      asset: {fileID: 102900000, guid: b1b7a96108ebf584f85fa6b82a1252d6, type: 3}
+      guid: b1b7a96108ebf584f85fa6b82a1252d6
+  - exitId: GlobalObjectId_V1-3-e446476625de22f41b45aa366012b2d7-11400000-0
+    targetScene:
+      asset: {fileID: 102900000, guid: 477df0ffeaf2897419aee4511b85df2f, type: 3}
+      guid: 477df0ffeaf2897419aee4511b85df2f

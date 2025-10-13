@@ -24,7 +24,11 @@ MonoBehaviour:
   id: GlobalObjectId_V1-3-d914d24489a262e438da0c3c84df8ba4-11400000-0
   title: Level 1-6   Dance of the Embers
   scene:
-    asset: {fileID: 102900000, guid: 4d8ef2d1a678e3149941baa921b18299, type: 3}
-    guid: 4d8ef2d1a678e3149941baa921b18299
+    asset: {fileID: 102900000, guid: b1b7a96108ebf584f85fa6b82a1252d6, type: 3}
+    guid: b1b7a96108ebf584f85fa6b82a1252d6
   secretCount: 0
-  leadsTo: []
+  leadsTo:
+  - exitId: GlobalObjectId_V1-3-07bb5fb825038b946b6401e0470b30b3-11400000-0
+    targetScene:
+      asset: {fileID: 102900000, guid: 461717f365e82e04c81ad3d218dec530, type: 3}
+      guid: 461717f365e82e04c81ad3d218dec530

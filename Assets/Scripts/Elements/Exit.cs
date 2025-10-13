@@ -47,7 +47,10 @@ namespace MrCloak.Elements
         [Button]
         private void OnValidate()
         {
-            id = node.id;
+            if (node != null && !string.IsNullOrEmpty(node.id))
+            {
+                id = node.id;
+            }
             //id = GlobalObjectId.GetGlobalObjectIdSlow(gameObject).ToString();
         }
 #endif
@@ -143,9 +146,12 @@ namespace MrCloak.Elements
         }
         private void OnExitSave()
         {
-            SaveData.Active.data.revealedNodes.Add(node);
-            SaveData.Active.data.animate.Clear();
-            SaveData.Active.data.animate.Add(node);
+            if(node != null)
+            {
+                SaveData.Active.data.revealedNodes.Add(node);
+                SaveData.Active.data.animate.Clear();
+                SaveData.Active.data.animate.Add(node);
+            }
             SaveData.Active.data.currentMoneyAmount = int.Parse(moneyText.text);
 
             
@@ -154,7 +160,14 @@ namespace MrCloak.Elements
             .Select(i => SceneManager.GetSceneAt(i))
             .FirstOrDefault(s => s.name.StartsWith("Level") && s.isLoaded);
             var currentLevel = SaveData.Active.data.levels.Find(l => l.levelName == levelScene.name);
-            currentLevel.UpdateLevelOnExit(currentLevel);
+            if (currentLevel != null)
+            {
+                currentLevel.UpdateLevelOnExit(currentLevel);
+            }
+            else
+            {
+                Debug.LogWarning($"OnExitSave: Could not find level data for scene '{levelScene.name}'.", this);
+            }
             
             var activeSceneNode = OverworldNode.GetNodeForActiveScene();
             if(activeSceneNode != null)

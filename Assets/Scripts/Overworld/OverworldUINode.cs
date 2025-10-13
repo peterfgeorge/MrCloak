@@ -129,10 +129,10 @@ namespace MrCloak.Overworld
                 instruction.light.GetComponent<Animator>().SetBool("On", lightsOn);
             }
 
-            int progress = 0;
-            // UnityEngine.Debug.Log("Leads to Count for: " + node.title + " count " + node.leadsTo.Count);
+            int progress = node.GetDiscoveredCount();
+            int totalExits = node.leadsTo.Count;
 
-            if (node.PlayerFoundAllExits())
+            if (progress == totalExits)
             {
                 progress = 3;
 
@@ -142,8 +142,23 @@ namespace MrCloak.Overworld
                     UnityEngine.Debug.Log("set totem sprite to active!");
                 }
             }
-            else if (node.PlayerFoundAnyExit()) progress = 2;
-            else if (node.PlayerPlayedThisLevel()) progress = 1;
+            else if (progress > 1) progress = 2;
+            else if (progress > 0) progress = 1;
+
+            // UnityEngine.Debug.Log("Leads to Count for: " + node.title + " count " + node.leadsTo.Count);
+
+            // if (node.PlayerFoundAllExits()) This is old code commented out, this new way is more uniform I think, but I dont want to get rid of this yet
+            // {
+            //     progress = 3;
+
+            //     if (completionTotemSprite != null)
+            //     {
+            //         completionTotemSprite.SetActive(discovered);
+            //         UnityEngine.Debug.Log("set totem sprite to active!");
+            //     }
+            // }
+            // else if (node.PlayerFoundAnyExit()) progress = 2;
+            // else if (node.PlayerPlayedThisLevel()) progress = 1;
             
             if (progress > 0 && blockingCollider != null)
             {
